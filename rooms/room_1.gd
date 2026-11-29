@@ -15,6 +15,7 @@ func _ready() -> void:
 	RoomManager.time_to_spawn.connect(spawn_everything)
 	
 func _free_level():
+	save_room_state()
 	PlayerManager.unparent_player(self)
 	queue_free()
 	
@@ -68,7 +69,7 @@ func save_room_state():
 		return
 	var spawns_to_save:Array[Dictionary] = []
 	for thing in tracked_spawns:
-		if not thing.is_queued_for_deletion():
+		if is_instance_valid(thing) and not thing.is_queued_for_deletion():
 			spawns_to_save.append({
 				"scene_path": thing.scene_file_path,
 				"pos": thing.global_position
