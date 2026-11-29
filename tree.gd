@@ -15,7 +15,7 @@ func _take_damage(hurt_box:HurtBox):
 	hp -= hurt_box.damage
 	var _damage_position = hurt_box.global_position
 	_direction = (self.global_position).direction_to(_damage_position)
-	material.set_shader_parameter("shake_intensity", 0.6)
+	material.set_shader_parameter("shake_intensity", 0.8)
 	await get_tree().create_timer(0.5).timeout
 	material.set_shader_parameter("shake_intensity", 0.0)
 	if hp <= 0:

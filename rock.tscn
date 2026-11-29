@@ -3,10 +3,11 @@
 [ext_resource type="Shader" uid="uid://dhq0nm3i8lcie" path="res://tree_shake.gdshader" id="1_o54ku"]
 [ext_resource type="Texture2D" uid="uid://dev1f8ulbgl62" path="res://aart/decorations/rocks.png" id="2_gtey5"]
 [ext_resource type="Script" uid="uid://difcrowsua3cq" path="res://rock.gd" id="3_o54ku"]
-[ext_resource type="Script" uid="uid://cmxygikxcer18" path="res://tree_hit_box.gd" id="4_qfe6l"]
+[ext_resource type="Script" uid="uid://c0e7mivnjmiu2" path="res://rock_hit_box.gd" id="4_o54ku"]
 [ext_resource type="AudioStream" uid="uid://5olqbec062qm" path="res://sound/Cozy SFX Volume 1/FOOTSTEPS/STONE/STONE_FOOTSTEP_4.wav" id="5_ch2gp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gvmkm"]
+resource_local_to_scene = true
 shader = ExtResource("1_o54ku")
 shader_parameter/shake_intensity = 0.0
 shader_parameter/shake_speed = 20.0
@@ -43,7 +44,7 @@ position = Vector2(-3, 18)
 collision_layer = 256
 collision_mask = 0
 monitoring = false
-script = ExtResource("4_qfe6l")
+script = ExtResource("4_o54ku")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1629527199]
 y_sort_enabled = true
