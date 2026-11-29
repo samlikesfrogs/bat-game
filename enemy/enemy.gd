@@ -30,8 +30,6 @@ func _ready():
 		enemy.id = set_id
 		set_id += 1
 	var room_id = RoomManager.current_id
-	if SaveManager.check_defeated_enemies(room_id, id):
-		self.queue_free()
 	state_machine.Initialize(self)
 	_hit_box.Damaged.connect(_take_damage)
 	player = PlayerManager.player
@@ -81,5 +79,4 @@ func _take_damage(hurt_box:HurtBox) -> void:
 		enemy_damaged.emit(hurt_box)
 	else:
 		var room_id = RoomManager.current_id
-		SaveManager.insert_defeated_enemy(room_id, id)
 		enemy_destroyed.emit(hurt_box)

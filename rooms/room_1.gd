@@ -4,8 +4,11 @@ class_name Room extends Node2D
 @onready var floor_layer:TileMapLayer = $base
 @onready var wall_layer:TileMapLayer = get_node_or_null("on top of base")
 var spawned:= false
+var tracked_spawns:Array[Node2D] = []
+var room_id:= -1
 
 func _ready() -> void:
+	room_id=RoomManager.current_id
 	PlayerManager.set_as_parent(self)
 	RoomManager.room_load_start.connect(_free_level)
 	MusicManager.play_music(MusicManager.cowboying)
@@ -19,23 +22,31 @@ func spawn_everything():
 	if spawned or not floor_layer:
 		return
 	spawned = true
-	
+	if RoomManager.room_spawns.has(room_id):
+		for spawn_data in RoomManager.room_spawns[room_id]:
+			var packed := load(spawn_data["scene_path"]) as PackedScene
+			if packed:
+				var instance := packed.instantiate() as Node2D
+				instance.global_position = spawn_data["pos"]
+				add_child(instance) 
+				tracked_spawns.append(instance)
+		return
+		
 	var open_cells := get_open_cells()
 	open_cells.shuffle()
-	
 	for entry in spawn_entries:
 		if not entry or not entry.scene:
 			continue
-		
 		var count:= randi_range(entry.min_count, entry.max_count)
 		for i in count:
 			if open_cells.is_empty():
 				return
-		
-		var cell: Vector2i = open_cells.pop_back()
-		var thing_instance := entry.scene.instantiate() as Node2D
-		thing_instance.global_position = floor_layer.to_global(floor_layer.map_to_local(cell))
-		add_child(thing_instance)
+			var cell: Vector2i = open_cells.pop_back()
+			var thing_instance := entry.scene.instantiate() as Node2D
+			thing_instance.global_position = floor_layer.to_global(floor_layer.map_to_local(cell))
+			add_child(thing_instance)
+			tracked_spawns.append(thing_instance)
+		save_room_state()
 
 func get_open_cells()->Array[Vector2i]:
 	var blocked_cells:Array[Vector2i] = wall_layer.get_used_cells() if wall_layer else []
@@ -52,5 +63,15 @@ func get_open_cells()->Array[Vector2i]:
 	
 	return cells
 	
-	
+func save_room_state():
+	if room_id == -1:
+		return
+	var spawns_to_save:Array[Dictionary] = []
+	for thing in tracked_spawns:
+		if not thing.is_queued_for_deletion():
+			spawns_to_save.append({
+				"scene_path": thing.scene_file_path,
+				"pos": thing.global_position
+			})
+	RoomManager.room_spawns[room_id] = spawns_to_save
 		

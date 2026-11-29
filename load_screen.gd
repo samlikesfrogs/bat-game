@@ -56,7 +56,7 @@ func new_game():
 	RoomManager.room_transitions = {}
 	PlayerManager.player_spawn_point(Vector2(283.0, -25.0))
 	PlayerManager.set_health(12, 12)
-	SaveManager.current_save["enemies_defeated"] = {}
+	SaveManager.current_save["room_spawns"] = {}
 	for i in InventoryManager.inventory.size():
 		InventoryManager.inventory[i] = null
 	SaveManager.save_game()

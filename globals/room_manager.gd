@@ -4,6 +4,7 @@ signal room_load_start
 signal room_load_end
 signal map_limits_update(limits:Array[Vector2])
 var rooms := {}
+var room_spawns := {}
 var room_transitions := {}
 var current_limits:Array[Vector2]
 var target_transition_area:String
@@ -45,7 +46,7 @@ func load_level(level_path, _target_transition_area:String, _position_offset:Vec
 		if not room_transitions.has(id):
 			room_transitions[id] = {}
 		if (prev_id != -1 and trans_dir != -1):
-			if not room_transitions[id][trans_dir].has(trans_dir):
+			if not room_transitions[id].has(trans_dir):
 				room_transitions[id][trans_dir] = {}
 			room_transitions[id][trans_dir]["level"] = rooms[prev_id]
 			room_transitions[id][trans_dir]["id"] = prev_id
@@ -57,7 +58,7 @@ func load_level(level_path, _target_transition_area:String, _position_offset:Vec
 			room_transitions[prev_id][from_dir]["level"] = scene_path
 			room_transitions[prev_id][from_dir]["id"] = id
 		id += 1
-		time_to_spawn.emit()
+	time_to_spawn.emit()
 	await get_tree().process_frame
 	room_load_end.emit()
 	await SceneTransUi.fade_out()

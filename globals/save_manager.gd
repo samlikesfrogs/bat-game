@@ -13,8 +13,8 @@ var current_save: Dictionary = {
 		pos_y = 0
 	},
 	items = [],
-	enemies_defeated = {},
 	rooms = {},
+	room_spawns = {},
 	room_transitions = {},
 	prev_id = -1,
 	current_id = -1,
@@ -47,6 +47,7 @@ func load_game():
 	RoomManager.queued_trans_room = current_save.queued_trans_room
 	RoomManager.id = current_save.id 
 	RoomManager.rooms = current_save.rooms
+	RoomManager.room_spawns = current_save.room_spawns
 	RoomManager.room_transitions = current_save.room_transitions
 	RoomManager.load_level(current_save.scene_path, "", Vector2.ZERO, false, RoomManager.current_id)
 	await RoomManager.room_load_start
@@ -69,6 +70,7 @@ func update_player_data():
 	current_save.player.pos_y = PlayerManager.player.global_position.y
 
 func update_scene():
+	current_save.room_spawns =RoomManager.room_spawns
 	current_save.prev_id = RoomManager.prev_id
 	current_save.current_id = RoomManager.current_id
 	current_save.queued_trans_room = RoomManager.queued_trans_room
@@ -82,17 +84,6 @@ func update_scene():
 func update_inventory():
 	current_save.items = InventoryManager.inventory.duplicate(true)
 	
-func check_defeated_enemies(room_id: int, id: int) -> bool:
-	if room_id in current_save.enemies_defeated:
-		return id in current_save.enemies_defeated[room_id]
-	return false
-
-func insert_defeated_enemy(room_id: int, id: int) -> void:
-	if not room_id in current_save.enemies_defeated:
-		current_save.enemies_defeated[room_id] = []
-	if not id in current_save.enemies_defeated[room_id]:
-		current_save.enemies_defeated[room_id].append(id)
-		
 func die_to_town():
 	RoomManager.current_id = -1
 	RoomManager.load_level("res://rooms/room_town.tscn", "", Vector2.ZERO, false, 0) 
