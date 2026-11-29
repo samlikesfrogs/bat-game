@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://l8brj5scu58b" path="res://player/health/health_ui.gd" id="1_ywbvf"]
 [ext_resource type="PackedScene" uid="uid://bywf5v2hwj7c5" path="res://player/heart_ui.tscn" id="2_772x5"]
-[ext_resource type="FontFile" uid="uid://td35nwle7fa6" path="res://aart/Theme/Theme Wood/quaver.ttf" id="3_a8rms"]
+[ext_resource type="FontFile" uid="uid://td35nwle7fa6" path="res://aart/UI/Theme Wood/quaver.ttf" id="3_a8rms"]
 [ext_resource type="Script" uid="uid://b7yur58smh6hw" path="res://player/health/gameover.gd" id="3_uvawp"]
 [ext_resource type="Texture2D" uid="uid://cyoloekfd77hw" path="res://menu_button.png" id="4_uvawp"]
 [ext_resource type="Texture2D" uid="uid://3vevrp11ajcm" path="res://menu_button_select.png" id="5_1kiys"]

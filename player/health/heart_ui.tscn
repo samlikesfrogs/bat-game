@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bakp6lsx87ulr"]
 
-[ext_resource type="Texture2D" uid="uid://mmpvpuco84wc" path="res://aart/Receptacle/Heart.png" id="1_qhayj"]
+[ext_resource type="Texture2D" uid="uid://mmpvpuco84wc" path="res://aart/health/Heart.png" id="1_qhayj"]
 
 [node name="heart_ui" type="Control" unique_id=1616222479]
 custom_minimum_size = Vector2(16, 16)

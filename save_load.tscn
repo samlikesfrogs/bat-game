@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dkd3yoopri5qy" path="res://save_load.gd" id="1_6ywai"]
 [ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="2_dsm26"]
-[ext_resource type="Texture2D" uid="uid://bwglwe4bc5myh" path="res://aart/Theme/Theme Wood/inventory_cell.png" id="3_cerri"]
+[ext_resource type="Texture2D" uid="uid://bwglwe4bc5myh" path="res://aart/UI/Theme Wood/inventory_cell.png" id="3_cerri"]
 [ext_resource type="Texture2D" uid="uid://dbuqmp03hxstd" path="res://aart/inventory_select.png" id="4_2rg3e"]
 [ext_resource type="Texture2D" uid="uid://p3orce7xom2b" path="res://aart/inventory_hover.png" id="5_3ghkq"]
 [ext_resource type="AudioStream" uid="uid://dlpp787yhydl1" path="res://sound/Cozy SFX Volume 1/UI/MENU_HOVER_2.wav" id="6_2rg3e"]
@@ -162,5 +162,5 @@ volume_db = -4.0
 
 [connection signal="pressed" from="GridContainer/Save" to="." method="_on_save_pressed"]
 [connection signal="pressed" from="GridContainer/Load" to="." method="_on_load_pressed"]
-[connection signal="pressed" from="GridContainer/Options" to="." method="_on_save_pressed"]
 [connection signal="pressed" from="GridContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="GridContainer/Options" to="." method="_on_save_pressed"]

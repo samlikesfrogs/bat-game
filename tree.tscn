@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://bt7gffgmvcqmd" path="res://sound/Cozy SFX Volume 1/FOOTSTEPS/WOOD/WOOD_FOOTSTEP_3.wav" id="5_44ud8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gvmkm"]
+resource_local_to_scene = true
 shader = ExtResource("1_d2g23")
 shader_parameter/shake_intensity = 0.0
 shader_parameter/shake_speed = 20.0

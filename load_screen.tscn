@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://d04doy62kl4sb"]
 
 [ext_resource type="Script" uid="uid://drbauqmiv7ff8" path="res://load_screen.gd" id="1_am2fi"]
-[ext_resource type="FontFile" uid="uid://td35nwle7fa6" path="res://aart/Theme/Theme Wood/quaver.ttf" id="1_cjlmp"]
+[ext_resource type="FontFile" uid="uid://td35nwle7fa6" path="res://aart/UI/Theme Wood/quaver.ttf" id="1_cjlmp"]
 [ext_resource type="Texture2D" uid="uid://b4f5g8alvwl4q" path="res://Sprite-0002.png" id="2_7c1vj"]
 [ext_resource type="Texture2D" uid="uid://obyba16p18ol" path="res://aart/tiles/tileset_Grass cliff to grass.png" id="2_60kav"]
 [ext_resource type="Script" uid="uid://boj4xjemfd6c4" path="res://rooms/base.gd" id="3_60kav"]

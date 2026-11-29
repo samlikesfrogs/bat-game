@@ -2,7 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://dhq0nm3i8lcie" path="res://tree_shake.gdshader" id="1_o54ku"]
 [ext_resource type="Texture2D" uid="uid://dev1f8ulbgl62" path="res://aart/decorations/rocks.png" id="2_gtey5"]
-[ext_resource type="Script" uid="uid://7tn7217puji5" path="res://tree.gd" id="3_nnrwk"]
+[ext_resource type="Script" uid="uid://difcrowsua3cq" path="res://rock.gd" id="3_o54ku"]
 [ext_resource type="Script" uid="uid://cmxygikxcer18" path="res://tree_hit_box.gd" id="4_qfe6l"]
 [ext_resource type="AudioStream" uid="uid://5olqbec062qm" path="res://sound/Cozy SFX Volume 1/FOOTSTEPS/STONE/STONE_FOOTSTEP_4.wav" id="5_ch2gp"]
 
@@ -25,7 +25,7 @@ material = SubResource("ShaderMaterial_gvmkm")
 texture = ExtResource("2_gtey5")
 region_enabled = true
 region_rect = Rect2(30, 0, 15, 15)
-script = ExtResource("3_nnrwk")
+script = ExtResource("3_o54ku")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1243323087]
 y_sort_enabled = true
