@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpawnEntry" format=3 uid="uid://detok06dgedk"]
+
+[ext_resource type="PackedScene" uid="uid://kxy4xmjfivi1" path="res://rock.tscn" id="1_57igg"]
+[ext_resource type="Script" uid="uid://brwja5bsnjcpl" path="res://spawn_entry.gd" id="2_jw3uw"]
+
+[resource]
+script = ExtResource("2_jw3uw")
+scene = ExtResource("1_57igg")
+min_count = 3
+max_count = 10
+metadata/_custom_type_script = "uid://brwja5bsnjcpl"

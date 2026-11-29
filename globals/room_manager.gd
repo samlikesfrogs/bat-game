@@ -57,8 +57,8 @@ func load_level(level_path, _target_transition_area:String, _position_offset:Vec
 			room_transitions[prev_id][from_dir]["level"] = scene_path
 			room_transitions[prev_id][from_dir]["id"] = id
 		id += 1
+		time_to_spawn.emit()
 	await get_tree().process_frame
-	time_to_spawn.emit()
 	room_load_end.emit()
 	await SceneTransUi.fade_out()
 	

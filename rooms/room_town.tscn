@@ -3302,7 +3302,7 @@ tile_map_data = PackedByteArray("AAAPAP3/AAAFAAIAAAAPAPz/AAAFAAEAAAAPAPv/AAAFAAA
 tile_set = SubResource("TileSet_7jgn8")
 
 [node name="TownEnter" parent="." unique_id=1130782072 instance=ExtResource("20_op6xp")]
-position = Vector2(288, -80)
+position = Vector2(288, -64)
 level = "uid://k3si0mtpyif8"
 target_transition_area = "TownExit"
 size = 6
