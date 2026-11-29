@@ -2,7 +2,7 @@ extends Sprite2D
 @onready var _hit_box: HitBox = $HitBox
 var hp := 3
 @export var tree_drop_rate: int = randi_range(1, 3)
-@export var spawnable_items:Array = [{"type":"wood", "name":"small log", "function":"", "texture":preload("res://aart/decorations/log.png")}]
+@export var spawnable_items:Array = [{"type":"stone", "name":"small rock", "function":"", "texture":preload("res://aart/decorations/small_rock.png")}]
 var dead:bool = false
 var _direction:Vector2
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D

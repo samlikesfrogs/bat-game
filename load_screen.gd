@@ -12,7 +12,6 @@ func _ready() -> void:
 	DifferentName.visible = false
 	if SaveManager.get_save_file() == null:
 		continue_button.disabled = true
-		continue_button.visible = false
 	RoomManager.room_load_start.connect(_free_load_screen)
 	setup_load_screen()
 	
