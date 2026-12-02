@@ -13,15 +13,15 @@ shader_parameter/shake_intensity = 0.0
 shader_parameter/shake_speed = 20.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7jgn8"]
-radius = 6.5
-height = 26.164492
+radius = 5.068129
+height = 20.08371
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gvmkm"]
 radius = 9.0
 height = 20.0
 
 [node name="Sprite2D" type="Sprite2D" unique_id=1018156118]
-z_index = 3
+z_index = 1
 y_sort_enabled = true
 material = SubResource("ShaderMaterial_gvmkm")
 texture = ExtResource("1_brfkd")
@@ -35,7 +35,7 @@ collision_mask = 258
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1051459328]
 y_sort_enabled = true
-rotation = 0.13962634
+rotation = 0.08726646
 shape = SubResource("CapsuleShape2D_7jgn8")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=229933550]

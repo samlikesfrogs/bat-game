@@ -10,6 +10,12 @@ class_name EnemyStateAttack extends EnemyState
 @onready var hit_box: HitBox = $"../../HitBox"
 @onready var sfx_enemy_attack: AudioStreamPlayer2D = $sfx_enemy_attack
 @onready var ray_cast_2d: RayCast2D = $"../../RayCast2D"
+@onready var ray_cast_2d_2: RayCast2D = $"../../RayCast2D2"
+@onready var ray_cast_2d_4: RayCast2D = $"../../RayCast2D4"
+@onready var ray_cast_2d_3: RayCast2D = $"../../RayCast2D3"
+
+
+var ray_casts:Array[RayCast2D]
 
 var _direction : Vector2 = Vector2.ZERO
 var _player_visible: bool = false
@@ -17,15 +23,17 @@ var animation_finished:bool
 var player_pos
 var i:int =0 
 
-func init() -> void:
-	pass
+func _ready() -> void:
+	ray_casts = [ray_cast_2d, ray_cast_2d_2, ray_cast_2d_3, ray_cast_2d_4]
 
 func enter()-> void:
 	enemy.updateAnim(anim_name)
-	if ray_cast_2d.is_colliding():
+	for raycast in ray_casts:
+		print(raycast)
+		if raycast.is_colliding():
 			navigation_agent_2d.target_position = player.global_position
 			_direction = enemy.global_position.direction_to(navigation_agent_2d.get_next_path_position())
-	else:
+		else:
 			_direction = enemy.global_position.direction_to(player.global_position)
 	enemy.velocity = Vector2.ZERO	
 	animation_finished = false
