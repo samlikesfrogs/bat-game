@@ -285,19 +285,19 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a2xo5")
 }, {
-"duration": 1.0,
+"duration": 0.8,
 "texture": SubResource("AtlasTexture_art4l")
 }, {
-"duration": 1.0,
+"duration": 0.8,
 "texture": SubResource("AtlasTexture_gswnw")
 }, {
-"duration": 1.0,
+"duration": 1.2,
 "texture": SubResource("AtlasTexture_xcnuv")
 }, {
-"duration": 1.0,
+"duration": 1.5,
 "texture": SubResource("AtlasTexture_j55il")
 }, {
-"duration": 1.0,
+"duration": 1.1,
 "texture": SubResource("AtlasTexture_hjies")
 }, {
 "duration": 1.0,
@@ -308,7 +308,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"dash_down",
-"speed": 14.0
+"speed": 13.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -325,19 +325,19 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s3g0c")
 }, {
-"duration": 1.0,
+"duration": 0.4,
 "texture": SubResource("AtlasTexture_35wys")
 }, {
-"duration": 1.0,
+"duration": 0.8,
 "texture": SubResource("AtlasTexture_pjwc4")
 }, {
-"duration": 1.0,
+"duration": 1.2,
 "texture": SubResource("AtlasTexture_or4qq")
 }, {
-"duration": 1.0,
+"duration": 1.5,
 "texture": SubResource("AtlasTexture_hggc2")
 }, {
-"duration": 1.0,
+"duration": 1.1,
 "texture": SubResource("AtlasTexture_b2j0d")
 }, {
 "duration": 1.0,
@@ -348,7 +348,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"dash_up",
-"speed": 16.0
+"speed": 13.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -516,7 +516,7 @@ script = ExtResource("2_r7pn3")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"dash_up"
+animation = &"dash_down"
 autoplay = "idle_down"
 
 [node name="shadow" type="Sprite2D" parent="PlayerSprite" unique_id=199682176]
