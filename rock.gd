@@ -15,7 +15,7 @@ func _take_damage(hurt_box:HurtBox):
 	hp -= hurt_box.damage
 	material.set_shader_parameter("shake_intensity", 1.0)
 	print(material.get_shader_parameter("shake_intensity"))
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.3).timeout
 	material.set_shader_parameter("shake_intensity", 0.0)
 	if hp <= 0:
 		$StaticBody2D/CollisionShape2D.set_deferred("disabled", true)

@@ -41,10 +41,6 @@ region = Rect2(96, 128, 32, 32)
 atlas = ExtResource("2_xoplw")
 region = Rect2(128, 128, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ipcql"]
-atlas = ExtResource("4_pmsee")
-region = Rect2(0, 64, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_jb0mw"]
 atlas = ExtResource("4_pmsee")
 region = Rect2(32, 64, 32, 32)
@@ -279,9 +275,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ipcql")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_jb0mw")
 }, {
 "duration": 1.0,
@@ -293,9 +286,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ipcql")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_jb0mw")
 }, {
 "duration": 1.0,
@@ -306,9 +296,6 @@ animations = [{
 "speed": 6.0
 }, {
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ipcql")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jb0mw")
 }, {
@@ -646,8 +633,8 @@ height = 12.0
 radius = 12.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v7niv"]
-radius = 8.0
-height = 16.0
+radius = 6.0
+height = 12.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wqxq1"]
 radius = 6.0
@@ -675,6 +662,7 @@ color_ramp = SubResource("GradientTexture1D_wqxq1")
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1672910458 groups=["enemies"]]
 z_index = 1
+y_sort_enabled = true
 collision_layer = 256
 collision_mask = 304
 motion_mode = 1
@@ -685,7 +673,7 @@ metadata/_edit_group_ = true
 unique_name_in_owner = true
 position = Vector2(-1, 0)
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"walk_down"
+animation = &"idle_side"
 autoplay = "idle_down"
 
 [node name="shadow" type="Sprite2D" parent="EnemySprite" unique_id=401911381]
@@ -716,7 +704,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="detection" type="CollisionShape2D" parent="Detection" unique_id=1151591777]
-position = Vector2(0, 10)
+position = Vector2(0, 12)
 shape = SubResource("CapsuleShape2D_v7niv")
 
 [node name="FOV" type="Area2D" parent="." unique_id=225993243]
@@ -809,7 +797,6 @@ simplify_path = true
 radius = 6.0
 time_horizon_agents = 0.5
 time_horizon_obstacles = 5.0
-debug_enabled = true
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2029569116]
 z_index = 2

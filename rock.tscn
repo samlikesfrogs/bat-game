@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://kxy4xmjfivi1"]
 
-[ext_resource type="Shader" uid="uid://dhq0nm3i8lcie" path="res://tree_shake.gdshader" id="1_o54ku"]
+[ext_resource type="Shader" uid="uid://whblu33p1lap" path="res://rock.gdshader" id="1_o54ku"]
 [ext_resource type="Texture2D" uid="uid://dev1f8ulbgl62" path="res://aart/decorations/rocks.png" id="2_gtey5"]
 [ext_resource type="Script" uid="uid://difcrowsua3cq" path="res://rock.gd" id="3_o54ku"]
 [ext_resource type="Script" uid="uid://c0e7mivnjmiu2" path="res://rock_hit_box.gd" id="4_o54ku"]
