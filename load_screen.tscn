@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b4f5g8alvwl4q" path="res://Sprite-0002.png" id="2_7c1vj"]
 [ext_resource type="Texture2D" uid="uid://obyba16p18ol" path="res://aart/tiles/tileset_Grass cliff to grass.png" id="2_60kav"]
 [ext_resource type="Script" uid="uid://boj4xjemfd6c4" path="res://rooms/base.gd" id="3_60kav"]
+[ext_resource type="Texture2D" uid="uid://bucsww31plw4s" path="res://aart/tempbackground.png" id="4_c6exi"]
 [ext_resource type="Texture2D" uid="uid://cyoloekfd77hw" path="res://menu_button.png" id="5_i7t6u"]
 [ext_resource type="PackedScene" uid="uid://csmi717a3mp8p" path="res://rooms/player_spawner.tscn" id="6_0vmyo"]
 [ext_resource type="Texture2D" uid="uid://3vevrp11ajcm" path="res://menu_button_select.png" id="6_i7t6u"]
@@ -120,7 +121,15 @@ offset_right = 40.0
 offset_bottom = 40.0
 metadata/_edit_use_anchors_ = true
 
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=557399397]
+layout_mode = 0
+offset_top = -16.0
+offset_right = 320.0
+offset_bottom = 192.0
+texture = ExtResource("4_c6exi")
+
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=654444469]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

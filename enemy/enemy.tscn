@@ -674,7 +674,7 @@ scale_max = 3.0
 color_ramp = SubResource("GradientTexture1D_wqxq1")
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1672910458 groups=["enemies"]]
-z_index = 2
+z_index = 1
 collision_layer = 256
 collision_mask = 304
 motion_mode = 1

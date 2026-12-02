@@ -15,6 +15,8 @@ var current_id: int = -1
 var id: int = 0
 var boss_room_exists:bool = false
 signal time_to_spawn
+var room_grid:Dictionary = {}
+var room_coords: Dictionary = {}
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -28,6 +30,12 @@ func load_level(level_path, _target_transition_area:String, _position_offset:Vec
 	prev_id = current_id
 	current_id = room_id if room_id != -1 else id
 	
+	if room_id >= 1:
+		var new_coord := Vector2i.ZERO
+		if prev_id != -1 and from_dir != -1 and room_coords.has(prev_id):
+			new_coord = room_coords[prev_id] + dir_to_vec(from_dir)
+		room_grid[new_coord] = current_id
+		room_coords[current_id] = new_coord
 	get_tree().paused = true
 	target_transition_area = _target_transition_area
 	position_offset = _position_offset
@@ -70,3 +78,10 @@ func go_back(_target_transition_area:String, _position_offset:Vector2):
 	var previous = rooms[prev_id]
 	load_level(previous, _temp_trans, _temp_offset, true, prev_id)
 	
+func dir_to_vec(side:int)->Vector2i:
+	match side:
+		0: return Vector2i(-1, 0)
+		1: return Vector2i(1, 0)
+		2: return Vector2i(0, -1)
+		3: return Vector2i(0, 1)
+	return Vector2i.ZERO

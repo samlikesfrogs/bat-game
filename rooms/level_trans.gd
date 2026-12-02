@@ -56,40 +56,69 @@ func _ready() -> void:
 			#self.is_return_door = true
 			
 		elif (self.level == null) and not self.is_return_door:
-			var possible_rooms:Array = []
-			var boss_room:String = ""
-			var dead_end:String = ""
-			var count:int = 0
+			var my_coord :Vector2i = RoomManager.room_coords.get(RoomManager.current_id, Vector2i.ZERO)
+			var target_coord: Vector2i = my_coord + RoomManager.dir_to_vec(side)
 			
-			match side:
-				SIDE.LEFT:
-					possible_rooms = possible_rooms_left
-					boss_room = "res://rooms/room_r_end.tscn"
-					dead_end = "res://rooms/room_r_0.tscn"
-				SIDE.RIGHT:
-					possible_rooms = possible_rooms_right
-					boss_room = "res://rooms/room_l_end.tscn"
-					dead_end = "res://rooms/room_l_0.tscn"
-				SIDE.TOP:
-					possible_rooms = possible_rooms_top
-					boss_room = "res://rooms/room_d_end.tscn"
-					dead_end = "res://rooms/room_d_0.tscn"
-				SIDE.BOTTOM:
-					possible_rooms = possible_rooms_bottom
-					boss_room = "res://rooms/room_u_end.tscn"
-					dead_end = "res://rooms/room_u_0.tscn"
-			for i in RoomManager.rooms.size():
-				if RoomManager.rooms[i] in possible_rooms:
-					count += 1
-			if count >= 2:
-				if not RoomManager.boss_room_exists:
-					self.level = boss_room
-					RoomManager.boss_room_exists = true
-				else:
-					self.level = dead_end
+			if RoomManager.room_grid.has(target_coord):
+				var existing_id:int = RoomManager.room_grid[target_coord]
+				self.level = RoomManager.rooms[existing_id]
+				RoomManager.room_transitions[RoomManager.current_id][side]["level"]=self.level
+				RoomManager.room_transitions[RoomManager.current_id][side]["id"]=existing_id
 			else:
-				self.level = possible_rooms.pick_random()
-			RoomManager.room_transitions[RoomManager.current_id][side]["level"] = self.level	
+				var possible_rooms:Array = []
+				var boss_room:String = ""
+				var dead_end:String = ""
+				var count:int = 0
+			
+				match side:
+					SIDE.LEFT:
+						possible_rooms = possible_rooms_left
+						boss_room = "res://rooms/room_r_end.tscn"
+						dead_end = "res://rooms/room_r_0.tscn"
+					SIDE.RIGHT:
+						possible_rooms = possible_rooms_right
+						boss_room = "res://rooms/room_l_end.tscn"
+						dead_end = "res://rooms/room_l_0.tscn"
+					SIDE.TOP:
+						possible_rooms = possible_rooms_top
+						boss_room = "res://rooms/room_d_end.tscn"
+						dead_end = "res://rooms/room_d_0.tscn"
+					SIDE.BOTTOM:
+						possible_rooms = possible_rooms_bottom
+						boss_room = "res://rooms/room_u_end.tscn"
+						dead_end = "res://rooms/room_u_0.tscn"
+				for i in RoomManager.rooms.size():
+					if RoomManager.rooms[i] in possible_rooms:
+						count += 1
+				var valid_pool:Array = []
+				for room in possible_rooms:
+					var fits_here := true
+					for side in [SIDE.LEFT, SIDE.RIGHT, SIDE.TOP, SIDE.BOTTOM]:
+						var opposite_side
+						match side:
+							SIDE.LEFT: opposite_side = SIDE.RIGHT
+							SIDE.RIGHT: opposite_side = SIDE.LEFT
+							SIDE.TOP: opposite_side = SIDE.BOTTOM
+							SIDE.BOTTOM: opposite_side = SIDE.TOP
+						if side == opposite_side:
+							continue
+						var adj_coord:Vector2i = target_coord + RoomManager.dir_to_vec(side)
+						if RoomManager.room_grid.has(adj_coord):
+							var adj_scene:String = RoomManager.rooms[RoomManager.room_grid[adj_coord]]
+							if get_room_door(room, side) != get_room_door(adj_scene, opposite_side):
+								fits_here=false
+								break
+					if fits_here:
+						valid_pool.append(room)
+				if count >= 2 or valid_pool.is_empty():
+					if not RoomManager.boss_room_exists:
+						self.level = boss_room
+						RoomManager.boss_room_exists = true
+					else:
+						self.level = dead_end
+				else:
+					self.level = valid_pool.pick_random()
+				RoomManager.room_transitions[RoomManager.current_id][side]["level"] = self.level	
 
 	monitoring = false
 	player_pos()
@@ -98,6 +127,19 @@ func _ready() -> void:
 	monitoring = true
 	body_entered.connect(on_player_entered)
 	update_area()
+
+func get_room_door(scene_path:String, check_side:SIDE)->bool:
+	var file_name:= scene_path.get_file()
+	var parts := file_name.split("_")
+	if parts.size() < 2:
+		return false
+	var letters := parts[1]
+	match check_side:
+		SIDE.LEFT: return "l" in letters
+		SIDE.RIGHT: return "r" in letters
+		SIDE.TOP: return "u" in letters
+		SIDE.BOTTOM: return "d" in letters
+	return false
 	
 func on_player_entered(_player:Node2D):
 	if RoomManager.current_id != -1:
