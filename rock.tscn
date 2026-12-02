@@ -20,13 +20,14 @@ height = 14.0
 radius = 7.0
 height = 14.0
 
-[node name="Sprite2D" type="Sprite2D" unique_id=1018156118 groups=["navigation_polygon_source_geometry_group"]]
+[node name="Sprite2D" type="Sprite2D" unique_id=1018156118]
 z_index = 1
-y_sort_enabled = true
+z_as_relative = false
 material = SubResource("ShaderMaterial_gvmkm")
 texture = ExtResource("2_gtey5")
 region_enabled = true
 region_rect = Rect2(30, 0, 15, 15)
+region_filter_clip_enabled = true
 script = ExtResource("3_o54ku")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1243323087]

@@ -13,9 +13,8 @@ func _ready() -> void:
 func _take_damage(hurt_box:HurtBox):
 	audio_stream_player_2d.play()
 	hp -= hurt_box.damage
-	var _damage_position = hurt_box.global_position
-	_direction = (self.global_position).direction_to(_damage_position)
-	material.set_shader_parameter("shake_intensity", 0.4)
+	material.set_shader_parameter("shake_intensity", 1.0)
+	print(material.get_shader_parameter("shake_intensity"))
 	await get_tree().create_timer(0.5).timeout
 	material.set_shader_parameter("shake_intensity", 0.0)
 	if hp <= 0:
