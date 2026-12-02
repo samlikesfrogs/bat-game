@@ -29,7 +29,6 @@ func _ready() -> void:
 func enter()-> void:
 	enemy.updateAnim(anim_name)
 	for raycast in ray_casts:
-		print(raycast)
 		if raycast.is_colliding():
 			navigation_agent_2d.target_position = player.global_position
 			_direction = enemy.global_position.direction_to(navigation_agent_2d.get_next_path_position())

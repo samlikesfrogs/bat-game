@@ -3,9 +3,11 @@ class_name Room extends Node2D
 @export var excluded_physics_layer:int = 0
 @onready var floor_layer:TileMapLayer = $base
 @onready var wall_layer:TileMapLayer = get_node_or_null("on top of base")
+@onready var nav_region:NavigationRegion2D=$NavigationRegion2D
 var spawned:= false
 var tracked_spawns:Array[Node2D] = []
 var room_id:= -1
+
 
 func _ready() -> void:
 	room_id=RoomManager.current_id
@@ -45,9 +47,12 @@ func spawn_everything():
 			var cell: Vector2i = open_cells.pop_back()
 			var thing_instance := entry.scene.instantiate() as Node2D
 			thing_instance.global_position = floor_layer.to_global(floor_layer.map_to_local(cell))
+			if thing_instance is not Enemy:
+				thing_instance.get_node("StaticBody2D").add_to_group("navigation_polygon_source_geometry_group")
 			add_child(thing_instance)
 			tracked_spawns.append(thing_instance)
 		save_room_state()
+	nav_region.bake_navigation_polygon()
 
 func get_open_cells()->Array[Vector2i]:
 	var blocked_cells:Array[Vector2i] = wall_layer.get_used_cells() if wall_layer else []
@@ -75,4 +80,4 @@ func save_room_state():
 				"pos": thing.global_position
 			})
 	RoomManager.room_spawns[room_id] = spawns_to_save
-		
+	

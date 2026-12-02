@@ -20,7 +20,7 @@ height = 14.0
 radius = 7.0
 height = 14.0
 
-[node name="Sprite2D" type="Sprite2D" unique_id=1018156118]
+[node name="Sprite2D" type="Sprite2D" unique_id=1018156118 groups=["navigation_polygon_source_geometry_group"]]
 z_index = 1
 y_sort_enabled = true
 material = SubResource("ShaderMaterial_gvmkm")
