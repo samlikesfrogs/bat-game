@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("2_8r3fo")
 scene = ExtResource("1_65emk")
-min_count = 2
-max_count = 6
+min_count = 10
+max_count = 10
 metadata/_custom_type_script = "uid://brwja5bsnjcpl"

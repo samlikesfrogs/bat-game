@@ -2,7 +2,7 @@ class_name Room extends Node2D
 @export var spawn_entries:Array[SpawnEntry]=[]
 @export var excluded_physics_layer:int = 0
 @onready var floor_layer:TileMapLayer = $base
-@onready var wall_layer:TileMapLayer = get_node_or_null("on top of base")
+@onready var wall_layer:TileMapLayer = $"on top of base"
 @onready var nav_region:NavigationRegion2D=$NavigationRegion2D
 var spawned:= false
 var tracked_spawns:Array[Node2D] = []
