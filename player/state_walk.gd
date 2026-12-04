@@ -29,7 +29,7 @@ func Process(_delta:float)  -> State:
 	
 	
 func HandleInput(_event:InputEvent)  -> State:
-	if _event.is_action_pressed("attack"):
+	if _event.is_action_pressed("attack") and player.can_shoot:
 		return attack
 	elif _event.is_action_pressed("dash"):
 		return dash

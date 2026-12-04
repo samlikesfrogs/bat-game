@@ -6,6 +6,7 @@ func _ready() -> void:
 	PlayerManager.player.shoot.connect(_on_player_shoot)
 
 func _on_player_shoot(pos, dir) -> void:
+	PlayerManager.player.shots_taken +=1
 	bullet = BULLET.instantiate()
 	bullet.position = pos
 	bullet.direction = dir

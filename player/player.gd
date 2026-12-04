@@ -13,27 +13,27 @@ var cardinal_dir: Vector2 = Vector2.DOWN
 var direction: Vector2 = Vector2.ZERO
 var view
 var invulnerable:bool=false
-var can_shoot:bool
-@export var shoot_cooldown:float 
+var can_shoot:bool 
+@export var shoot_cooldown:float = 0.65
 var _timer:float
 @onready var player_sprite: AnimatedSprite2D = $PlayerSprite
+var shots_taken:=0
 
 const DIR_4 = [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]
 
 signal shoot
 signal inventory_opened 
 signal player_damaged(hurt_box:HurtBox)
-#signal player_destroyed(hurt_box:HurtBox)
 
 var connected_joypads
 
 func _ready():
+	_timer = shoot_cooldown
 	update_hp(99)
 	hit_box.Damaged.connect(_take_damage)
 	PlayerManager.player = self
 	state_machine.Initialize(self)
 	player_sprite.flip_h = false
-	can_shoot = true
 	
 func _process(_delta):
 	direction = Input.get_vector("left", "right", "up", "down")
@@ -42,10 +42,15 @@ func _process(_delta):
 		can_shoot = false
 	if can_shoot == false:
 		_timer -= _delta
-		if _timer < 0:
+		if _timer <= 0:
+			shots_taken=0
 			can_shoot = true
-	else:
-		_timer = shoot_cooldown
+			if shots_taken == 3:
+				_timer = 2.0
+			else:
+				_timer = shoot_cooldown + shots_taken*0.3
+	print(_timer)
+	print("shots taken", shots_taken)
 	if Input.is_action_just_pressed("inventory"):
 		inventory_opened.emit()
 	
@@ -88,7 +93,8 @@ func updateAnim(state:String):
 	player_sprite.play (state + "_" + AnimDirection())
 	
 func _on_player_sprite_animation_finished() -> void:
-	can_shoot = true
+	#can_shoot = true
+	pass
 
 func _take_damage(hurt_box:HurtBox) -> void:
 	if invulnerable == true:

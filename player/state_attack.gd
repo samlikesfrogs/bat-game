@@ -29,17 +29,12 @@ func Process(_delta:float)  -> State:
 	if attacking == false:
 		return idle
 	elif attacking == true and Input.is_action_just_pressed("attack"):
+		"shooting attack???"
 		shoot_buffer=true
 		get_tree().create_timer(shoot_buffer_timer).timeout.connect(on_shoot_buffer_timeout)
 	if shoot_buffer:
 		Enter()
 		shoot_buffer=false
-	return null
-	
-func Physics(_delta:float)  -> State:
-	return null
-	
-func HandleInput(_event:InputEvent)  -> State:
 	return null
 
 func EndAttack()->void:
