@@ -12,7 +12,7 @@ var walking:bool
 var direction:Vector2 = Vector2.ZERO
 
 func Enter() -> void:
-
+	player.attack()
 	if player.direction == Vector2.ZERO:
 		player.updateAnim("attackstand")
 		direction = player.cardinal_dir 
@@ -28,13 +28,6 @@ func Process(_delta:float)  -> State:
 	player.velocity = direction * -move_speed
 	if attacking == false:
 		return idle
-	elif attacking == true and Input.is_action_just_pressed("attack"):
-		"shooting attack???"
-		shoot_buffer=true
-		get_tree().create_timer(shoot_buffer_timer).timeout.connect(on_shoot_buffer_timeout)
-	if shoot_buffer:
-		Enter()
-		shoot_buffer=false
 	return null
 
 func EndAttack()->void:

@@ -2,57 +2,74 @@ extends CharacterBody2D
 class_name Player
 
 @onready var inventory_ui: CanvasLayer = $inventory_ui
-@export var hp: int = 12
-@export var max_hp: int = 12
 @onready var hit_box: HitBox = $HitBox
 @onready var state_machine : PlayerStateMachine = $PlayerStateMachine
-var inventory_ui_visible:bool = false
+@onready var player_sprite: AnimatedSprite2D = $PlayerSprite
 
+@export var hp: int = 12
+@export var max_hp: int = 12
+@export var max_ammo:int = 3
+@export var cooldown_per:Array[float]=[ 1.9, 1.3, 0.9]
+@export var fire_rate_cooldown:float = 0.15
+
+var inventory_ui_visible:bool = false
 var last_angle: float = PI/2
 var cardinal_dir: Vector2 = Vector2.DOWN
 var direction: Vector2 = Vector2.ZERO
-var view
 var invulnerable:bool=false
-var can_shoot:bool 
-@export var shoot_cooldown:float = 0.65
-var _timer:float
-@onready var player_sprite: AnimatedSprite2D = $PlayerSprite
-var shots_taken:=0
+var recharge_timer:float=0.0
+var fire_timer:float = 0.0
+var ammo:int
 
 const DIR_4 = [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]
 
 signal shoot
 signal inventory_opened 
 signal player_damaged(hurt_box:HurtBox)
+signal shots_fired(current_ammo, max_ammo, progress)
 
 var connected_joypads
 
 func _ready():
-	_timer = shoot_cooldown
+	ammo = max_ammo
 	update_hp(99)
 	hit_box.Damaged.connect(_take_damage)
 	PlayerManager.player = self
 	state_machine.Initialize(self)
 	player_sprite.flip_h = false
 	
-func _process(_delta):
+func _process(delta):
 	direction = Input.get_vector("left", "right", "up", "down")
-	if Input.is_action_just_pressed("attack") and can_shoot:
-		shoot.emit(position, cardinal_dir)
-		can_shoot = false
-	if can_shoot == false:
-		_timer -= _delta
-		if _timer <= 0:
-			shots_taken=0
-			can_shoot = true
-			if shots_taken == 3:
-				_timer = 2.0
+	if fire_timer > 0.0:
+		fire_timer -= delta
+	if ammo < max_ammo:
+		recharge_timer-= delta
+		var total_time = cooldown_per[ammo]
+		var progress = 1.0 - (recharge_timer/total_time)
+		shots_fired.emit(ammo, max_ammo, progress) #for ui later....
+		if recharge_timer<=0.0:
+			ammo+=1
+			if ammo < max_ammo:
+				recharge_timer = cooldown_per[ammo]
 			else:
-				_timer = shoot_cooldown + shots_taken*0.3
-	print(_timer)
-	print("shots taken", shots_taken)
+				shots_fired.emit(ammo, max_ammo, 1.0)
 	if Input.is_action_just_pressed("inventory"):
 		inventory_opened.emit()
+			
+func attack():
+	var was_full = (ammo==max_ammo)
+	ammo -=1
+	fire_timer=fire_rate_cooldown
+	if was_full:
+		recharge_timer=cooldown_per[ammo]
+	else:
+		var old_max = cooldown_per[ammo+1]if (ammo+1)<max_ammo else cooldown_per[ammo]
+		var current_progress = 1.0 - (recharge_timer/old_max)if old_max>0 else 0.0
+		recharge_timer=cooldown_per[ammo]*(1.0-current_progress)
+		
+	print("Ammo: ", ammo, " | Timer: ", recharge_timer)
+	shots_fired.emit(ammo, max_ammo, 0.0)
+	shoot.emit(position, cardinal_dir)
 	
 func _physics_process(_delta):
 	move_and_slide()

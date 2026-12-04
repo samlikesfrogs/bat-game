@@ -23,8 +23,9 @@ func Physics(_delta:float)  -> State:
 func HandleInput(_event:InputEvent)  -> State:
 	if player.direction != Vector2.ZERO:
 		return walk
-	if _event.is_action_pressed("attack") and player.can_shoot:
-		return attack
+	if _event.is_action_pressed("attack"):
+		if player.ammo > 0 and player.fire_timer<=0.0:
+			return attack
 	elif _event.is_action_pressed("dash"):
 		return dash
 	return null
