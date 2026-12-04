@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b4f5g8alvwl4q" path="res://Sprite-0002.png" id="2_7c1vj"]
 [ext_resource type="Texture2D" uid="uid://obyba16p18ol" path="res://aart/tiles/tileset_Grass cliff to grass.png" id="2_60kav"]
 [ext_resource type="Script" uid="uid://boj4xjemfd6c4" path="res://rooms/base.gd" id="3_60kav"]
-[ext_resource type="Texture2D" uid="uid://bucsww31plw4s" path="res://aart/tempbackground.png" id="4_c6exi"]
+[ext_resource type="Texture2D" uid="uid://bwwpxuip0juf1" path="res://aart/tempbackgroundnew.png" id="4_c6exi"]
 [ext_resource type="Texture2D" uid="uid://cyoloekfd77hw" path="res://menu_button.png" id="5_i7t6u"]
 [ext_resource type="PackedScene" uid="uid://csmi717a3mp8p" path="res://rooms/player_spawner.tscn" id="6_0vmyo"]
 [ext_resource type="Texture2D" uid="uid://3vevrp11ajcm" path="res://menu_button_select.png" id="6_i7t6u"]
