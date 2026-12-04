@@ -2,7 +2,6 @@ extends CharacterBody2D
 class_name Enemy
 #why can this mf jump into a cactus
 @export var hp: int = 3
-@export var aggrorange: = 128
 @onready var sprite:AnimatedSprite2D = $EnemySprite
 @onready var _hit_box: HitBox = $HitBox
 @onready var state_machine : EnemyStateMachine = $EnemyStateMachine

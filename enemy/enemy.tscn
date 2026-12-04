@@ -766,6 +766,7 @@ pitch_scale = 2.0
 
 [node name="chase" type="Node" parent="EnemyStateMachine" unique_id=410512597 node_paths=PackedStringArray("next_state")]
 script = ExtResource("7_5ffra")
+aggroed = 3.0
 next_state = NodePath("../goin")
 
 [node name="sfx_enemy_walk" type="AudioStreamPlayer2D" parent="EnemyStateMachine/chase" unique_id=1908937263]
