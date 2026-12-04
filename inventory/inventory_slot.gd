@@ -14,11 +14,11 @@ var item = null
 
 func _ready() -> void:
 	info_panel.visible = false
-	self.mouse_entered.connect(self.grab_focus)
 	self.focus_entered.connect(_on_focus_entered)
 	self.focus_exited.connect(_on_focus_exited)
 	self.pressed.connect(_on_pressed)
 	self.gui_input.connect(_on_item_button_gui_input)
+	self.mouse_entered.connect(self.grab_focus)
 	
 func _on_focus_entered():
 	if item != null and not info_panel.visible:
