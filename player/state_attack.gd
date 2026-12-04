@@ -2,7 +2,7 @@ class_name State_Attack extends State
 
 var attacking: bool = false
 
-@export var move_speed : float = 250.0
+@export var move_speed : float = 200.0
 @onready var idle : State_Idle = $"../idle"
 @onready var walk: State_Walk = $"../walk"
 var shoot_buffer:bool = false
@@ -12,22 +12,20 @@ var walking:bool
 var direction:Vector2 = Vector2.ZERO
 
 func Enter() -> void:
-	player.velocity = direction * -400.0
+
 	if player.direction == Vector2.ZERO:
 		player.updateAnim("attackstand")
-		standing = true
+		direction = player.cardinal_dir 
 	else:
 		player.updateAnim("attackwalk")
-		walking = true
-	direction = player.direction
-	if direction == Vector2.ZERO:
-		direction = player.cardinal_dir
+		direction = player.direction
 	attacking = true
 	
 func Exit() -> void:
 	pass
 	
 func Process(_delta:float)  -> State:
+	player.velocity = direction * -move_speed
 	if attacking == false:
 		return idle
 	elif attacking == true and Input.is_action_just_pressed("attack"):
@@ -36,7 +34,6 @@ func Process(_delta:float)  -> State:
 	if shoot_buffer:
 		Enter()
 		shoot_buffer=false
-	player.velocity -= player.velocity * 10 * _delta
 	return null
 	
 func Physics(_delta:float)  -> State:
