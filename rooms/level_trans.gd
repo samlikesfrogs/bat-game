@@ -1,11 +1,8 @@
 @tool
 class_name LvlTrans extends Area2D
-enum SIDE{LEFT, RIGHT, TOP, BOTTOM}
 
-var possible_rooms_right:Array=["res://rooms/room_ld_0.tscn", "res://rooms/room_lr_0.tscn", "res://rooms/room_lu_0.tscn","res://rooms/room_ldu_0.tscn"]
-var possible_rooms_left:Array=["res://rooms/room_lr_0.tscn", "res://rooms/room_rd_0.tscn", "res://rooms/room_ru_0.tscn"]
-var possible_rooms_bottom:Array=["res://rooms/room_ud_0.tscn", "res://rooms/room_ru_0.tscn", "res://rooms/room_lu_0.tscn","res://rooms/room_ldu_0.tscn"]
-var possible_rooms_top:Array=["res://rooms/room_ud_0.tscn","res://rooms/room_ld_0.tscn", "res://rooms/room_rd_0.tscn","res://rooms/room_ldu_0.tscn"]
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+
 @export var is_return_door:bool = false
 @export_file("*.tscn") var level
 @export var target_transition_area :String
@@ -17,7 +14,13 @@ var possible_rooms_top:Array=["res://rooms/room_ud_0.tscn","res://rooms/room_ld_
 	set(value):
 		side = value
 		update_area()
-@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+		
+enum SIDE{LEFT, RIGHT, TOP, BOTTOM}
+
+var possible_rooms_right:Array=["res://rooms/room_ld_0.tscn", "res://rooms/room_lr_0.tscn", "res://rooms/room_lu_0.tscn","res://rooms/room_ldu_0.tscn"]
+var possible_rooms_left:Array=["res://rooms/room_lr_0.tscn", "res://rooms/room_rd_0.tscn", "res://rooms/room_ru_0.tscn"]
+var possible_rooms_bottom:Array=["res://rooms/room_ud_0.tscn", "res://rooms/room_ru_0.tscn", "res://rooms/room_lu_0.tscn","res://rooms/room_ldu_0.tscn"]
+var possible_rooms_top:Array=["res://rooms/room_ud_0.tscn","res://rooms/room_ld_0.tscn", "res://rooms/room_rd_0.tscn","res://rooms/room_ldu_0.tscn"]
 var position_offset:Vector2 = Vector2.ZERO
 var i:int = 0
 var end:bool =  false
@@ -25,6 +28,8 @@ var leftcount:int = 0
 var rightcount:int = 0
 var upcount:int = 0
 var downcount:int = 0
+var temp_level_storage:String
+var is_locked:bool =  false
 
 func _ready() -> void:
 	if not RoomManager.room_transitions.has(RoomManager.current_id):
@@ -93,9 +98,9 @@ func _ready() -> void:
 				var valid_pool:Array = []
 				for room in possible_rooms:
 					var fits_here := true
-					for side in [SIDE.LEFT, SIDE.RIGHT, SIDE.TOP, SIDE.BOTTOM]:
+					for check_side in [SIDE.LEFT, SIDE.RIGHT, SIDE.TOP, SIDE.BOTTOM]:
 						var opposite_side
-						match side:
+						match check_side:
 							SIDE.LEFT: opposite_side = SIDE.RIGHT
 							SIDE.RIGHT: opposite_side = SIDE.LEFT
 							SIDE.TOP: opposite_side = SIDE.BOTTOM
@@ -124,9 +129,21 @@ func _ready() -> void:
 	player_pos()
 	await RoomManager.room_load_end
 	await get_tree().physics_frame
-	monitoring = true
+	if get_tree(). get_nodes_in_group("enemies").size()>0:
+		set_door_locked(true)
+	else:
+		set_door_locked(false)
 	body_entered.connect(on_player_entered)
 	update_area()
+
+func _process(delta: float) -> void:
+	if get_tree().get_nodes_in_group("enemies").size()==0:
+		set_door_locked(false)
+		
+func set_door_locked(locked:bool):
+	is_locked = locked
+	self.monitoring = not locked
+	print(self.monitoring)
 
 func get_room_door(scene_path:String, check_side:SIDE)->bool:
 	var file_name:= scene_path.get_file()
