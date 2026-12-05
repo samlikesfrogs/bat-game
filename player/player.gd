@@ -32,6 +32,7 @@ var connected_joypads
 
 func _ready():
 	ammo = max_ammo
+	shots_fired.emit(ammo,max_ammo, 1.0)
 	update_hp(99)
 	hit_box.Damaged.connect(_take_damage)
 	PlayerManager.player = self
@@ -66,8 +67,6 @@ func attack():
 		var old_max = cooldown_per[ammo+1]if (ammo+1)<max_ammo else cooldown_per[ammo]
 		var current_progress = 1.0 - (recharge_timer/old_max)if old_max>0 else 0.0
 		recharge_timer=cooldown_per[ammo]*(1.0-current_progress)
-		
-	print("Ammo: ", ammo, " | Timer: ", recharge_timer)
 	shots_fired.emit(ammo, max_ammo, 0.0)
 	shoot.emit(position, cardinal_dir)
 	
@@ -108,10 +107,6 @@ func AnimDirection() -> String:
 		
 func updateAnim(state:String):
 	player_sprite.play (state + "_" + AnimDirection())
-	
-func _on_player_sprite_animation_finished() -> void:
-	#can_shoot = true
-	pass
 
 func _take_damage(hurt_box:HurtBox) -> void:
 	if invulnerable == true:
@@ -121,7 +116,6 @@ func _take_damage(hurt_box:HurtBox) -> void:
 		player_damaged.emit(hurt_box)
 	else:
 		pass
-		#player_destroyed.emit(hurt_box)	
 		
 func update_hp(delta:int):
 	hp=clampi(hp+delta, 0, max_hp)
