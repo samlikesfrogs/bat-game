@@ -58,15 +58,9 @@ func _process(delta):
 		inventory_opened.emit()
 			
 func attack():
-	var was_full = (ammo==max_ammo)
 	ammo -=1
 	fire_timer=fire_rate_cooldown
-	if was_full:
-		recharge_timer=cooldown_per[ammo]
-	else:
-		var old_max = cooldown_per[ammo+1]if (ammo+1)<max_ammo else cooldown_per[ammo]
-		var current_progress = 1.0 - (recharge_timer/old_max)if old_max>0 else 0.0
-		recharge_timer=cooldown_per[ammo]*(1.0-current_progress)
+	recharge_timer=cooldown_per[ammo]
 	shots_fired.emit(ammo, max_ammo, 0.0)
 	shoot.emit(position, cardinal_dir)
 	

@@ -13,8 +13,8 @@ shader_parameter/shake_intensity = 0.0
 shader_parameter/shake_speed = 20.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7jgn8"]
-radius = 5.977167
-height = 20.098206
+radius = 4.9809732
+height = 23.908672
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gvmkm"]
 radius = 9.0
@@ -34,7 +34,7 @@ collision_mask = 258
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1051459328]
 y_sort_enabled = true
-position = Vector2(0, 2)
+position = Vector2(1, -1)
 rotation = 0.08726646
 shape = SubResource("CapsuleShape2D_7jgn8")
 

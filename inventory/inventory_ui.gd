@@ -35,7 +35,6 @@ func _on_inventory_updated():
 	var child_count = grid_container.get_child_count()
 	if child_count > 0:
 		var target_index = clampi(previous_focus_index, 0, child_count -1)
-		print("target index", target_index)
 		await get_tree().process_frame
 		grid_container.get_child(target_index).grab_focus.call_deferred()
 

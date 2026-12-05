@@ -25,7 +25,10 @@ func HandleInput(_event:InputEvent)  -> State:
 		return walk
 	if _event.is_action_pressed("attack"):
 		if player.ammo > 0 and player.fire_timer<=0.0:
-			return attack
+			if get_tree().current_scene.scene_file_path=="res://rooms/room_town.tscn":
+				return null
+			else:
+				return attack
 	elif _event.is_action_pressed("dash"):
 		return dash
 	return null
