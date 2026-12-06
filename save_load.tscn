@@ -126,6 +126,7 @@ custom_maximum_size = Vector2(35, 14)
 layout_mode = 2
 focus_neighbor_top = NodePath("../Options")
 focus_neighbor_bottom = NodePath("../Load")
+theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_fonts/font = ExtResource("2_dsm26")
 theme_override_font_sizes/font_size = 8
 theme_override_styles/normal = SubResource("StyleBoxTexture_7jgn8")
@@ -141,6 +142,7 @@ custom_maximum_size = Vector2(35, 14)
 layout_mode = 2
 focus_neighbor_top = NodePath("../Save")
 focus_neighbor_bottom = NodePath("../Options")
+theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_fonts/font = ExtResource("2_dsm26")
 theme_override_font_sizes/font_size = 8
 theme_override_styles/normal = SubResource("StyleBoxTexture_wqxq1")
@@ -157,6 +159,7 @@ custom_maximum_size = Vector2(35, 14)
 layout_mode = 2
 focus_neighbor_top = NodePath("../Load")
 focus_neighbor_bottom = NodePath("../Save")
+theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_fonts/font = ExtResource("2_dsm26")
 theme_override_font_sizes/font_size = 8
 theme_override_styles/normal = SubResource("StyleBoxTexture_v7niv")
@@ -177,6 +180,17 @@ process_mode = 3
 position = Vector2(19, -28)
 stream = ExtResource("6_2rg3e")
 volume_db = -4.0
+
+[node name="Label" type="Label" parent="." unique_id=1126586889]
+layout_mode = 0
+offset_left = 22.0
+offset_top = -23.0
+offset_right = 205.0
+theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_fonts/font = ExtResource("2_dsm26")
+theme_override_font_sizes/font_size = 8
+text = "Cannot save game while there
+are unfought enemies!"
 
 [connection signal="pressed" from="GridContainer/Save" to="." method="_on_save_pressed"]
 [connection signal="pressed" from="GridContainer/Load" to="." method="_on_load_pressed"]

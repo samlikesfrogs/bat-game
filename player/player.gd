@@ -118,7 +118,11 @@ func update_hp(delta:int):
 func make_invulnerable( _duration) -> void:
 	invulnerable = true
 	$HitBox/CollisionShape2D.set_deferred("disabled", true)
-	
+	var tween := player_sprite.create_tween().set_loops(6)
+	tween.tween_callback(player_sprite.hide)
+	tween.tween_interval(0.1)
+	tween.tween_callback(player_sprite.show)
+	tween.tween_interval(0.1)
 	await get_tree().create_timer(_duration).timeout
 	
 	invulnerable = false
