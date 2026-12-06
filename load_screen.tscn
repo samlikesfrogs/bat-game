@@ -109,11 +109,11 @@ tile_map_data = PackedByteArray("AAD//wAAAAABAAEAAAD//wEAAAABAAEAAAD//wIAAAABAAE
 tile_set = SubResource("TileSet_wqxq1")
 script = ExtResource("3_60kav")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1247270189]
-process_mode = 3
-follow_viewport_enabled = true
+[node name="PlayerSpawner" parent="." unique_id=955133905 instance=ExtResource("6_0vmyo")]
+visible = false
+position = Vector2(160, 126)
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=273680316]
+[node name="Control" type="Control" parent="." unique_id=273680316]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 0
@@ -121,14 +121,14 @@ offset_right = 40.0
 offset_bottom = 40.0
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=557399397]
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=557399397]
 layout_mode = 0
 offset_top = -16.0
 offset_right = 320.0
 offset_bottom = 192.0
 texture = ExtResource("4_c6exi")
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=654444469]
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=654444469]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -141,7 +141,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 
-[node name="new_game" type="Button" parent="CanvasLayer/Control" unique_id=1652795084]
+[node name="new_game" type="Button" parent="Control" unique_id=1652795084]
 z_index = 4
 layout_mode = 1
 anchors_preset = 5
@@ -167,7 +167,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_c6exi")
 theme_override_styles/focus = SubResource("StyleBoxTexture_lsimw")
 text = "new game"
 
-[node name="continue" type="Button" parent="CanvasLayer/Control" unique_id=1909050485]
+[node name="continue" type="Button" parent="Control" unique_id=1909050485]
 z_index = 4
 layout_mode = 1
 anchors_preset = 5
@@ -193,7 +193,7 @@ theme_override_styles/disabled = SubResource("StyleBoxTexture_77pvn")
 theme_override_styles/focus = SubResource("StyleBoxTexture_nkkl2")
 text = "continue"
 
-[node name="options" type="Button" parent="CanvasLayer/Control" unique_id=1746102745]
+[node name="options" type="Button" parent="Control" unique_id=1746102745]
 z_index = 4
 layout_mode = 1
 anchors_preset = 5
@@ -218,7 +218,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_dasdi")
 theme_override_styles/focus = SubResource("StyleBoxTexture_nkkl2")
 text = "options"
 
-[node name="quit" type="Button" parent="CanvasLayer/Control" unique_id=1971049112]
+[node name="quit" type="Button" parent="Control" unique_id=1971049112]
 z_index = 4
 layout_mode = 1
 anchors_preset = 5
@@ -242,14 +242,11 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_dasdi")
 theme_override_styles/focus = SubResource("StyleBoxTexture_nkkl2")
 text = "quit"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1573737557]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control" unique_id=1573737557]
 position = Vector2(160, 40)
 sprite_frames = SubResource("SpriteFrames_7jgn8")
 autoplay = "default"
 frame_progress = 0.3608654
-
-[node name="PlayerSpawner" parent="." unique_id=955133905 instance=ExtResource("6_0vmyo")]
-position = Vector2(160, 126)
 
 [node name="sfx_click" type="AudioStreamPlayer2D" parent="." unique_id=584438807]
 process_mode = 3

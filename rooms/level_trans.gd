@@ -143,7 +143,6 @@ func _process(delta: float) -> void:
 func set_door_locked(locked:bool):
 	is_locked = locked
 	self.monitoring = not locked
-	print(self.monitoring)
 
 func get_room_door(scene_path:String, check_side:SIDE)->bool:
 	var file_name:= scene_path.get_file()

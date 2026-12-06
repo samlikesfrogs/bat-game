@@ -1,8 +1,8 @@
 extends Node2D
-@onready var new_game_button: Button = $CanvasLayer/Control/new_game
-@onready var continue_button: Button = $CanvasLayer/Control/continue
-@onready var options_button: Button = $CanvasLayer/Control/options
-@onready var quit_button: Button = $CanvasLayer/Control/quit
+@onready var new_game_button: Button = $Control/new_game
+@onready var continue_button: Button = $Control/continue
+@onready var options_button: Button = $Control/options
+@onready var quit_button: Button = $Control/quit
 const START_LEVEL:String = "res://rooms/room_town.tscn"
 
 # Called when the node enters the scene tree for the first time.
@@ -12,6 +12,10 @@ func _ready() -> void:
 	DifferentName.visible = false
 	if SaveManager.get_save_file() == null:
 		continue_button.disabled = true
+		continue_button.mouse_filter= Control.MOUSE_FILTER_IGNORE
+	else:
+		continue_button.disabled = false
+		continue_button.mouse_filter=Control.MOUSE_FILTER_PASS
 	RoomManager.room_load_start.connect(_free_load_screen)
 	setup_load_screen()
 	
@@ -22,15 +26,16 @@ func _free_load_screen():
 	queue_free()
 
 func setup_load_screen():
-	$CanvasLayer/Control.mouse_filter=Control.MOUSE_FILTER_PASS
+	PlayerManager.player.visible = false
+	$Control.mouse_filter=Control.MOUSE_FILTER_PASS
 	if get_tree().current_scene.scene_file_path != "res://load_screen.tscn":
 		get_tree().change_scene_to_file("res://load_screen.tscn")
 	DifferentName.visible = false
 	PlayerManager.set_as_parent(self)
-	new_game_button.mouse_entered.connect(button_mouse_enter.bind(new_game_button))
-	continue_button.mouse_entered.connect(button_mouse_enter.bind(continue_button))
-	options_button.mouse_entered.connect(button_mouse_enter.bind(options_button))
-	quit_button.mouse_entered.connect(button_mouse_enter.bind(quit_button))
+	for child in $Control.get_children():
+		if child is Button:
+			child.mouse_entered.connect(child.grab_focus) 
+			child.focus_entered.connect(_on_focus_entered)
 	MusicManager.play_music(MusicManager.menu)
 	new_game_button.pressed.connect(new_game)
 	continue_button.pressed.connect(continue_game)
@@ -61,6 +66,7 @@ func new_game():
 	SaveManager.save_game()
 	RoomManager.load_level(START_LEVEL, "", Vector2.ZERO, false)
 	await RoomManager.room_load_start
+	PlayerManager.player.visible=true
 	PlayerManager.player.inventory_ui.process_mode = Node.PROCESS_MODE_ALWAYS
 	DifferentName.visible = true
 	pass
@@ -71,6 +77,7 @@ func continue_game():
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	SaveManager.load_game()
 	await RoomManager.room_load_start
+	PlayerManager.player.visible=true
 	PlayerManager.player.inventory_ui.process_mode = Node.PROCESS_MODE_ALWAYS
 	DifferentName.visible = true
 	pass
@@ -84,5 +91,5 @@ func quit_game():
 	$CanvasLayer/Control.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	get_tree().quit()
 	
-func button_mouse_enter(_b:Button):
+func _on_focus_entered():
 	$sfx_hover.play()

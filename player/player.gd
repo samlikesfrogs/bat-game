@@ -9,7 +9,7 @@ class_name Player
 @export var hp: int = 12
 @export var max_hp: int = 12
 @export var max_ammo:int = 3
-@export var cooldown_per:Array[float]=[ 1.9, 1.3, 0.9]
+@export var cooldown_per:Array[float]=[ 1.3, 1.1, 0.9]
 @export var fire_rate_cooldown:float = 0.15
 
 var inventory_ui_visible:bool = false

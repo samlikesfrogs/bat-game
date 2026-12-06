@@ -10,6 +10,11 @@ func _ready() -> void:
 	for child in $GridContainer.get_children():
 		child.mouse_entered.connect(child.grab_focus)
 		child.focus_entered.connect(_on_focus_entered)
+
+func _process(delta: float) -> void:
+	if get_tree().get_nodes_in_group("enemies").size()>0:
+		save_button.disabled=true
+		load_button.disabled=true
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
