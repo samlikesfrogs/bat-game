@@ -14,7 +14,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if get_tree().get_nodes_in_group("enemies").size()>0:
 		save_button.disabled=true
+		save_button.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		load_button.disabled=true
+		load_button.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	else:
+		save_button.disabled=false
+		save_button.mouse_filter=Control.MOUSE_FILTER_PASS
+		load_button.disabled=false
+		load_button.mouse_filter=Control.MOUSE_FILTER_PASS
+		
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
