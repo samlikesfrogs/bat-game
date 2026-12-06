@@ -20,16 +20,20 @@ func _ready() -> void:
 	setup_load_screen()
 	
 func _free_load_screen():
+	PlayerManager.player.process_mode=Node.PROCESS_MODE_PAUSABLE
+	for child in PlayerManager.player.inventory_ui.get_children():
+		if child is Button:
+			child.disabled = false
+	PlayerManager.player.inventory_ui.process_mode=Node.PROCESS_MODE_ALWAYS
 	InventoryManager.process_mode = Node.PROCESS_MODE_ALWAYS
 	PlayerManager.unparent_player(self)
 	await ($sfx_click.finished)
 	queue_free()
 
 func setup_load_screen():
+	PlayerManager.player.inventory_ui.process_mode=Node.PROCESS_MODE_DISABLED
+	PlayerManager.player.process_mode=Node.PROCESS_MODE_DISABLED
 	PlayerManager.player.visible = false
-	$Control.mouse_filter=Control.MOUSE_FILTER_PASS
-	if get_tree().current_scene.scene_file_path != "res://load_screen.tscn":
-		get_tree().change_scene_to_file("res://load_screen.tscn")
 	DifferentName.visible = false
 	PlayerManager.set_as_parent(self)
 	for child in $Control.get_children():
@@ -41,13 +45,19 @@ func setup_load_screen():
 	continue_button.pressed.connect(continue_game)
 	options_button.pressed.connect(show_options)
 	quit_button.pressed.connect(quit_game)
-	if PlayerManager.using_controller:
-		new_game_button.grab_focus()
-	else:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	PlayerManager.player.inventory_ui.process_mode = Node.PROCESS_MODE_DISABLED
+	for child in PlayerManager.player.inventory_ui.get_children():
+		if child is Button:
+			child.disabled = true
 	InventoryManager.process_mode = Node.PROCESS_MODE_DISABLED
+	if not PlayerManager.using_controller:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		$Control.mouse_filter=Control.MOUSE_FILTER_PASS
+	await RoomManager.room_load_end
+	new_game_button.grab_focus.call_deferred()
 	
+func _process(_delta: float) -> void:
+	if Input.is_anything_pressed():
+		print("Current focus owner: ", get_viewport().gui_get_focus_owner())
 
 func new_game():
 	new_game_button.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -67,7 +77,6 @@ func new_game():
 	RoomManager.load_level(START_LEVEL, "", Vector2.ZERO, false)
 	await RoomManager.room_load_start
 	PlayerManager.player.visible=true
-	PlayerManager.player.inventory_ui.process_mode = Node.PROCESS_MODE_ALWAYS
 	DifferentName.visible = true
 	pass
 
@@ -78,7 +87,6 @@ func continue_game():
 	SaveManager.load_game()
 	await RoomManager.room_load_start
 	PlayerManager.player.visible=true
-	PlayerManager.player.inventory_ui.process_mode = Node.PROCESS_MODE_ALWAYS
 	DifferentName.visible = true
 	pass
 
@@ -93,3 +101,9 @@ func quit_game():
 	
 func _on_focus_entered():
 	$sfx_hover.play()
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if get_viewport().gui_get_focus_owner() == null:
+		if event.is_action_pressed("ui_down") or event.is_action_pressed("ui_up"):
+			new_game_button.grab_focus()
+			get_viewport().set_input_as_handled()
