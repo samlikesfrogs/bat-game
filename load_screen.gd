@@ -54,10 +54,6 @@ func setup_load_screen():
 		$Control.mouse_filter=Control.MOUSE_FILTER_PASS
 	await RoomManager.room_load_end
 	new_game_button.grab_focus.call_deferred()
-	
-func _process(_delta: float) -> void:
-	if Input.is_anything_pressed():
-		print("Current focus owner: ", get_viewport().gui_get_focus_owner())
 
 func new_game():
 	new_game_button.mouse_filter=Control.MOUSE_FILTER_IGNORE
