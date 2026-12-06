@@ -60,9 +60,18 @@ func _on_enemy_enemy_destroyed(hurt_box: HurtBox) -> void:
 		
 func drop_rand_items(count):
 	var dropped = 0
+	var health_count = 0
 	while dropped < count:
 		var position = enemy.global_position
-		drop_item(enemy.spawnable_items[randi()% enemy.spawnable_items.size()], position)
+		if PlayerManager.player.hp < PlayerManager.player.max_hp and health_count <= PlayerManager.player.max_hp-PlayerManager.player.hp:
+			var random_item = enemy.spawnable_items[randi()% enemy.spawnable_items.size()]
+			if random_item.type == "healing":
+				health_count +=1
+			drop_item(random_item, position)
+		else:
+			var health_removed = enemy.spawnable_items
+			health_removed.pop_at(2)
+			drop_item(health_removed[randi()% health_removed.size()], position)
 		dropped += 1
 		
 func drop_item(data, position):

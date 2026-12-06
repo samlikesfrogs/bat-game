@@ -6,7 +6,8 @@ class_name Enemy
 @onready var _hit_box: HitBox = $HitBox
 @onready var state_machine : EnemyStateMachine = $EnemyStateMachine
 @export var spawnable_items: Array = [{"type":"seed", "name":"wheat", "function":"3 days", "texture":preload("res://aart/decorations/wheat.png")}, 
-{"type":"seed", "name":"pomegranate", "function":"5 days", "texture":preload("res://aart/decorations/pomegranate.png")}]
+{"type":"seed", "name":"pomegranate", "function":"5 days", "texture":preload("res://aart/decorations/pomegranate.png")},
+{"type":"healing", "name":"heart", "function": "2", "texture": preload("res://aart/fox sprites/heartdrop.png")}]
 @export var id:int
 
 var cardinal_dir: Vector2 = Vector2.DOWN

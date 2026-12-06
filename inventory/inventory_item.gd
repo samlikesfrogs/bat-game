@@ -4,6 +4,7 @@ class_name InventoryItem extends CharacterBody2D
 @export var item_name:String
 @export var item_texture:Texture
 @export var item_function:String
+@export var heal_amount:int = 1
 var item_scene:PackedScene = preload("res://inventory/inventory_item.tscn")
 @onready var sprite: Sprite2D = $Sprite2D
 var player_in_range = false
@@ -19,12 +20,19 @@ func _process(_delta: float) -> void:
 		pickup_item()
 		
 func _physics_process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
 	var collision_info = move_and_collide(velocity*delta)
 	if collision_info: 
 		velocity = velocity.bounce(collision_info.get_normal())
 	velocity -= velocity*delta*4
 		
 func pickup_item():
+	if item_type == "healing":
+		if PlayerManager.player and PlayerManager.player.has_method("update_hp"):
+			PlayerManager.player.update_hp(int(item_function))
+		self.queue_free()
+		return 
 	var item = {
 		"quantity":1,
 		"type":item_type,
