@@ -30,9 +30,9 @@ func drop_rand_items(count):
 		drop_item(spawnable_items[randi()% spawnable_items.size()], Vector2(self.global_position.x, self.global_position.y))
 		dropped += 1
 		
-func drop_item(data, position):
+func drop_item(data, drop_pos):
 	var item_instance = preload("res://inventory/inventory_item.tscn").instantiate()
 	item_instance.instance_item(data["type"], data["name"], data["function"], data["texture"])
 	self.get_parent().call_deferred("add_child", item_instance)
-	item_instance.global_position = position
+	item_instance.global_position = drop_pos
 	item_instance.velocity = (_direction * -20).rotated(randf_range(-0.8,0.8))*randf_range(0.9, 1.2)

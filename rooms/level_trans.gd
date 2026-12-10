@@ -17,10 +17,30 @@ class_name LvlTrans extends Area2D
 		
 enum SIDE{LEFT, RIGHT, TOP, BOTTOM}
 
-var possible_rooms_right:Array=["res://rooms/room_ld_0.tscn", "res://rooms/room_lr_0.tscn", "res://rooms/room_lu_0.tscn","res://rooms/room_ldu_0.tscn"]
-var possible_rooms_left:Array=["res://rooms/room_lr_0.tscn", "res://rooms/room_rd_0.tscn", "res://rooms/room_ru_0.tscn"]
-var possible_rooms_bottom:Array=["res://rooms/room_ud_0.tscn", "res://rooms/room_ru_0.tscn", "res://rooms/room_lu_0.tscn","res://rooms/room_ldu_0.tscn"]
-var possible_rooms_top:Array=["res://rooms/room_ud_0.tscn","res://rooms/room_ld_0.tscn", "res://rooms/room_rd_0.tscn","res://rooms/room_ldu_0.tscn"]
+var possible_rooms_right:Array[Dictionary]=[
+	{"scene_path":"res://rooms/room_ld_0.tscn",  "weight": 50},
+	{"scene_path":"res://rooms/room_lr_0.tscn", "weight": 50},
+	{"scene_path":"res://rooms/room_lu_0.tscn","weight": 50},
+	{"scene_path":"res://rooms/room_ldu_0.tscn", "weight": 30}
+	]
+var possible_rooms_left:Array=[
+	{"scene_path": "res://rooms/room_lr_0.tscn", "weight": 50}, 
+	{"scene_path":"res://rooms/room_rd_0.tscn" , "weight": 50}, 
+	{"scene_path": "res://rooms/room_ru_0.tscn", "weight": 50}, 
+	]
+var possible_rooms_bottom:Array=[
+	{"scene_path":"res://rooms/room_ud_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room_ru_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room_lu_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room_ldu_0.tscn" , "weight": 30}
+	]
+var possible_rooms_top:Array=[
+	{"scene_path":"res://rooms/room_ud_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room_ld_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room_rd_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room_ldu_0.tscn" , "weight": 30}
+	]
+	
 var position_offset:Vector2 = Vector2.ZERO
 var i:int = 0
 var end:bool =  false
@@ -74,7 +94,7 @@ func _ready() -> void:
 				var boss_room:String = ""
 				var dead_end:String = ""
 				var count:int = 0
-			
+				var room_names:Array = []
 				match side:
 					SIDE.LEFT:
 						possible_rooms = possible_rooms_left
@@ -92,11 +112,13 @@ func _ready() -> void:
 						possible_rooms = possible_rooms_bottom
 						boss_room = "res://rooms/room_u_end.tscn"
 						dead_end = "res://rooms/room_u_0.tscn"
-				for i in RoomManager.rooms.size():
-					if RoomManager.rooms[i] in possible_rooms:
+				for room in possible_rooms:
+					room_names.append(room.get("scene_path", 1))
+				for room in RoomManager.rooms.size():
+					if RoomManager.rooms[room] in room_names:
 						count += 1
 				var valid_pool:Array = []
-				for room in possible_rooms:
+				for room in room_names:
 					var fits_here := true
 					for check_side in [SIDE.LEFT, SIDE.RIGHT, SIDE.TOP, SIDE.BOTTOM]:
 						var opposite_side
@@ -122,7 +144,7 @@ func _ready() -> void:
 					else:
 						self.level = dead_end
 				else:
-					self.level = valid_pool.pick_random()
+					self.level = pick_by_weight(possible_rooms).get("scene_path", 1)
 				RoomManager.room_transitions[RoomManager.current_id][side]["level"] = self.level	
 
 	monitoring = false
@@ -135,8 +157,21 @@ func _ready() -> void:
 		set_door_locked(false)
 	body_entered.connect(on_player_entered)
 	update_area()
-
-func _process(delta: float) -> void:
+	
+func pick_by_weight(possible_rooms:Array) -> Dictionary:
+	var total_weight := 0
+	for room in possible_rooms:
+		total_weight+= room.get("weight", 1)
+	var roll:= randi_range(0, total_weight -1)
+	var current_sum := 0	
+	for room in possible_rooms:
+		current_sum+= room.get("weight", 1)
+		if roll < current_sum:
+			return room
+	
+	return possible_rooms[0]
+	
+func _process(_delta: float) -> void:
 	if get_tree().get_nodes_in_group("enemies").size()==0:
 		set_door_locked(false)
 		

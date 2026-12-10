@@ -11,7 +11,7 @@ func _ready() -> void:
 		child.mouse_entered.connect(child.grab_focus)
 		child.focus_entered.connect(_on_focus_entered)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if get_tree().get_nodes_in_group("enemies").size()>0:
 		save_button.disabled=true
 		save_button.mouse_filter=Control.MOUSE_FILTER_IGNORE

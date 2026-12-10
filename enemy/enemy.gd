@@ -1,13 +1,15 @@
 extends CharacterBody2D
 class_name Enemy
-#why can this mf jump into a cactus
+
 @export var hp: int = 3
 @onready var sprite:AnimatedSprite2D = $EnemySprite
 @onready var _hit_box: HitBox = $HitBox
 @onready var state_machine : EnemyStateMachine = $EnemyStateMachine
-@export var spawnable_items: Array = [{"type":"seed", "name":"wheat", "function":"3 days", "texture":preload("res://aart/decorations/wheat.png")}, 
-{"type":"seed", "name":"pomegranate", "function":"5 days", "texture":preload("res://aart/decorations/pomegranate.png")},
-{"type":"healing", "name":"heart", "function": "2", "texture": preload("res://aart/fox sprites/heartdrop.png")}]
+@export var spawnable_items: Array = [
+{"type":"seed", "name":"wheat", "function":"3 days", "texture":preload("res://aart/decorations/wheat.png"), "weight":50}, 
+{"type":"seed", "name":"pomegranate", "function":"5 days", "texture":preload("res://aart/decorations/pomegranate.png"), "weight": 30},
+{"type":"healing", "name":"heart", "function": "2", "texture": preload("res://aart/fox sprites/heartdrop.png"), "weight":20}
+]
 @export var id:int
 
 var cardinal_dir: Vector2 = Vector2.DOWN

@@ -59,20 +59,30 @@ func _on_enemy_enemy_destroyed(hurt_box: HurtBox) -> void:
 		enemy.queue_free()
 		
 func drop_rand_items(count):
-	var dropped = 0
-	var health_count = 0
+	var dropped := 0
+	var health_count := 0
 	while dropped < count:
-		var position = enemy.global_position
-		if PlayerManager.player.hp < PlayerManager.player.max_hp and health_count <= PlayerManager.player.max_hp-PlayerManager.player.hp:
-			var random_item = enemy.spawnable_items[randi()% enemy.spawnable_items.size()]
-			if random_item.type == "healing":
-				health_count +=1
-			drop_item(random_item, position)
-		else:
-			var health_removed = enemy.spawnable_items
-			health_removed.pop_at(2)
-			drop_item(health_removed[randi()% health_removed.size()], position)
+		var valid_items:= enemy.spawnable_items
+		if PlayerManager.player.max_hp - PlayerManager.player.hp <=0 or health_count >= PlayerManager.player.max_hp - PlayerManager.player.hp:
+			valid_items=enemy.spawnable_items.filter(func(item): return item["type"] != "healing")
+		var chosen_item:Dictionary = pick_by_weight(valid_items)
+		if chosen_item["type"] == "healing":
+			health_count+=float(chosen_item["function"])/4
+		drop_item(chosen_item, enemy.global_position)
 		dropped += 1
+		
+func pick_by_weight(items:Array) -> Dictionary:
+	var total_weight := 0
+	for item in items:
+		total_weight+= item.get("weight", 1)
+	var roll:= randi_range(0, total_weight -1)
+	var current_sum := 0	
+	for item in items:
+		current_sum+= item.get("weight", 1)
+		if roll < current_sum:
+			return item
+	
+	return items[0]
 		
 func drop_item(data, position):
 	var item_instance = preload("res://inventory/inventory_item.tscn").instantiate()

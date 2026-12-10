@@ -661,7 +661,7 @@ scale_max = 3.0
 color_ramp = SubResource("GradientTexture1D_wqxq1")
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1672910458 groups=["enemies"]]
-z_index = 1
+z_index = 2
 y_sort_enabled = true
 collision_layer = 256
 collision_mask = 304
@@ -673,8 +673,9 @@ metadata/_edit_group_ = true
 unique_name_in_owner = true
 position = Vector2(-1, 0)
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"idle_side"
+animation = &"goin_down"
 autoplay = "idle_down"
+offset = Vector2(0, -14)
 
 [node name="shadow" type="Sprite2D" parent="EnemySprite" unique_id=401911381]
 show_behind_parent = true
@@ -683,11 +684,12 @@ scale = Vector2(1.0333333, 1)
 texture = ExtResource("4_6yflr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=676548839]
-position = Vector2(-1, 13)
+position = Vector2(-1, -1)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_7jgn8")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1029416671]
+position = Vector2(0, -14)
 collision_layer = 256
 collision_mask = 0
 monitoring = false
@@ -699,6 +701,7 @@ shape = SubResource("CircleShape2D_ykpt6")
 disabled = true
 
 [node name="Detection" type="Area2D" parent="." unique_id=1799829297]
+position = Vector2(0, -14)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -708,6 +711,7 @@ position = Vector2(0, 12)
 shape = SubResource("CapsuleShape2D_v7niv")
 
 [node name="FOV" type="Area2D" parent="." unique_id=225993243]
+position = Vector2(0, -14)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -719,6 +723,7 @@ polygon = PackedVector2Array(-60, -8, 60, -8, 125, 160, -125, 160)
 disabled = true
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1386511006]
+position = Vector2(0, -14)
 monitorable = false
 script = ExtResource("8_wjonb")
 damage = 2
@@ -800,7 +805,7 @@ time_horizon_obstacles = 5.0
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2029569116]
 z_index = 2
-position = Vector2(0, 10)
+position = Vector2(0, -5.999997)
 scale = Vector2(0.7, 0.7)
 emitting = false
 amount = 30
@@ -812,13 +817,13 @@ randomness = 0.59
 process_material = SubResource("ParticleProcessMaterial_7jgn8")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1246023665]
-position = Vector2(0, 10)
+position = Vector2(0, -6)
 scale = Vector2(12, 1)
 collision_mask = 48
 script = ExtResource("24_05kf6")
 
 [node name="RayCast2D2" type="RayCast2D" parent="." unique_id=1106720101]
-position = Vector2(-6, 10)
+position = Vector2(-6, -6)
 rotation = 1.5707964
 scale = Vector2(5, 1)
 target_position = Vector2(0, 10)
@@ -826,7 +831,7 @@ collision_mask = 48
 script = ExtResource("24_05kf6")
 
 [node name="RayCast2D4" type="RayCast2D" parent="." unique_id=1861325245]
-position = Vector2(6, 10)
+position = Vector2(6, -6)
 rotation = -1.5707964
 scale = Vector2(5, 1)
 target_position = Vector2(0, 10)
@@ -834,7 +839,7 @@ collision_mask = 48
 script = ExtResource("24_05kf6")
 
 [node name="RayCast2D3" type="RayCast2D" parent="." unique_id=542289805]
-position = Vector2(0, 5)
+position = Vector2(0, -11)
 rotation = 3.1415927
 scale = Vector2(5, 1)
 target_position = Vector2(0, 10)
