@@ -92,7 +92,7 @@ func show_options():
 	$sfx_click.play()
 
 func quit_game():
-	$CanvasLayer/Control.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	$Control.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	get_tree().quit()
 	
 func _on_focus_entered():
