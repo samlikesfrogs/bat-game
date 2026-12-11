@@ -17,8 +17,8 @@ radius = 4.9809732
 height = 16.287739
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gvmkm"]
-radius = 9.0
-height = 20.0
+radius = 7.0
+height = 28.0
 
 [node name="Sprite2D" type="Sprite2D" unique_id=1018156118]
 z_index = 2
@@ -52,6 +52,7 @@ script = ExtResource("2_nnvrw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=2062535392]
 y_sort_enabled = true
+position = Vector2(1, -2)
 shape = SubResource("CapsuleShape2D_gvmkm")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=216327249]

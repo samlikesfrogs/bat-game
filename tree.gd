@@ -27,7 +27,7 @@ func _take_damage(hurt_box:HurtBox):
 func drop_rand_items(count):
 	var dropped = 0
 	while dropped < count:
-		drop_item(spawnable_items[randi()% spawnable_items.size()], Vector2(self.global_position.x, self.global_position.y))
+		drop_item(spawnable_items[randi()% spawnable_items.size()], Vector2(self.global_position.x, self.global_position.y-2))
 		dropped += 1
 		
 func drop_item(data, drop_pos):

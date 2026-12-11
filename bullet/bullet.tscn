@@ -171,6 +171,7 @@ texture = ExtResource("4_xvnxm")
 modulate = Color(1.825, 1.825, 1.825, 1)
 sprite_frames = SubResource("SpriteFrames_7jgn8")
 animation = &"left"
+offset = Vector2(0, -9)
 
 [node name="sfx_shoot" type="AudioStreamPlayer2D" parent="." unique_id=1422996402]
 stream = ExtResource("5_ynyjt")
