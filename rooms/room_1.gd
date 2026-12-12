@@ -1,6 +1,7 @@
 class_name Room extends Node2D
 @export var spawn_entries:Array[SpawnEntry]=[]
 @export var excluded_physics_layer:int = 0
+@export_flags_2d_physics var obstacle_mask:int = 16
 @onready var floor_layer:TileMapLayer = $base
 @onready var wall_layer:TileMapLayer = $"on top of base"
 @onready var nav_region:NavigationRegion2D=$NavigationRegion2D
@@ -55,18 +56,23 @@ func spawn_everything():
 	nav_region.bake_navigation_polygon()
 
 func get_open_cells()->Array[Vector2i]:
-	var blocked_cells:Array[Vector2i] = wall_layer.get_used_cells() if wall_layer else []
-	var physics_count := floor_layer.tile_set.get_physics_layers_count()
 	var cells: Array[Vector2i]=[]
+	var space_state := get_world_2d().direct_space_state
+	var query_shape := RectangleShape2D.new()
+	var tile_size := Vector2(floor_layer.tile_set.tile_size)
+	query_shape.size = tile_size * 0.9
+	
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = query_shape
+	query.collision_mask=obstacle_mask
+	query.collide_with_bodies = true
+	query.collide_with_areas = true
 	
 	for cell in floor_layer.get_used_cells():
-		if blocked_cells.has(cell):
-			continue
-		var tile_data:= floor_layer.get_cell_tile_data(cell)
-		var has_collision := (excluded_physics_layer < physics_count and tile_data.get_collision_polygons_count(excluded_physics_layer) > 0)
-		if tile_data and not has_collision:
+		var world_pos := floor_layer.to_global(floor_layer.map_to_local(cell))
+		query.transform =  Transform2D(0.0, world_pos)
+		if space_state.intersect_shape(query, 1).is_empty():
 			cells.append(cell)
-	
 	return cells
 	
 func save_room_state():
