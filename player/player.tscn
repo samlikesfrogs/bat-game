@@ -30,6 +30,7 @@
 [ext_resource type="Script" uid="uid://c21wmm0cl0r1k" path="res://player/state_stun.gd" id="21_s7qer"]
 [ext_resource type="AudioStream" uid="uid://cbxo7tcxlo6xs" path="res://sound/Cozy SFX Volume 1/FOOTSTEPS/GRAVEL/GRAVEL_FOOTSTEP_1.wav" id="22_7pqkx"]
 [ext_resource type="Script" uid="uid://c33ahefrxjlrm" path="res://player/axe_hurt_box.gd" id="24_a2xo5"]
+[ext_resource type="Script" uid="uid://b4oyi6fxr6ypn" path="res://player/pickaxe_hurt_box.gd" id="25_fjxoa"]
 [ext_resource type="AudioStream" uid="uid://cynjbdas47ruv" path="res://sound/11_human_damage_3.wav" id="25_knn7v"]
 [ext_resource type="Script" uid="uid://qju7jxxbdgkf" path="res://player/player_inventory.gd" id="26_uw77l"]
 [ext_resource type="Script" uid="uid://bcmf6p0wmgtug" path="res://player/death.gd" id="27_2uvqg"]
@@ -39,6 +40,7 @@
 [ext_resource type="PackedScene" uid="uid://ne23y3xlqy3a" path="res://save_load.tscn" id="30_b8hi5"]
 [ext_resource type="Script" uid="uid://hhq76wv7dqtx" path="res://player/axe.gd" id="33_a2xo5"]
 [ext_resource type="Script" uid="uid://cryu64m27gu7" path="res://player/ammo.gd" id="36_1so5t"]
+[ext_resource type="Script" uid="uid://br6rvhvdeoxd7" path="res://player/pickaxe.gd" id="36_gswnw"]
 [ext_resource type="Texture2D" uid="uid://ymppi0e34cam" path="res://aart/bulletempty.png" id="36_pnw6m"]
 [ext_resource type="Texture2D" uid="uid://cstv61j30gkxd" path="res://aart/bulletfull.png" id="37_1so5t"]
 
@@ -656,17 +658,16 @@ radius = 5.3851647
 radius = 5.0000005
 height = 10.000001
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v7niv"]
+radius = 5.000001
+height = 10.000002
+
 [node name="Player" type="CharacterBody2D" unique_id=1672910458 groups=["player"]]
 z_index = 2
 collision_layer = 2
 collision_mask = 16
 motion_mode = 1
 script = ExtResource("1_hqtel")
-hp = null
-max_hp = null
-max_ammo = null
-cooldown_per = null
-fire_rate_cooldown = null
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1229852486]
 position = Vector2(2, 0)
@@ -714,6 +715,17 @@ damage = 1
 position = Vector2(-10, -11)
 shape = SubResource("CapsuleShape2D_wqxq1")
 
+[node name="PickaxeHurtBox" type="Area2D" parent="." unique_id=771459964]
+position = Vector2(2, 7)
+rotation = 1.5707964
+collision_mask = 16
+script = ExtResource("25_fjxoa")
+damage = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickaxeHurtBox" unique_id=1416459151]
+position = Vector2(-10, -11)
+shape = SubResource("CapsuleShape2D_v7niv")
+
 [node name="PlayerStateMachine" type="Node" parent="." unique_id=2114198284]
 script = ExtResource("5_sweqy")
 
@@ -752,6 +764,9 @@ script = ExtResource("29_5ejfk")
 
 [node name="axe" type="Node" parent="PlayerStateMachine" unique_id=327651295]
 script = ExtResource("33_a2xo5")
+
+[node name="pickaxe" type="Node" parent="PlayerStateMachine" unique_id=1203631228]
+script = ExtResource("36_gswnw")
 
 [node name="inventory_ui" type="CanvasLayer" parent="." unique_id=2009687029]
 process_mode = 3
@@ -893,8 +908,10 @@ texture_progress = ExtResource("37_1so5t")
 [connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/stun" method="_on_player_sprite_animation_finished"]
 [connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/dash" method="_on_player_sprite_animation_finished"]
 [connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/axe" method="_on_player_sprite_animation_finished"]
+[connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/pickaxe" method="_on_player_sprite_animation_finished"]
 [connection signal="frame_changed" from="PlayerSprite" to="PlayerStateMachine/walk" method="_on_player_sprite_frame_changed"]
 [connection signal="sprite_frames_changed" from="PlayerSprite" to="PlayerStateMachine/walk" method="_on_player_sprite_sprite_frames_changed"]
 [connection signal="area_entered" from="AxeHurtBox" to="AxeHurtBox" method="_on_area_entered"]
+[connection signal="area_entered" from="PickaxeHurtBox" to="PickaxeHurtBox" method="_on_area_entered"]
 [connection signal="pressed" from="inventory_ui/inv_button/inventory" to="inventory_ui" method="_on_inventory_pressed"]
 [connection signal="pressed" from="inventory_ui/set_button/settings" to="inventory_ui" method="_on_settings_pressed"]

@@ -5,6 +5,7 @@ class_name State_Idle extends State
 @onready var stun:State = $"../stun"
 @onready var dash: StateDash = $"../dash"
 @onready var axe: StateAxe = $"../axe"
+@onready var pickaxe: StatePickaxe = $"../pickaxe"
 
 func Enter() -> void:
 	player.updateAnim("idle")
@@ -29,6 +30,8 @@ func HandleInput(_event:InputEvent)  -> State:
 			if get_tree().current_scene.scene_file_path=="res://rooms/room_town.tscn" or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
 				if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/axe").button_pressed == true:
 					return axe
+				if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/pickaxe").button_pressed == true:
+					return pickaxe
 				else:
 					return null
 			else:
