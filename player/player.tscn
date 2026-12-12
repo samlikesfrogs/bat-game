@@ -582,7 +582,6 @@ script = ExtResource("29_5ejfk")
 
 [node name="inventory_ui" type="CanvasLayer" parent="." unique_id=2009687029]
 process_mode = 3
-visible = false
 script = ExtResource("26_uw77l")
 
 [node name="ColorRect2" type="ColorRect" parent="inventory_ui" unique_id=2113505069]

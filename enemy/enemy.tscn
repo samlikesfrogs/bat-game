@@ -671,6 +671,7 @@ metadata/_edit_group_ = true
 
 [node name="EnemySprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]
 unique_name_in_owner = true
+visible = false
 position = Vector2(-1, 0)
 sprite_frames = SubResource("SpriteFrames_7jgn8")
 animation = &"goin_down"
@@ -689,7 +690,7 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_7jgn8")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1029416671]
-position = Vector2(0, -14)
+position = Vector2(0, -12)
 collision_layer = 256
 collision_mask = 0
 monitoring = false

@@ -23,6 +23,7 @@ height = 14.0
 [node name="Sprite2D" type="Sprite2D" unique_id=1018156118]
 z_index = 1
 z_as_relative = false
+y_sort_enabled = true
 material = SubResource("ShaderMaterial_gvmkm")
 texture = ExtResource("2_gtey5")
 region_enabled = true
