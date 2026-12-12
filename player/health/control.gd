@@ -26,6 +26,17 @@ func on_room_load_end():
 			child.disabled = false
 			
 func _unhandled_input(event: InputEvent) -> void:
+	if not get_tree().paused:
+		var focus
+		if event is InputEventJoypadButton:
+			for button in container.get_children():
+				if button.button_pressed == true:
+					focus = button
+					print(focus)
+			if event.button_index == JOY_BUTTON_RIGHT_SHOULDER:
+				move_to_slot(focus.get_node(focus.focus_neighbor_bottom))
+			elif event.button_index == JOY_BUTTON_LEFT_SHOULDER:
+				move_to_slot(focus.get_node(focus.focus_neighbor_top))
 	if Input.is_action_just_pressed("first slot"):
 		move_to_slot(gun)
 	if Input.is_action_just_pressed("second slot"):
@@ -37,7 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 func move_to_slot(slot):
 	for child in container.get_children():
-		if child.name != str(slot):
+		if child.name != slot.name:
 			child.button_pressed = false
 		slot.button_pressed = true
 		slot.pressed.emit()
