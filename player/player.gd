@@ -31,6 +31,7 @@ signal shots_fired(current_ammo, max_ammo, progress)
 var connected_joypads
 
 func _ready():
+	$AxeHurtBox/CollisionShape2D.disabled=true
 	ammo = max_ammo
 	shots_fired.emit(ammo,max_ammo, 1.0)
 	update_hp(99)

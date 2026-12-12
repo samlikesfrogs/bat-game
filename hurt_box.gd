@@ -8,6 +8,8 @@ func _process(_delta: float) -> void:
 	pass
 	
 func AreaEntered(a:Area2D)->void:
-	if a is HitBox:
+	if _can_damage(a):
 		a.TakeDamage(self)
 	
+func _can_damage(a:Area2D)->bool:
+	return a is HitBox
