@@ -1,6 +1,5 @@
-class_name HitBox extends Area2D
+class_name EnemyHitBox extends HitBox
 
-signal Damaged(hurt_box:HurtBox)
 
 func _ready() -> void:
 	pass

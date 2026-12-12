@@ -9,7 +9,7 @@ func _process(_delta: float) -> void:
 	pass
 	
 func AreaEntered(a:Area2D)->void:
-	if a is HitBox:
+	if a is EnemyHitBox:
 		a.TakeDamage(self)
 		await get_tree().create_timer(go_through).timeout
 		$"..".queue_free()

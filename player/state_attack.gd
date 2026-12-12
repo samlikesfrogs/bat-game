@@ -6,7 +6,6 @@ var attacking: bool = false
 @onready var idle : State_Idle = $"../idle"
 @onready var walk: State_Walk = $"../walk"
 var shoot_buffer:bool = false
-@export var shoot_buffer_timer:float=0.6
 var standing:bool
 var walking:bool
 var direction:Vector2 = Vector2.ZERO
@@ -32,6 +31,3 @@ func Process(_delta:float)  -> State:
 
 func EndAttack()->void:
 	attacking = false
-	
-func on_shoot_buffer_timeout()->void:
-	shoot_buffer = false

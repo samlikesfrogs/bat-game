@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 @onready var inventory_ui: CanvasLayer = $inventory_ui
-@onready var hit_box: HitBox = $HitBox
+@onready var hit_box: PlayerHitBox = $HitBox
 @onready var state_machine : PlayerStateMachine = $PlayerStateMachine
 @onready var player_sprite: AnimatedSprite2D = $PlayerSprite
 

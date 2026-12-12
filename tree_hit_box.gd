@@ -1,4 +1,4 @@
-extends HitBox
+class_name TreeHitBox extends HitBox
 
 func _ready() -> void:
 	pass

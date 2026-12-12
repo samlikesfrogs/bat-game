@@ -24,9 +24,6 @@ func on_room_load_end():
 		self.visible = true
 		for child in container.get_children():
 			child.disabled = false
-
-func _process(delta: float) -> void:
-	print("gun button", gun.button_pressed)
 			
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("first slot"):

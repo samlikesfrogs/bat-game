@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://dcgvtmaibfn7c" path="res://aart/fox sprites/walk_up.png" id="7_2ieo8"]
 [ext_resource type="Texture2D" uid="uid://0wqqjj6absrt" path="res://aart/fox sprites/shootwalk_up.png" id="7_tqiix"]
 [ext_resource type="Texture2D" uid="uid://6ekn4tg78imm" path="res://aart/fox sprites/death.png" id="9_1s1yo"]
+[ext_resource type="Texture2D" uid="uid://ds3tmvabqwy4i" path="res://aart/fox sprites/Basic Charakter Actions.png" id="9_dx5ib"]
 [ext_resource type="Texture2D" uid="uid://dsq3cpj5ndwan" path="res://aart/fox sprites/dash_down.png" id="9_jd2rm"]
 [ext_resource type="Texture2D" uid="uid://c6f37oejglxg" path="res://aart/fox sprites/dash_up.png" id="11_q28gw"]
 [ext_resource type="Texture2D" uid="uid://4wy2v8gvxwb5" path="res://aart/fox sprites/hit.png" id="11_x7c3f"]
@@ -28,6 +29,7 @@
 [ext_resource type="Script" uid="uid://ctv43d6618a8f" path="res://player/state_attack.gd" id="17_tqiix"]
 [ext_resource type="Script" uid="uid://c21wmm0cl0r1k" path="res://player/state_stun.gd" id="21_s7qer"]
 [ext_resource type="AudioStream" uid="uid://cbxo7tcxlo6xs" path="res://sound/Cozy SFX Volume 1/FOOTSTEPS/GRAVEL/GRAVEL_FOOTSTEP_1.wav" id="22_7pqkx"]
+[ext_resource type="Script" uid="uid://c33ahefrxjlrm" path="res://player/axe_hurt_box.gd" id="24_a2xo5"]
 [ext_resource type="AudioStream" uid="uid://cynjbdas47ruv" path="res://sound/11_human_damage_3.wav" id="25_knn7v"]
 [ext_resource type="Script" uid="uid://qju7jxxbdgkf" path="res://player/player_inventory.gd" id="26_uw77l"]
 [ext_resource type="Script" uid="uid://bcmf6p0wmgtug" path="res://player/death.gd" id="27_2uvqg"]
@@ -35,6 +37,7 @@
 [ext_resource type="Script" uid="uid://b0g1fdifmfgxp" path="res://player/dash.gd" id="29_5ejfk"]
 [ext_resource type="PackedScene" uid="uid://dcfq6rdhx3frq" path="res://inventory/inventory_ui.tscn" id="29_r7pn3"]
 [ext_resource type="PackedScene" uid="uid://ne23y3xlqy3a" path="res://save_load.tscn" id="30_b8hi5"]
+[ext_resource type="Script" uid="uid://hhq76wv7dqtx" path="res://player/axe.gd" id="33_a2xo5"]
 [ext_resource type="Script" uid="uid://cryu64m27gu7" path="res://player/ammo.gd" id="36_1so5t"]
 [ext_resource type="Texture2D" uid="uid://ymppi0e34cam" path="res://aart/bulletempty.png" id="36_pnw6m"]
 [ext_resource type="Texture2D" uid="uid://cstv61j30gkxd" path="res://aart/bulletfull.png" id="37_1so5t"]
@@ -62,6 +65,30 @@ region = Rect2(69, 0, 22, 24)
 [sub_resource type="AtlasTexture" id="AtlasTexture_mmwog"]
 atlas = ExtResource("7_tqiix")
 region = Rect2(69, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utr5e"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(0, 192, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kewli"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(48, 192, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_do7qw"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(0, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h6tc"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(48, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rogd"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(0, 240, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48p26"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(48, 240, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pnw6m"]
 atlas = ExtResource("9_jd2rm")
@@ -146,6 +173,30 @@ region = Rect2(0, 0, 22, 24)
 [sub_resource type="AtlasTexture" id="AtlasTexture_q28gw"]
 atlas = ExtResource("9_1s1yo")
 region = Rect2(29, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anp34"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdjat"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j420s"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcq4v"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qavcc"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bd26m"]
+atlas = ExtResource("9_dx5ib")
+region = Rect2(48, 48, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tqiix"]
 atlas = ExtResource("2_8t03j")
@@ -283,6 +334,39 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_utr5e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kewli")
+}],
+"loop": 0,
+"name": &"axe_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_do7qw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2h6tc")
+}],
+"loop": 0,
+"name": &"axe_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rogd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48p26")
+}],
+"loop": 0,
+"name": &"axe_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_pnw6m")
 }, {
 "duration": 1.0,
@@ -388,6 +472,39 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_anp34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jdjat")
+}],
+"loop": 0,
+"name": &"hoe_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j420s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcq4v")
+}],
+"loop": 0,
+"name": &"hoe_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qavcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bd26m")
+}],
+"loop": 0,
+"name": &"hoe_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_tqiix")
 }, {
 "duration": 1.5,
@@ -418,6 +535,39 @@ animations = [{
 "loop": 1,
 "name": &"idle_up",
 "speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utr5e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kewli")
+}],
+"loop": 0,
+"name": &"pickaxe_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_do7qw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2h6tc")
+}],
+"loop": 0,
+"name": &"pickaxe_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rogd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48p26")
+}],
+"loop": 0,
+"name": &"pickaxe_up",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -502,12 +652,21 @@ height = 10.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_7jgn8"]
 radius = 5.3851647
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wqxq1"]
+radius = 5.0000005
+height = 10.000001
+
 [node name="Player" type="CharacterBody2D" unique_id=1672910458 groups=["player"]]
 z_index = 2
 collision_layer = 2
 collision_mask = 16
 motion_mode = 1
 script = ExtResource("1_hqtel")
+hp = null
+max_hp = null
+max_ammo = null
+cooldown_per = null
+fire_rate_cooldown = null
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1229852486]
 position = Vector2(2, 0)
@@ -518,7 +677,7 @@ script = ExtResource("2_r7pn3")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"attackstand_down"
+animation = &"idle_down"
 autoplay = "idle_down"
 offset = Vector2(0, -9)
 
@@ -543,6 +702,17 @@ script = ExtResource("16_bjvpn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=611628453]
 position = Vector2(-12, 6.318211e-07)
 shape = SubResource("CircleShape2D_7jgn8")
+
+[node name="AxeHurtBox" type="Area2D" parent="." unique_id=514096918]
+position = Vector2(2, 7)
+rotation = 1.5707964
+collision_mask = 16
+script = ExtResource("24_a2xo5")
+damage = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AxeHurtBox" unique_id=1528580826]
+position = Vector2(-10, -11)
+shape = SubResource("CapsuleShape2D_wqxq1")
 
 [node name="PlayerStateMachine" type="Node" parent="." unique_id=2114198284]
 script = ExtResource("5_sweqy")
@@ -579,6 +749,9 @@ stream = ExtResource("25_knn7v")
 
 [node name="dash" type="Node" parent="PlayerStateMachine" unique_id=642173537]
 script = ExtResource("29_5ejfk")
+
+[node name="axe" type="Node" parent="PlayerStateMachine" unique_id=327651295]
+script = ExtResource("33_a2xo5")
 
 [node name="inventory_ui" type="CanvasLayer" parent="." unique_id=2009687029]
 process_mode = 3
@@ -719,7 +892,9 @@ texture_progress = ExtResource("37_1so5t")
 [connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/attack" method="EndAttack"]
 [connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/stun" method="_on_player_sprite_animation_finished"]
 [connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/dash" method="_on_player_sprite_animation_finished"]
+[connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/axe" method="_on_player_sprite_animation_finished"]
 [connection signal="frame_changed" from="PlayerSprite" to="PlayerStateMachine/walk" method="_on_player_sprite_frame_changed"]
 [connection signal="sprite_frames_changed" from="PlayerSprite" to="PlayerStateMachine/walk" method="_on_player_sprite_sprite_frames_changed"]
+[connection signal="area_entered" from="AxeHurtBox" to="AxeHurtBox" method="_on_area_entered"]
 [connection signal="pressed" from="inventory_ui/inv_button/inventory" to="inventory_ui" method="_on_inventory_pressed"]
 [connection signal="pressed" from="inventory_ui/set_button/settings" to="inventory_ui" method="_on_settings_pressed"]
