@@ -14,7 +14,11 @@
 [ext_resource type="Texture2D" uid="uid://b4xwhbig3ipnj" path="res://aart/gun_slot.png" id="11_jjyqx"]
 [ext_resource type="Texture2D" uid="uid://cu5fr2gfq5xn0" path="res://aart/axe_slot.png" id="12_yph0a"]
 [ext_resource type="Texture2D" uid="uid://b11n6ojcypne8" path="res://aart/hoe_slot.png" id="13_a8rr4"]
+[ext_resource type="Texture2D" uid="uid://ug2v7bdo1yhj" path="res://aart/gun_hober.png" id="13_s7yy0"]
 [ext_resource type="Texture2D" uid="uid://bbp888px0gsld" path="res://aart/pickaxe_slot.png" id="14_s7yy0"]
+[ext_resource type="Texture2D" uid="uid://bqen34xkyrrqb" path="res://aart/axe_hover.png" id="15_xuky0"]
+[ext_resource type="Texture2D" uid="uid://mykpf7rqbqv2" path="res://aart/hoe_hober.png" id="17_1nx2n"]
+[ext_resource type="Texture2D" uid="uid://b1hnxeirjvoxv" path="res://aart/pickaxe_hover.png" id="19_arhf0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ydt1a"]
 texture = ExtResource("4_uvawp")
@@ -34,14 +38,42 @@ texture = ExtResource("6_h7hnc")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7jgn8"]
 texture = ExtResource("11_jjyqx")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yph0a"]
+texture = ExtResource("13_s7yy0")
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wqxq1"]
 texture = ExtResource("12_yph0a")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xvklf"]
+texture = ExtResource("15_xuky0")
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v7niv"]
 texture = ExtResource("13_a8rr4")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xuky0"]
+texture = ExtResource("17_1nx2n")
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h48sp"]
 texture = ExtResource("14_s7yy0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1nx2n"]
+texture = ExtResource("19_arhf0")
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
 
 [node name="Control" type="CanvasLayer" unique_id=769851107]
 script = ExtResource("1_ywbvf")
@@ -231,25 +263,33 @@ custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_7jgn8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yph0a")
 toggle_mode = true
+button_mask = 0
 
 [node name="axe" type="Button" parent="toolbar/toolbar2/HFlowContainer" unique_id=77868362]
 custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_wqxq1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xvklf")
 toggle_mode = true
+button_mask = 0
 
 [node name="hoe" type="Button" parent="toolbar/toolbar2/HFlowContainer" unique_id=407320570]
 custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_v7niv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xuky0")
 toggle_mode = true
+button_mask = 0
 
 [node name="pickaxe" type="Button" parent="toolbar/toolbar2/HFlowContainer" unique_id=1602218608]
 custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_h48sp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1nx2n")
 toggle_mode = true
+button_mask = 0
