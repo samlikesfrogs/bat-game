@@ -26,6 +26,8 @@ func _input(_event: InputEvent) -> void:
 func add_player_instance()->void:
 	player = PLAYER.instantiate()
 	get_tree().current_scene.add_child(player)
+	if not get_tree().current_scene.has_node("PlayerSpawner"):
+		get_tree().current_scene.move_child(player, $base.get_index() + 1)
 
 func set_health(hp:int, max_hp:int):
 	player.max_hp = max_hp

@@ -1,5 +1,4 @@
 class_name BulletHurtBox extends HurtBox
-@export var damage:int
 @export var go_through:float
 #this can be changed for power up that lets bullets go through enemies
 
