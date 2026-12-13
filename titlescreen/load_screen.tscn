@@ -1,20 +1,20 @@
 [gd_scene format=4 uid="uid://d04doy62kl4sb"]
 
-[ext_resource type="Script" uid="uid://drbauqmiv7ff8" path="res://load_screen.gd" id="1_am2fi"]
-[ext_resource type="FontFile" uid="uid://td35nwle7fa6" path="res://aart/UI/Theme Wood/quaver.ttf" id="1_cjlmp"]
-[ext_resource type="Texture2D" uid="uid://b4f5g8alvwl4q" path="res://Sprite-0002.png" id="2_7c1vj"]
-[ext_resource type="Texture2D" uid="uid://obyba16p18ol" path="res://aart/tiles/tileset_Grass cliff to grass.png" id="2_60kav"]
-[ext_resource type="Script" uid="uid://boj4xjemfd6c4" path="res://rooms/base.gd" id="3_60kav"]
-[ext_resource type="Texture2D" uid="uid://ctt2sb8q8i7t3" path="res://aart/tempbackgrounddifferent.png" id="5_c6exi"]
-[ext_resource type="Texture2D" uid="uid://cyoloekfd77hw" path="res://menu_button.png" id="5_i7t6u"]
-[ext_resource type="PackedScene" uid="uid://csmi717a3mp8p" path="res://rooms/player_spawner.tscn" id="6_0vmyo"]
-[ext_resource type="Texture2D" uid="uid://3vevrp11ajcm" path="res://menu_button_select.png" id="6_i7t6u"]
-[ext_resource type="Texture2D" uid="uid://u3cl0b36knif" path="res://menu_button_hover.png" id="7_c6exi"]
-[ext_resource type="AudioStream" uid="uid://db3ow1e3psb8t" path="res://sound/Cozy SFX Volume 1/UI/MENU_CLICK_2.wav" id="10_hvw4f"]
-[ext_resource type="AudioStream" uid="uid://dlpp787yhydl1" path="res://sound/Cozy SFX Volume 1/UI/MENU_HOVER_2.wav" id="11_hvw4f"]
+[ext_resource type="Script" uid="uid://drbauqmiv7ff8" path="res://titlescreen/load_screen.gd" id="1_op03y"]
+[ext_resource type="Texture2D" uid="uid://obyba16p18ol" path="res://aart/tiles/tileset_Grass cliff to grass.png" id="2_k6itg"]
+[ext_resource type="Script" uid="uid://boj4xjemfd6c4" path="res://rooms/base.gd" id="3_a28h5"]
+[ext_resource type="PackedScene" uid="uid://csmi717a3mp8p" path="res://rooms/player_spawner.tscn" id="4_syuq8"]
+[ext_resource type="Texture2D" uid="uid://ctt2sb8q8i7t3" path="res://aart/tempbackgrounddifferent.png" id="5_vqh28"]
+[ext_resource type="FontFile" uid="uid://td35nwle7fa6" path="res://aart/UI/Theme Wood/quaver.ttf" id="6_4jkmf"]
+[ext_resource type="Texture2D" uid="uid://cyoloekfd77hw" path="res://titlescreen/menu_button.png" id="7_kmnpc"]
+[ext_resource type="Texture2D" uid="uid://3vevrp11ajcm" path="res://titlescreen/menu_button_select.png" id="8_7wvmd"]
+[ext_resource type="Texture2D" uid="uid://u3cl0b36knif" path="res://titlescreen/menu_button_hover.png" id="9_wtnwv"]
+[ext_resource type="Texture2D" uid="uid://b4f5g8alvwl4q" path="res://titlescreen/Sprite-0002.png" id="10_fnnyl"]
+[ext_resource type="AudioStream" uid="uid://db3ow1e3psb8t" path="res://sound/Cozy SFX Volume 1/UI/MENU_CLICK_2.wav" id="11_hg1ua"]
+[ext_resource type="AudioStream" uid="uid://dlpp787yhydl1" path="res://sound/Cozy SFX Volume 1/UI/MENU_HOVER_2.wav" id="12_gp6q8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i7t6u"]
-texture = ExtResource("2_60kav")
+texture = ExtResource("2_k6itg")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -35,50 +35,50 @@ texture = ExtResource("2_60kav")
 sources/0 = SubResource("TileSetAtlasSource_i7t6u")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_php4a"]
-texture = ExtResource("5_i7t6u")
+texture = ExtResource("7_kmnpc")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nic8j"]
-texture = ExtResource("6_i7t6u")
+texture = ExtResource("8_7wvmd")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hvw4f"]
-texture = ExtResource("6_i7t6u")
+texture = ExtResource("8_7wvmd")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c6exi"]
-texture = ExtResource("7_c6exi")
+texture = ExtResource("9_wtnwv")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lsimw"]
-texture = ExtResource("7_c6exi")
+texture = ExtResource("9_wtnwv")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n4qgs"]
-texture = ExtResource("5_i7t6u")
+texture = ExtResource("7_kmnpc")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i7t6u"]
-texture = ExtResource("6_i7t6u")
+texture = ExtResource("8_7wvmd")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dasdi"]
-texture = ExtResource("7_c6exi")
+texture = ExtResource("9_wtnwv")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_77pvn"]
-texture = ExtResource("5_i7t6u")
+texture = ExtResource("7_kmnpc")
 modulate_color = Color(0.7921569, 0.7921569, 0.7921569, 0.43529412)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nkkl2"]
-texture = ExtResource("7_c6exi")
+texture = ExtResource("9_wtnwv")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_php4a"]
-atlas = ExtResource("2_7c1vj")
+atlas = ExtResource("10_fnnyl")
 region = Rect2(0, 0, 160, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ypxw"]
-atlas = ExtResource("2_7c1vj")
+atlas = ExtResource("10_fnnyl")
 region = Rect2(160, 0, 160, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n4qgs"]
-atlas = ExtResource("2_7c1vj")
+atlas = ExtResource("10_fnnyl")
 region = Rect2(320, 0, 160, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i7t6u"]
-atlas = ExtResource("2_7c1vj")
+atlas = ExtResource("10_fnnyl")
 region = Rect2(480, 0, 160, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7jgn8"]
@@ -103,14 +103,14 @@ animations = [{
 
 [node name="load_screen" type="Node2D" unique_id=1444161695]
 process_mode = 3
-script = ExtResource("1_am2fi")
+script = ExtResource("1_op03y")
 
 [node name="base" type="TileMapLayer" parent="." unique_id=1824919625]
 tile_map_data = PackedByteArray("AAD//wAAAAABAAEAAAD//wEAAAABAAEAAAD//wIAAAABAAEAAAD//wMAAAABAAEAAAD//wQAAAABAAEAAAD//wUAAAABAAEAAAD//wYAAAABAAEAAAD//wcAAAABAAEAAAD//wgAAAABAAEAAAD//wkAAAABAAEAAAD//woAAAABAAEAAAD//wsAAAABAAEAAAAAAAAAAAABAAEAAAAAAAEAAAABAAEAAAAAAAIAAAABAAEAAAAAAAMAAAABAAEAAAAAAAQAAAABAAEAAAAAAAUAAAABAAEAAAAAAAYAAAABAAEAAAAAAAcAAAABAAEAAAAAAAgAAAABAAEAAAAAAAkAAAABAAEAAAAAAAoAAAABAAEAAAAAAAsAAAABAAEAAAABAAAAAAABAAEAAAABAAEAAAABAAEAAAABAAIAAAABAAEAAAABAAMAAAABAAEAAAABAAQAAAABAAEAAAABAAUAAAABAAEAAAABAAYAAAABAAEAAAABAAcAAAABAAEAAAABAAgAAAABAAEAAAABAAkAAAABAAEAAAABAAoAAAABAAEAAAABAAsAAAABAAEAAAACAAAAAAABAAEAAAACAAEAAAABAAEAAAACAAIAAAABAAEAAAACAAMAAAABAAEAAAACAAQAAAABAAEAAAACAAUAAAABAAEAAAACAAYAAAABAAEAAAACAAcAAAABAAEAAAACAAgAAAABAAEAAAACAAkAAAABAAEAAAACAAoAAAABAAEAAAACAAsAAAABAAEAAAADAAAAAAABAAEAAAADAAEAAAABAAEAAAADAAIAAAABAAEAAAADAAMAAAABAAEAAAADAAQAAAABAAEAAAADAAUAAAABAAEAAAADAAYAAAABAAEAAAADAAcAAAABAAEAAAADAAgAAAABAAEAAAADAAkAAAABAAEAAAADAAoAAAABAAEAAAADAAsAAAABAAEAAAAEAAAAAAABAAEAAAAEAAEAAAABAAEAAAAEAAIAAAABAAEAAAAEAAMAAAABAAEAAAAEAAQAAAABAAEAAAAEAAUAAAABAAEAAAAEAAYAAAABAAEAAAAEAAcAAAABAAEAAAAEAAgAAAABAAEAAAAEAAkAAAABAAEAAAAEAAoAAAABAAEAAAAEAAsAAAABAAEAAAAFAAAAAAABAAEAAAAFAAEAAAABAAEAAAAFAAIAAAABAAEAAAAFAAMAAAABAAEAAAAFAAQAAAABAAEAAAAFAAUAAAABAAEAAAAFAAYAAAABAAEAAAAFAAcAAAABAAEAAAAFAAgAAAABAAEAAAAFAAkAAAABAAEAAAAFAAoAAAABAAEAAAAFAAsAAAABAAEAAAAGAAAAAAABAAEAAAAGAAEAAAABAAEAAAAGAAIAAAABAAEAAAAGAAMAAAABAAEAAAAGAAQAAAABAAEAAAAGAAUAAAABAAEAAAAGAAYAAAABAAEAAAAGAAcAAAABAAEAAAAGAAgAAAABAAEAAAAGAAkAAAABAAEAAAAGAAoAAAABAAEAAAAGAAsAAAABAAEAAAAHAAAAAAABAAEAAAAHAAEAAAABAAEAAAAHAAIAAAABAAEAAAAHAAMAAAABAAEAAAAHAAQAAAABAAEAAAAHAAUAAAABAAEAAAAHAAYAAAABAAEAAAAHAAcAAAABAAEAAAAHAAgAAAABAAEAAAAHAAkAAAABAAEAAAAHAAoAAAABAAEAAAAHAAsAAAABAAEAAAAIAAAAAAABAAEAAAAIAAEAAAABAAEAAAAIAAIAAAABAAEAAAAIAAMAAAABAAEAAAAIAAQAAAABAAEAAAAIAAUAAAABAAEAAAAIAAYAAAABAAEAAAAIAAcAAAABAAEAAAAIAAgAAAABAAEAAAAIAAkAAAABAAEAAAAIAAoAAAABAAEAAAAIAAsAAAABAAEAAAAJAAAAAAABAAEAAAAJAAEAAAABAAEAAAAJAAIAAAABAAEAAAAJAAMAAAABAAEAAAAJAAQAAAABAAEAAAAJAAUAAAABAAEAAAAJAAYAAAABAAEAAAAJAAcAAAABAAEAAAAJAAgAAAABAAEAAAAJAAkAAAABAAEAAAAJAAoAAAABAAEAAAAJAAsAAAABAAEAAAAKAAAAAAABAAEAAAAKAAEAAAABAAEAAAAKAAIAAAABAAEAAAAKAAMAAAABAAEAAAAKAAQAAAABAAEAAAAKAAUAAAABAAEAAAAKAAYAAAABAAEAAAAKAAcAAAABAAEAAAAKAAgAAAABAAEAAAAKAAkAAAABAAEAAAAKAAoAAAABAAEAAAAKAAsAAAABAAEAAAALAAAAAAABAAEAAAALAAEAAAABAAEAAAALAAIAAAABAAEAAAALAAMAAAABAAEAAAALAAQAAAABAAEAAAALAAUAAAABAAEAAAALAAYAAAABAAEAAAALAAcAAAABAAEAAAALAAgAAAABAAEAAAALAAkAAAABAAEAAAALAAoAAAABAAEAAAALAAsAAAABAAEAAAAMAAAAAAABAAEAAAAMAAEAAAABAAEAAAAMAAIAAAABAAEAAAAMAAMAAAABAAEAAAAMAAQAAAABAAEAAAAMAAUAAAABAAEAAAAMAAYAAAABAAEAAAAMAAcAAAABAAEAAAAMAAgAAAABAAEAAAAMAAkAAAABAAEAAAAMAAoAAAABAAEAAAAMAAsAAAABAAEAAAANAP//AAABAAEAAAANAAAAAAABAAEAAAANAAEAAAABAAEAAAANAAIAAAABAAEAAAANAAMAAAABAAEAAAANAAQAAAABAAEAAAANAAUAAAABAAEAAAANAAYAAAABAAEAAAANAAcAAAABAAEAAAANAAgAAAABAAEAAAANAAkAAAABAAEAAAANAAoAAAABAAEAAAANAAsAAAABAAEAAAAOAP//AAABAAEAAAAOAAAAAAABAAEAAAAOAAEAAAABAAEAAAAOAAIAAAABAAEAAAAOAAMAAAABAAEAAAAOAAQAAAABAAEAAAAOAAUAAAABAAEAAAAOAAYAAAABAAEAAAAOAAcAAAABAAEAAAAOAAgAAAABAAEAAAAOAAkAAAABAAEAAAAOAAoAAAABAAEAAAAOAAsAAAABAAEAAAAPAP//AAABAAEAAAAPAAAAAAABAAEAAAAPAAEAAAABAAEAAAAPAAIAAAABAAEAAAAPAAMAAAABAAEAAAAPAAQAAAABAAEAAAAPAAUAAAABAAEAAAAPAAYAAAABAAEAAAAPAAcAAAABAAEAAAAPAAgAAAABAAEAAAAPAAkAAAABAAEAAAAPAAoAAAABAAEAAAAPAAsAAAABAAEAAAAQAP//AAABAAEAAAAQAAAAAAABAAEAAAAQAAEAAAABAAEAAAAQAAIAAAABAAEAAAAQAAMAAAABAAEAAAAQAAQAAAABAAEAAAAQAAUAAAABAAEAAAAQAAYAAAABAAEAAAAQAAcAAAABAAEAAAAQAAgAAAABAAEAAAAQAAkAAAABAAEAAAAQAAoAAAABAAEAAAAQAAsAAAABAAEAAAARAP//AAABAAEAAAARAAAAAAABAAEAAAARAAEAAAABAAEAAAARAAIAAAABAAEAAAARAAMAAAABAAEAAAARAAQAAAABAAEAAAARAAUAAAABAAEAAAARAAYAAAABAAEAAAARAAcAAAABAAEAAAARAAgAAAABAAEAAAARAAkAAAABAAEAAAARAAoAAAABAAEAAAARAAsAAAABAAEAAAASAP//AAABAAEAAAASAAAAAAABAAEAAAASAAEAAAABAAEAAAASAAIAAAABAAEAAAASAAMAAAABAAEAAAASAAQAAAABAAEAAAASAAUAAAABAAEAAAASAAYAAAABAAEAAAASAAcAAAABAAEAAAASAAgAAAABAAEAAAASAAkAAAABAAEAAAASAAoAAAABAAEAAAASAAsAAAABAAEAAAATAP//AAABAAEAAAATAAAAAAABAAEAAAATAAEAAAABAAEAAAATAAIAAAABAAEAAAATAAMAAAABAAEAAAATAAQAAAABAAEAAAATAAUAAAABAAEAAAATAAYAAAABAAEAAAATAAcAAAABAAEAAAATAAgAAAABAAEAAAATAAkAAAABAAEAAAATAAoAAAABAAEAAAATAAsAAAABAAEAAAAUAP//AAABAAEAAAAUAAAAAAABAAEAAAAUAAEAAAABAAEAAAAUAAIAAAABAAEAAAAUAAMAAAABAAEAAAAUAAQAAAABAAEAAAAUAAUAAAABAAEAAAAUAAYAAAABAAEAAAAUAAcAAAABAAEAAAAUAAgAAAABAAEAAAAUAAkAAAABAAEAAAAUAAoAAAABAAEAAAAUAAsAAAABAAEAAAD/////AAABAAEAAAAAAP//AAABAAEAAAABAP//AAABAAEAAAACAP//AAABAAEAAAADAP//AAABAAEAAAAEAP//AAABAAEAAAAFAP//AAABAAEAAAAGAP//AAABAAEAAAAHAP//AAABAAEAAAAIAP//AAABAAEAAAAJAP//AAABAAEAAAAKAP//AAABAAEAAAALAP//AAABAAEAAAAMAP//AAABAAEAAAD///7/AAABAAEAAAAAAP7/AAABAAEAAAABAP7/AAABAAEAAAACAP7/AAABAAEAAAADAP7/AAABAAEAAAAEAP7/AAABAAEAAAAFAP7/AAABAAEAAAAGAP7/AAABAAEAAAAHAP7/AAABAAEAAAAIAP7/AAABAAEAAAAJAP7/AAABAAEAAAAKAP7/AAABAAEAAAALAP7/AAABAAEAAAAMAP7/AAABAAEAAAANAP7/AAABAAEAAAAOAP7/AAABAAEAAAAPAP7/AAABAAEAAAAQAP7/AAABAAEAAAARAP7/AAABAAEAAAASAP7/AAABAAEAAAATAP7/AAABAAEAAAAUAP7/AAABAAEAAAD//wwAAAABAAEAAAAAAAwAAAABAAEAAAABAAwAAAABAAEAAAACAAwAAAABAAEAAAADAAwAAAABAAEAAAAEAAwAAAABAAEAAAAFAAwAAAABAAEAAAAGAAwAAAABAAEAAAAHAAwAAAABAAEAAAAIAAwAAAABAAEAAAAJAAwAAAABAAEAAAAKAAwAAAABAAEAAAALAAwAAAABAAEAAAAMAAwAAAABAAEAAAANAAwAAAABAAEAAAAOAAwAAAABAAEAAAAPAAwAAAABAAEAAAAQAAwAAAABAAEAAAARAAwAAAABAAEAAAASAAwAAAABAAEAAAATAAwAAAABAAEAAAAUAAwAAAABAAEAAAA=")
 tile_set = SubResource("TileSet_wqxq1")
-script = ExtResource("3_60kav")
+script = ExtResource("3_a28h5")
 
-[node name="PlayerSpawner" parent="." unique_id=955133905 instance=ExtResource("6_0vmyo")]
+[node name="PlayerSpawner" parent="." unique_id=955133905 instance=ExtResource("4_syuq8")]
 visible = false
 position = Vector2(160, 126)
 
@@ -118,7 +118,7 @@ position = Vector2(160, 126)
 offset_top = -16.0
 offset_right = 320.0
 offset_bottom = 192.0
-texture = ExtResource("5_c6exi")
+texture = ExtResource("5_vqh28")
 
 [node name="Control" type="Control" parent="." unique_id=1565755040]
 layout_mode = 3
@@ -144,7 +144,7 @@ theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_colors/font_pressed_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_fonts/font = ExtResource("1_cjlmp")
+theme_override_fonts/font = ExtResource("6_4jkmf")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_php4a")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_nic8j")
@@ -170,7 +170,7 @@ focus_neighbor_bottom = NodePath("../options")
 theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_fonts/font = ExtResource("1_cjlmp")
+theme_override_fonts/font = ExtResource("6_4jkmf")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_n4qgs")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_i7t6u")
@@ -196,7 +196,7 @@ focus_neighbor_bottom = NodePath("../quit")
 theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_fonts/font = ExtResource("1_cjlmp")
+theme_override_fonts/font = ExtResource("6_4jkmf")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_n4qgs")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_i7t6u")
@@ -220,7 +220,7 @@ focus_neighbor_top = NodePath("../options")
 theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_fonts/font = ExtResource("1_cjlmp")
+theme_override_fonts/font = ExtResource("6_4jkmf")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_n4qgs")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_i7t6u")
@@ -236,11 +236,11 @@ frame_progress = 0.3608654
 
 [node name="sfx_click" type="AudioStreamPlayer2D" parent="." unique_id=584438807]
 process_mode = 3
-stream = ExtResource("10_hvw4f")
+stream = ExtResource("11_hg1ua")
 volume_db = 4.0
 playback_type = 1
 
 [node name="sfx_hover" type="AudioStreamPlayer2D" parent="." unique_id=1287585037]
 process_mode = 3
-stream = ExtResource("11_hvw4f")
+stream = ExtResource("12_gp6q8")
 volume_db = -4.0

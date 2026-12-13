@@ -37,7 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://bhs2bffoomyul" path="res://aart/UI/Theme Wood/nine_path_panel.png" id="27_rptt4"]
 [ext_resource type="Script" uid="uid://b0g1fdifmfgxp" path="res://player/dash.gd" id="29_5ejfk"]
 [ext_resource type="PackedScene" uid="uid://dcfq6rdhx3frq" path="res://inventory/inventory_ui.tscn" id="29_r7pn3"]
-[ext_resource type="PackedScene" uid="uid://ne23y3xlqy3a" path="res://save_load.tscn" id="30_b8hi5"]
+[ext_resource type="PackedScene" uid="uid://ne23y3xlqy3a" path="res://inventory/save_load.tscn" id="30_b8hi5"]
 [ext_resource type="Script" uid="uid://hhq76wv7dqtx" path="res://player/axe.gd" id="33_a2xo5"]
 [ext_resource type="Script" uid="uid://cryu64m27gu7" path="res://player/ammo.gd" id="36_1so5t"]
 [ext_resource type="Script" uid="uid://br6rvhvdeoxd7" path="res://player/pickaxe.gd" id="36_gswnw"]

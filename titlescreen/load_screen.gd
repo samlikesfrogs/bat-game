@@ -69,7 +69,6 @@ func new_game():
 	SaveManager.current_save["room_spawns"] = {}
 	for i in InventoryManager.inventory.size():
 		InventoryManager.inventory[i] = null
-	SaveManager.save_game()
 	RoomManager.load_level(START_LEVEL, "", Vector2.ZERO, false)
 	await RoomManager.room_load_start
 	PlayerManager.player.visible=true

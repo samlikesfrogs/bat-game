@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b53lwqv5llq20"]
 
-[ext_resource type="Script" uid="uid://blg3aw5wh5bx4" path="res://fixed_trans.gd" id="1_y700v"]
+[ext_resource type="Script" uid="uid://blg3aw5wh5bx4" path="res://rooms/fixed_trans.gd" id="1_y700v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7jgn8"]
 resource_local_to_scene = true

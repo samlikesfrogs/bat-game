@@ -16,14 +16,15 @@ func _ready() -> void:
 	move_to_slot(gun)
 
 func on_room_load_end():
-	if get_tree().current_scene.scene_file_path == "res://rooms/room_town.tscn":
-		self.visible = false
-		for child in container.get_children():
-			child.disabled = true
-	else:
-		self.visible = true
-		for child in container.get_children():
-			child.disabled = false
+	if get_tree().current_scene:
+		if get_tree().current_scene.scene_file_path == "res://rooms/room_town.tscn":
+			self.visible = false
+			for child in container.get_children():
+				child.disabled = true
+		else:
+			self.visible = true
+			for child in container.get_children():
+				child.disabled = false
 			
 func _unhandled_input(event: InputEvent) -> void:
 	if not get_tree().paused:

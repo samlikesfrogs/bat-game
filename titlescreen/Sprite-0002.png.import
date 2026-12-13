@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3vevrp11ajcm"
-path="res://.godot/imported/menu_button_select.png-46f9730686a45e1126c22bbb9e241dd5.ctex"
+uid="uid://b4f5g8alvwl4q"
+path="res://.godot/imported/Sprite-0002.png-9136224adda87b31c2df7b404337300e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menu_button_select.png"
-dest_files=["res://.godot/imported/menu_button_select.png-46f9730686a45e1126c22bbb9e241dd5.ctex"]
+source_file="res://titlescreen/Sprite-0002.png"
+dest_files=["res://.godot/imported/Sprite-0002.png-9136224adda87b31c2df7b404337300e.ctex"]
 
 [params]
 

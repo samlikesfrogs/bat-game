@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SpawnEntry" format=3 uid="uid://x8fdbr7i1u1n"]
 
-[ext_resource type="PackedScene" uid="uid://bi3m5e41vfkwp" path="res://tree.tscn" id="1_sih3f"]
-[ext_resource type="Script" uid="uid://brwja5bsnjcpl" path="res://spawn_entry.gd" id="2_b3i3g"]
+[ext_resource type="PackedScene" uid="uid://bi3m5e41vfkwp" path="res://spawnables/tree.tscn" id="1_sih3f"]
+[ext_resource type="Script" uid="uid://brwja5bsnjcpl" path="res://spawnables/spawn_entry.gd" id="2_b3i3g"]
 
 [resource]
 script = ExtResource("2_b3i3g")
