@@ -717,17 +717,14 @@ script = ExtResource("2_r7pn3")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"dash_side"
+animation = &"attackstand_down"
 autoplay = "idle_down"
-frame = 7
-frame_progress = 1.0
 offset = Vector2(0, -9)
 
 [node name="shadow" type="Sprite2D" parent="PlayerSprite" unique_id=199682176]
 modulate = Color(0, 0, 0, 1)
 show_behind_parent = true
 position = Vector2(1.25, 1)
-scale = Vector2(1.0333333, 1)
 texture = ExtResource("14_e7oew")
 
 [node name="Player2" type="CollisionShape2D" parent="." unique_id=855309236]

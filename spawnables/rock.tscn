@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://difcrowsua3cq" path="res://spawnables/rock.gd" id="3_vgp3v"]
 [ext_resource type="Script" uid="uid://c0e7mivnjmiu2" path="res://spawnables/rock_hit_box.gd" id="4_g5eh7"]
 [ext_resource type="AudioStream" uid="uid://5olqbec062qm" path="res://sound/Cozy SFX Volume 1/FOOTSTEPS/STONE/STONE_FOOTSTEP_4.wav" id="5_w2xys"]
+[ext_resource type="Texture2D" uid="uid://dhwlyfc3abj40" path="res://aart/fox sprites/shadow.png" id="6_2p7fj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gvmkm"]
 resource_local_to_scene = true
@@ -58,3 +59,10 @@ shape = SubResource("CapsuleShape2D_wqxq1")
 y_sort_enabled = true
 stream = ExtResource("5_w2xys")
 volume_db = 4.0
+
+[node name="shadow" type="Sprite2D" parent="." unique_id=1249256081]
+modulate = Color(0, 0, 0, 1)
+show_behind_parent = true
+position = Vector2(-0.1, 8)
+scale = Vector2(1.2, 1)
+texture = ExtResource("6_2p7fj")
