@@ -18,7 +18,7 @@ signal time_to_spawn
 var room_grid:Dictionary = {}
 var room_coords: Dictionary = {}
 var room_plants:Dictionary = {}
-const PLANT_SCENES:Dictionary = {"pomegranate": preload("res://pomegranate.tscn"), "wheat": preload("res://wheat.tscn")}
+const PLANT_SCENES:Dictionary = {"pomegranate": preload("res://plants/pomegranate.tscn"), "wheat": preload("res://plants/wheat.tscn")}
 
 func _ready() -> void:
 	await get_tree().process_frame

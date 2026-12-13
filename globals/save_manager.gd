@@ -64,8 +64,6 @@ func load_game():
 			InventoryManager.inventory[i] = null
 	InventoryManager.inventory_updated.emit()
 	game_loaded.emit()
-	print("list", RoomManager.room_spawns)
-	print("current", RoomManager.room_spawns[RoomManager.current_id])
 
 func update_player_data():
 	current_save.player.hp = PlayerManager.player.hp

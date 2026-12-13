@@ -78,7 +78,6 @@ func _ready() -> void:
 			RoomManager.room_transitions[RoomManager.current_id][side] =  {}
 		if RoomManager.room_transitions[RoomManager.current_id][side].has("level"):
 			self.level = RoomManager.room_transitions[RoomManager.current_id][side]["level"]
-			#self.is_return_door = true
 			
 		elif (self.level == null) and not self.is_return_door:
 			var my_coord :Vector2i = RoomManager.room_coords.get(RoomManager.current_id, Vector2i.ZERO)
