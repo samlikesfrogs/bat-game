@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cg6ar1314wamm"]
+
+[ext_resource type="Texture2D" uid="uid://d2qmn2ym16b7l" path="res://aart/wheat_plant.png" id="1_n1xnp"]
+
+[node name="Node2D" type="Node2D" unique_id=968510887]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1833949673]
+position = Vector2(-8, 0)
+texture = ExtResource("1_n1xnp")
+centered = false
+offset = Vector2(0, -16)

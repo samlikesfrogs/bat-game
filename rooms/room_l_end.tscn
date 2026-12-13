@@ -1962,7 +1962,6 @@ script = ExtResource("7_exxwf")
 tile_set = SubResource("TileSet_kb334")
 
 [node name="tilled_dirt" type="TileMapLayer" parent="." unique_id=60330944 groups=["tilled_layer"]]
-z_index = 1
 tile_set = SubResource("TileSet_tij5p")
 
 [node name="bottom" type="Area2D" parent="." unique_id=618270898]

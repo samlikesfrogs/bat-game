@@ -28,7 +28,8 @@ func HandleInput(_event:InputEvent)  -> State:
 		return walk
 	if _event.is_action_pressed("attack"):
 			if player.can_plant:
-				player._plant_at(player.current_cell)
+				InventoryManager.seeds_only = true
+				player.inventory_ui.setup_inventory()
 				return null
 			elif get_tree().current_scene.scene_file_path=="res://rooms/room_town.tscn" or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
 				if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/axe").button_pressed == true:

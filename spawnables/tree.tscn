@@ -12,9 +12,8 @@ shader = ExtResource("1_tjq0k")
 shader_parameter/shake_intensity = 0.0
 shader_parameter/shake_speed = 20.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7jgn8"]
-radius = 7.969558
-height = 15.939116
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jgn8"]
+size = Vector2(14, 10)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gvmkm"]
 radius = 7.0
@@ -35,11 +34,9 @@ position = Vector2(-4, -10)
 collision_layer = 48
 collision_mask = 258
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1051459328]
-y_sort_enabled = true
-position = Vector2(1, 5)
-rotation = 0.08726646
-shape = SubResource("CapsuleShape2D_7jgn8")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1584365827]
+position = Vector2(1, 6)
+shape = SubResource("RectangleShape2D_7jgn8")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=229933550]
 y_sort_enabled = true

@@ -2003,7 +2003,6 @@ tile_map_data = PackedByteArray("AAACAPL/AAAAAAEAAAACAPP/AAAAAAEAAAACAPT/AAAAAAE
 tile_set = SubResource("TileSet_v7niv")
 
 [node name="tilled_dirt" type="TileMapLayer" parent="." unique_id=687008875 groups=["tilled_layer"]]
-z_index = 1
 tile_set = SubResource("TileSet_h48sp")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2105897882]

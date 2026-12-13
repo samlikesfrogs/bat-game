@@ -1,6 +1,8 @@
 extends Control
 @onready var grid_container: GridContainer = $GridContainer
 @onready var inventory_slot_scene = load("res://inventory/inventory_slot.tscn")
+const PLANT_SCENES:Dictionary = {"pomegranate": preload("res://pomegranate.tscn"), "wheat": preload("res://wheat.tscn")}
+
 var dragged_slot:Control = null
 
 func _ready() -> void:
@@ -86,7 +88,16 @@ func drop_slot(slot1:Control, slot2:Control):
 			
 func _on_slot_clicked(slot:Control):
 	if InventoryManager.seeds_only:
-		print("dont do that")
+		if slot.item == null: 
+			return
+		var item_name:String = slot.item_name.text
+		if PLANT_SCENES.has(item_name):
+			var plant:Node2D = PLANT_SCENES[item_name].instantiate()
+			get_tree().current_scene.add_child(plant)
+			plant.global_position = PlayerManager.player.get_current_tile_pos()
+			PlayerManager.player.inventory_ui.setup_inventory()
+			await get_tree().process_frame
+			InventoryManager.remove_item(item_name)
 	else:
 		if dragged_slot == null:
 			if slot.item != null:

@@ -1863,7 +1863,6 @@ script = ExtResource("7_pvixo")
 tile_set = SubResource("TileSet_kb334")
 
 [node name="tilled_dirt" type="TileMapLayer" parent="." unique_id=2110936195 groups=["tilled_layer"]]
-z_index = 1
 tile_set = SubResource("TileSet_pvixo")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=216251093]

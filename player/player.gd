@@ -107,14 +107,10 @@ func _get_key_for_os(action:StringName) -> String:
 		if event is InputEventKey:
 			return OS.get_keycode_string(event.physical_keycode if event.physical_keycode !=0 else event.keycode)
 	return action.capitalize()
-	
-func _plant_at(cell:Vector2i):
-	print("planted at cell: ", cell)
-	InventoryManager.seeds_only = true
-	inventory_ui.setup_inventory()
-	
-	#instantiate plant 
-	
+
+func get_current_tile_pos() -> Vector2:
+	return tilled_layer.to_global(tilled_layer.map_to_local(current_cell))
+
 func setDirection() -> bool:
 	if direction == Vector2.ZERO:
 		return false

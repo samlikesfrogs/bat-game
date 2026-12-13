@@ -1959,7 +1959,6 @@ script = ExtResource("7_jamyx")
 tile_set = SubResource("TileSet_kb334")
 
 [node name="tilled_dirt" type="TileMapLayer" parent="." unique_id=561654963 groups=["tilled_layer"]]
-z_index = 1
 tile_set = SubResource("TileSet_0fsp5")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=216251093]
