@@ -15,6 +15,7 @@ var current_save: Dictionary = {
 	items = [],
 	rooms = {},
 	room_spawns = {},
+	room_plants = {},
 	room_transitions = {},
 	prev_id = -1,
 	current_id = -1,
@@ -49,6 +50,7 @@ func load_game():
 	RoomManager.rooms = current_save.rooms
 	RoomManager.room_spawns = current_save.room_spawns
 	RoomManager.room_transitions = current_save.room_transitions
+	RoomManager.room_plants = current_save.get("room_plants", {}).duplicate(true)
 	RoomManager.load_level(current_save.scene_path, "", Vector2.ZERO, false, RoomManager.current_id)
 	await RoomManager.room_load_start
 	PlayerManager.player_spawn_point(Vector2(current_save.player.pos_x, current_save.player.pos_y))
@@ -72,6 +74,7 @@ func update_player_data():
 	current_save.player.pos_y = PlayerManager.player.global_position.y
 
 func update_scene():
+	current_save.room_plants = RoomManager.room_plants.duplicate(true)
 	current_save.room_spawns =RoomManager.room_spawns
 	current_save.prev_id = RoomManager.prev_id
 	current_save.current_id = RoomManager.current_id

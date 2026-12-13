@@ -17,6 +17,8 @@ var boss_room_exists:bool = false
 signal time_to_spawn
 var room_grid:Dictionary = {}
 var room_coords: Dictionary = {}
+var room_plants:Dictionary = {}
+const PLANT_SCENES:Dictionary = {"pomegranate": preload("res://pomegranate.tscn"), "wheat": preload("res://wheat.tscn")}
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -67,6 +69,7 @@ func load_level(level_path, _target_transition_area:String, _position_offset:Vec
 			room_transitions[prev_id][from_dir]["id"] = id
 		id += 1
 	time_to_spawn.emit()
+	_spawn_saved_plants()
 	await get_tree().process_frame
 	room_load_end.emit()
 	await SceneTransUi.fade_out()
@@ -85,3 +88,33 @@ func dir_to_vec(side:int)->Vector2i:
 		2: return Vector2i(0, -1)
 		3: return Vector2i(0, 1)
 	return Vector2i.ZERO
+
+func is_cell_planted(cell:Vector2i)->bool:
+	return room_plants.has(current_id) and room_plants[current_id].has(cell)
+	
+func register_plant(cell:Vector2i, plant_type: String, global_pos:Vector2):
+	if not room_plants.has(current_id):
+		room_plants[current_id] = {}
+	room_plants[current_id][cell]={
+		"type":plant_type,
+		"pos": global_pos
+	}
+	
+func remove_plant(cell:Vector2i):
+	if room_plants.has(current_id):
+		room_plants[current_id].erase(cell)
+		
+func _spawn_saved_plants():
+	if not room_plants.has(current_id):
+		return
+	for cell in room_plants[current_id]:
+		var data = room_plants[current_id][cell]
+		if typeof(data) != TYPE_DICTIONARY or not data.has("type"):
+			push_warning("invalid data as cell %s:%s"%[cell, data])
+			continue
+		var plant_type:String = data["type"]
+		if PLANT_SCENES.has(plant_type):
+			var scene:PackedScene = PLANT_SCENES[plant_type]
+			var plant:Node2D = scene.instantiate()
+			plant.global_position = data["pos"]
+			get_tree().current_scene.add_child(plant)

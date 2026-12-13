@@ -9,7 +9,6 @@ var spawned:= false
 var tracked_spawns:Array[Node2D] = []
 var room_id:= -1
 
-
 func _ready() -> void:
 	room_id=RoomManager.current_id
 	PlayerManager.set_as_parent(self)
