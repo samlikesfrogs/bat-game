@@ -5,7 +5,6 @@ extends Node2D
 @onready var quit_button: Button = $Control/quit
 const START_LEVEL:String = "res://rooms/room_town.tscn"
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	PlayerManager.set_as_parent(self)
 	get_tree().paused = true

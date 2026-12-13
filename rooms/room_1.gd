@@ -14,6 +14,7 @@ func _ready() -> void:
 	room_id=RoomManager.current_id
 	PlayerManager.set_as_parent(self)
 	RoomManager.room_load_start.connect(_free_level)
+	SaveManager.game_saved.connect(save_room_state)
 	MusicManager.play_music(MusicManager.cowboying)
 	RoomManager.time_to_spawn.connect(spawn_everything)
 	

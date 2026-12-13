@@ -11,7 +11,6 @@ func _ready() -> void:
 	_hit_box.Damaged.connect(_take_damage)
 
 func _take_damage(hurt_box:HurtBox):
-	print("tree taking damage")
 	audio_stream_player_2d.play()
 	hp -= hurt_box.damage
 	material.set_shader_parameter("shake_intensity", 1.0)
