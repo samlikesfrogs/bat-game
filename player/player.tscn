@@ -44,6 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://ymppi0e34cam" path="res://aart/bulletempty.png" id="36_pnw6m"]
 [ext_resource type="Texture2D" uid="uid://cstv61j30gkxd" path="res://aart/bulletfull.png" id="37_1so5t"]
 [ext_resource type="Script" uid="uid://dimgpoahg7y2y" path="res://player/hoe.gd" id="37_gswnw"]
+[ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="42_xcnuv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r7pn3"]
 atlas = ExtResource("2_32hag")
@@ -663,12 +664,13 @@ height = 10.000001
 radius = 5.000001
 height = 10.000002
 
-[node name="Player" type="CharacterBody2D" unique_id=1672910458 groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1672910458 node_paths=PackedStringArray("prompt_label") groups=["player"]]
 z_index = 2
 collision_layer = 2
 collision_mask = 16
 motion_mode = 1
 script = ExtResource("1_hqtel")
+prompt_label = NodePath("PlantPrompt")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1229852486]
 position = Vector2(2, 0)
@@ -862,6 +864,17 @@ offset_top = 5.0
 offset_right = -47.0
 offset_bottom = 5.0
 focus_mode = 2
+
+[node name="PlantPrompt" type="Label" parent="." unique_id=1497468159]
+offset_left = -30.0
+offset_top = -3.0
+offset_right = 30.0
+offset_bottom = 20.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("42_xcnuv")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ammo" type="HBoxContainer" parent="." unique_id=871833097]
 custom_minimum_size = Vector2(24, 8)

@@ -5,21 +5,31 @@ class_name Player
 @onready var hit_box: PlayerHitBox = $HitBox
 @onready var state_machine : PlayerStateMachine = $PlayerStateMachine
 @onready var player_sprite: AnimatedSprite2D = $PlayerSprite
-
+#health stuff
 @export var hp: int = 12
 @export var max_hp: int = 12
+#shooting stuff
 @export var max_ammo:int = 3
 @export var cooldown_per:Array[float]=[ 1.3, 1.1, 0.9]
 @export var fire_rate_cooldown:float = 0.15
+#planting stuff
+@export var prompt_label:Label
 
 var inventory_ui_visible:bool = false
+#direction stuff
 var last_angle: float = PI/2
 var cardinal_dir: Vector2 = Vector2.DOWN
 var direction: Vector2 = Vector2.ZERO
+#shooting stuff
 var invulnerable:bool=false
 var recharge_timer:float=0.0
 var fire_timer:float = 0.0
 var ammo:int
+#planting stuff
+var tilled_layer:TileMapLayer
+var floor_layer:TileMapLayer
+var current_cell:Vector2i=Vector2i(-9999,-9999)
+var can_plant:bool = false
 
 const DIR_4 = [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]
 
@@ -40,6 +50,13 @@ func _ready():
 	PlayerManager.player = self
 	state_machine.Initialize(self)
 	player_sprite.flip_h = false
+	if prompt_label:
+		prompt_label.hide()
+	RoomManager.room_load_end.connect(get_layers)
+	
+func get_layers():
+	tilled_layer=get_tree().get_first_node_in_group("tilled_layer")
+	floor_layer=get_tree().get_first_node_in_group("base")
 	
 func _process(delta):
 	direction = Input.get_vector("left", "right", "up", "down")
@@ -67,7 +84,34 @@ func attack():
 	shoot.emit(position, cardinal_dir)
 	
 func _physics_process(_delta):
+	if tilled_layer:
+		var cell: Vector2i = tilled_layer.local_to_map(tilled_layer.to_local(global_position))
+		if cell != current_cell:
+			current_cell = cell
+			_update_prompt()
 	move_and_slide()
+
+func _update_prompt():
+	can_plant = tilled_layer.get_cell_source_id(current_cell) != -1 #and tilled_layer.get smth smth plantable (data bool thing yk)
+	if can_plant:
+		print("I can plant rn")
+		prompt_label.text = "Press %s to plant" %_get_key_for_os("attack")
+		print(prompt_label.text)
+		prompt_label.show()
+	else:
+		if prompt_label:
+			prompt_label.hide()
+
+func _get_key_for_os(action:StringName) -> String:
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			return OS.get_keycode_string(event.physical_keycode if event.physical_keycode !=0 else event.keycode)
+	return action.capitalize()
+	
+func _plant_at(cell:Vector2i):
+	print("planted at cell: ", cell)
+	inventory_ui.setup_inventory()
+	#instantiate plant 
 	
 func setDirection() -> bool:
 	if direction == Vector2.ZERO:

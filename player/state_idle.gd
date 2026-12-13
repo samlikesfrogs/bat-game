@@ -27,18 +27,19 @@ func HandleInput(_event:InputEvent)  -> State:
 	if player.direction != Vector2.ZERO:
 		return walk
 	if _event.is_action_pressed("attack"):
-		if player.ammo > 0 and player.fire_timer<=0.0:
-			if get_tree().current_scene.scene_file_path=="res://rooms/room_town.tscn" or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
+			if player.can_plant:
+				player._plant_at(player.current_cell)
+				return null
+			elif get_tree().current_scene.scene_file_path=="res://rooms/room_town.tscn" or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
 				if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/axe").button_pressed == true:
 					return axe
 				if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/pickaxe").button_pressed == true:
 					return pickaxe
 				if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/hoe").button_pressed == true:
 					return hoe
-				else:
-					return null
 			else:
-				return attack
+				if player.ammo > 0 and player.fire_timer<=0.0:
+					return attack
 	elif _event.is_action_pressed("dash"):
 		return dash
 	return null
