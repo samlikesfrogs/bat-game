@@ -20,10 +20,10 @@ func _take_damage(hurt_box:HurtBox):
 		$StaticBody2D/CollisionShape2D.set_deferred("disabled", true)
 		$HitBox.set_deferred("disabled", true)
 		var tween := create_tween()
-		tween.tween_property($".", "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.1)
+		tween.tween_property($".", "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.2)
 		drop_rand_items(tree_drop_rate)
 		await tween.finished
-		self.queue_free
+		tween.finished.connect($".".queue_free)
 
 func drop_rand_items(count):
 	var dropped = 0

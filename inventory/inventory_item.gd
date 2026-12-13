@@ -28,6 +28,7 @@ func _physics_process(delta: float) -> void:
 	velocity -= velocity*delta*4
 		
 func pickup_item():
+	await get_tree().create_timer(0.4).timeout
 	if item_type == "healing":
 		if PlayerManager.player and PlayerManager.player.has_method("update_hp"):
 			PlayerManager.player.update_hp(int(item_function))

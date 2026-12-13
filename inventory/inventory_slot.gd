@@ -20,7 +20,7 @@ func _ready() -> void:
 	self.gui_input.connect(_on_item_button_gui_input)
 	self.mouse_entered.connect(self.grab_focus)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if self.disabled == true:
 		$item_icon.modulate.a = 0.4
 		
