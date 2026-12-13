@@ -5,6 +5,7 @@ var inventory:Array = []
 signal inventory_updated
 signal held_item_changed(new_item)
 var dragged_index:int = -1
+var seeds_only:bool = false
 
 func _ready():
 	inventory.resize(inventory_size)

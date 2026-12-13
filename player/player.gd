@@ -5,6 +5,7 @@ class_name Player
 @onready var hit_box: PlayerHitBox = $HitBox
 @onready var state_machine : PlayerStateMachine = $PlayerStateMachine
 @onready var player_sprite: AnimatedSprite2D = $PlayerSprite
+
 #health stuff
 @export var hp: int = 12
 @export var max_hp: int = 12
@@ -74,6 +75,7 @@ func _process(delta):
 			else:
 				shots_fired.emit(ammo, max_ammo, 1.0)
 	if Input.is_action_just_pressed("inventory"):
+		InventoryManager.seeds_only = false
 		inventory_opened.emit()
 			
 func attack():
@@ -94,9 +96,7 @@ func _physics_process(_delta):
 func _update_prompt():
 	can_plant = tilled_layer.get_cell_source_id(current_cell) != -1 #and tilled_layer.get smth smth plantable (data bool thing yk)
 	if can_plant:
-		print("I can plant rn")
 		prompt_label.text = "Press %s to plant" %_get_key_for_os("attack")
-		print(prompt_label.text)
 		prompt_label.show()
 	else:
 		if prompt_label:
@@ -110,7 +110,9 @@ func _get_key_for_os(action:StringName) -> String:
 	
 func _plant_at(cell:Vector2i):
 	print("planted at cell: ", cell)
+	InventoryManager.seeds_only = true
 	inventory_ui.setup_inventory()
+	
 	#instantiate plant 
 	
 func setDirection() -> bool:

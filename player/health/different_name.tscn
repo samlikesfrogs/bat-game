@@ -264,6 +264,7 @@ custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
 focus_neighbor_left = NodePath("../pickaxe")
 focus_neighbor_bottom = NodePath("../axe")
+mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_7jgn8")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_yph0a")
 toggle_mode = true

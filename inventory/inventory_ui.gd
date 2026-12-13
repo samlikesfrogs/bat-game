@@ -32,6 +32,15 @@ func _on_inventory_updated():
 			slot.set_item(item)
 		else:
 			slot.set_empty()
+	if InventoryManager.seeds_only:
+		for slot in grid_container.get_children():
+			if slot.item_type.text != "seed":
+				slot.disabled = true
+				slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	else:
+		for slot in grid_container.get_children():
+			slot.disabled = false
+			slot.mouse_filter = Control.MOUSE_FILTER_PASS
 	var child_count = grid_container.get_child_count()
 	if child_count > 0:
 		var target_index = clampi(previous_focus_index, 0, child_count -1)
@@ -76,16 +85,19 @@ func drop_slot(slot1:Control, slot2:Control):
 			_on_inventory_updated()
 			
 func _on_slot_clicked(slot:Control):
-	if dragged_slot == null:
-		if slot.item != null:
-			dragged_slot = slot
-			dragged_slot.modulate.a = 0.4
+	if InventoryManager.seeds_only:
+		print("dont do that")
 	else:
-		if dragged_slot!=slot:
-			InventoryManager.swap_inventory_items(dragged_slot.get_index(), slot.get_index())
+		if dragged_slot == null:
+			if slot.item != null:
+				dragged_slot = slot
+				dragged_slot.modulate.a = 0.4
 		else:
-			dragged_slot.modulate.a = 1.0
-			dragged_slot = null
+			if dragged_slot!=slot:
+				InventoryManager.swap_inventory_items(dragged_slot.get_index(), slot.get_index())
+			else:
+				dragged_slot.modulate.a = 1.0
+				dragged_slot = null
 				
 func _on_slot_released(_slot:Control):
 	if dragged_slot == null:

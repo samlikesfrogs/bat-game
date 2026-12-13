@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwwpxuip0juf1"
-path="res://.godot/imported/tempbackgroundnew.png-5680a80aca88bd52b3145b56b56ea82e.ctex"
+uid="uid://d2qmn2ym16b7l"
+path="res://.godot/imported/wheat_plant.png-fcd473b10618ba912cc6d0d34f7bfb01.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://aart/tempbackgroundnew.png"
-dest_files=["res://.godot/imported/tempbackgroundnew.png-5680a80aca88bd52b3145b56b56ea82e.ctex"]
+source_file="res://aart/wheat_plant.png"
+dest_files=["res://.godot/imported/wheat_plant.png-fcd473b10618ba912cc6d0d34f7bfb01.ctex"]
 
 [params]
 

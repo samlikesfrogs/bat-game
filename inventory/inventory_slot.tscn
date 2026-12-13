@@ -18,6 +18,10 @@ texture = ExtResource("5_ry1ev")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_05kf6"]
 texture = ExtResource("5_ry1ev")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xcnuv"]
+texture = ExtResource("2_75pi0")
+modulate_color = Color(1, 1, 1, 0.43529412)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fjpnu"]
 texture = ExtResource("5_ry1ev")
 expand_margin_left = 1.0
@@ -37,6 +41,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_bxsaj")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_22dgf")
 theme_override_styles/hover = SubResource("StyleBoxTexture_26s8d")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_05kf6")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xcnuv")
 theme_override_styles/focus = SubResource("StyleBoxTexture_fjpnu")
 script = ExtResource("1_42eed")
 

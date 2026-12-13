@@ -9,9 +9,6 @@ extends Control
 
 
 func _ready() -> void:
-	for child in container.get_children():
-		child.mouse_entered.connect(child.grab_focus)
-		child.focus_entered.connect(_on_focus_entered)
 	RoomManager.room_load_end.connect(on_room_load_end)
 	move_to_slot(gun)
 
@@ -53,5 +50,3 @@ func move_to_slot(slot):
 			child.button_pressed = false
 		slot.button_pressed = true
 		slot.pressed.emit()
-func _on_focus_entered():
-	sfx_hover.play()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bucsww31plw4s"
-path="res://.godot/imported/tempbackground.png-4962a735c54f93a30ff628376e80f824.ctex"
+uid="uid://cc7xonmqdqfel"
+path="res://.godot/imported/pomegranate_plant.png-26c2d4ec7a755ad74280697a7060d949.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://aart/tempbackground.png"
-dest_files=["res://.godot/imported/tempbackground.png-4962a735c54f93a30ff628376e80f824.ctex"]
+source_file="res://aart/pomegranate_plant.png"
+dest_files=["res://.godot/imported/pomegranate_plant.png-26c2d4ec7a755ad74280697a7060d949.ctex"]
 
 [params]
 

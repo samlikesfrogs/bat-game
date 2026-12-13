@@ -19,7 +19,11 @@ func _ready() -> void:
 	self.pressed.connect(_on_pressed)
 	self.gui_input.connect(_on_item_button_gui_input)
 	self.mouse_entered.connect(self.grab_focus)
-	
+
+func _process(delta: float) -> void:
+	if self.disabled == true:
+		$item_icon.modulate.a = 0.4
+		
 func _on_focus_entered():
 	if item != null and not info_panel.visible:
 		info_panel.visible = true
