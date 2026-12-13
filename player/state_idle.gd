@@ -6,6 +6,7 @@ class_name State_Idle extends State
 @onready var dash: StateDash = $"../dash"
 @onready var axe: StateAxe = $"../axe"
 @onready var pickaxe: StatePickaxe = $"../pickaxe"
+@onready var hoe: Node = $"../hoe"
 
 func Enter() -> void:
 	player.updateAnim("idle")
@@ -32,6 +33,8 @@ func HandleInput(_event:InputEvent)  -> State:
 					return axe
 				if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/pickaxe").button_pressed == true:
 					return pickaxe
+				if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/hoe").button_pressed == true:
+					return hoe
 				else:
 					return null
 			else:

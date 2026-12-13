@@ -58,6 +58,8 @@ enemies=""
 slot=""
 leveltransition=""
 resources=""
+base=""
+tilled_layer=""
 
 [input]
 

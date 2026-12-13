@@ -43,6 +43,7 @@
 [ext_resource type="Script" uid="uid://br6rvhvdeoxd7" path="res://player/pickaxe.gd" id="36_gswnw"]
 [ext_resource type="Texture2D" uid="uid://ymppi0e34cam" path="res://aart/bulletempty.png" id="36_pnw6m"]
 [ext_resource type="Texture2D" uid="uid://cstv61j30gkxd" path="res://aart/bulletfull.png" id="37_1so5t"]
+[ext_resource type="Script" uid="uid://dimgpoahg7y2y" path="res://player/hoe.gd" id="37_gswnw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r7pn3"]
 atlas = ExtResource("2_32hag")
@@ -678,7 +679,7 @@ script = ExtResource("2_r7pn3")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"idle_down"
+animation = &"hoe_down"
 autoplay = "idle_down"
 offset = Vector2(0, -9)
 
@@ -767,6 +768,9 @@ script = ExtResource("33_a2xo5")
 
 [node name="pickaxe" type="Node" parent="PlayerStateMachine" unique_id=1203631228]
 script = ExtResource("36_gswnw")
+
+[node name="hoe" type="Node" parent="PlayerStateMachine" unique_id=1202350283]
+script = ExtResource("37_gswnw")
 
 [node name="inventory_ui" type="CanvasLayer" parent="." unique_id=2009687029]
 process_mode = 3
@@ -909,6 +913,7 @@ texture_progress = ExtResource("37_1so5t")
 [connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/dash" method="_on_player_sprite_animation_finished"]
 [connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/axe" method="_on_player_sprite_animation_finished"]
 [connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/pickaxe" method="_on_player_sprite_animation_finished"]
+[connection signal="animation_finished" from="PlayerSprite" to="PlayerStateMachine/hoe" method="_on_player_sprite_animation_finished"]
 [connection signal="frame_changed" from="PlayerSprite" to="PlayerStateMachine/walk" method="_on_player_sprite_frame_changed"]
 [connection signal="sprite_frames_changed" from="PlayerSprite" to="PlayerStateMachine/walk" method="_on_player_sprite_sprite_frames_changed"]
 [connection signal="area_entered" from="AxeHurtBox" to="AxeHurtBox" method="_on_area_entered"]
