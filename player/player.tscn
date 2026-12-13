@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://6ekn4tg78imm" path="res://aart/fox sprites/death.png" id="9_1s1yo"]
 [ext_resource type="Texture2D" uid="uid://ds3tmvabqwy4i" path="res://aart/fox sprites/Basic Charakter Actions.png" id="9_dx5ib"]
 [ext_resource type="Texture2D" uid="uid://dsq3cpj5ndwan" path="res://aart/fox sprites/dash_down.png" id="9_jd2rm"]
+[ext_resource type="Texture2D" uid="uid://dqomqn5tw7x2q" path="res://aart/fox sprites/dash_side.png" id="11_j55il"]
 [ext_resource type="Texture2D" uid="uid://c6f37oejglxg" path="res://aart/fox sprites/dash_up.png" id="11_q28gw"]
 [ext_resource type="Texture2D" uid="uid://4wy2v8gvxwb5" path="res://aart/fox sprites/hit.png" id="11_x7c3f"]
 [ext_resource type="Texture2D" uid="uid://clbarb8rnxit4" path="res://aart/fox sprites/hit_side.png" id="12_s7qer"]
@@ -130,9 +131,41 @@ region = Rect2(161, 0, 22, 24)
 atlas = ExtResource("9_jd2rm")
 region = Rect2(184, 0, 22, 24)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1so5t"]
-atlas = ExtResource("6_8t03j")
+[sub_resource type="AtlasTexture" id="AtlasTexture_lufic"]
+atlas = ExtResource("11_j55il")
+region = Rect2(0, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxclr"]
+atlas = ExtResource("11_j55il")
 region = Rect2(23, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onxu2"]
+atlas = ExtResource("11_j55il")
+region = Rect2(46, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gci7n"]
+atlas = ExtResource("11_j55il")
+region = Rect2(69, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tcwf7"]
+atlas = ExtResource("11_j55il")
+region = Rect2(92, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20bc7"]
+atlas = ExtResource("11_j55il")
+region = Rect2(115, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfgxe"]
+atlas = ExtResource("11_j55il")
+region = Rect2(138, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yg0n1"]
+atlas = ExtResource("11_j55il")
+region = Rect2(161, 0, 22, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjt2w"]
+atlas = ExtResource("11_j55il")
+region = Rect2(184, 0, 22, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jbx34"]
 atlas = ExtResource("11_q28gw")
@@ -403,11 +436,35 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1so5t")
+"texture": SubResource("AtlasTexture_lufic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxclr")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_onxu2")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_gci7n")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_tcwf7")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_20bc7")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_jfgxe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yg0n1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjt2w")
 }],
 "loop": 0,
 "name": &"dash_side",
-"speed": 5.0
+"speed": 13.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -681,8 +738,10 @@ script = ExtResource("2_r7pn3")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"hoe_down"
+animation = &"dash_side"
 autoplay = "idle_down"
+frame = 8
+frame_progress = 1.0
 offset = Vector2(0, -9)
 
 [node name="shadow" type="Sprite2D" parent="PlayerSprite" unique_id=199682176]

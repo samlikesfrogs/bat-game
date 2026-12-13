@@ -1854,6 +1854,7 @@ physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_4qwts")
 
 [node name="Room_LDU_0" type="Node2D" unique_id=256073624]
+y_sort_enabled = true
 script = ExtResource("1_6p8q7")
 spawn_entries = Array[ExtResource("2_sc4wh")]([ExtResource("3_7c12q"), ExtResource("4_ovt7x"), ExtResource("5_oe6cx")])
 
