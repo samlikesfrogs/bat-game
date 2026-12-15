@@ -28,5 +28,10 @@ func try_till_ground():
 	if player.floor_layer.get_cell_atlas_coords(cell) != TILLABLE_ATLAS_COORDS:
 		return
 	player.tilled_layer.set_cells_terrain_connect([cell], 0, 0)
+	if not RoomManager.room_tilled.has(RoomManager.current_id):
+		RoomManager.room_tilled[RoomManager.current_id] = {}
+	RoomManager.room_tilled[RoomManager.current_id][cell]={
+		"pos": cell
+	}
 	
 	

@@ -18,6 +18,7 @@ signal time_to_spawn
 var room_grid:Dictionary = {}
 var room_coords: Dictionary = {}
 var room_plants:Dictionary = {}
+var room_tilled:Dictionary = {}
 const PLANT_SCENES:Dictionary = {"pomegranate": preload("res://plants/pomegranate.tscn"), "wheat": preload("res://plants/wheat.tscn")}
 
 func _ready() -> void:
@@ -118,3 +119,5 @@ func _spawn_saved_plants():
 			var plant:Node2D = scene.instantiate()
 			plant.global_position = data["pos"]
 			get_tree().current_scene.add_child(plant)
+	for cell in room_tilled[current_id]:
+		get_tree().get_first_node_in_group("tilled_layer").set_cells_terrain_connect([cell], 0, 0)
