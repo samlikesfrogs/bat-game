@@ -1,6 +1,6 @@
 Oasis (working title)
 
-<img width="1919" height="1199" alt="Screenshot 2026-11-01 175422" src="https://github.com/user-attachments/assets/6ec1c058-63a3-4519-b3d0-279642a29780" />
+<img width="794" height="496" alt="XaNUAM" src="https://github.com/user-attachments/assets/0c43cfd8-2472-439a-8964-957b9c167318" />
 
 
 What is it:
@@ -9,13 +9,14 @@ A game where you, as a fox cowboy, fight evil (semi-desert) plants that drop see
 
 Why I made it:
 
-I like video games, and want to learn how to code in Godot. Also as a born and bred Texan (this is not true), I am very invested in cowboy culture (I have been to maybe two rodeos) so this project is very meaningful frfr. I also think Stardew Valley is lacking in furries and guns <3
+This is my first time making a game in Godot, so I wanted to make something that will teach me about both of my favourite game genres. Also as a born and bred Texan (this is not true), I am very invested in cowboy culture (I have been to maybe two rodeos) so this project is very meaningful frfr. I also think Stardew Valley is lacking in furries and guns <3
 
 How I made it:
 
 Godot and Aseprite and my very own human brain !!
 +BG ASSETS ADAPTED FROM HERE: https://alwore.itch.io/pixel-mood-dirt-biome (with license)
 +BGM FROM HERE: https://bellkalengar.itch.io/essential-game-music-pack (open source)
++SPRITES FROM HERE AS PLACEHOLDERS ATM: https://cupnooble.itch.io/sprout-lands-asset-pack (open source)
 
 How to run:
 
