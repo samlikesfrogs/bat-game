@@ -17,7 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://d1ttvx0ibe1s5" path="res://aart/tiles/tileset_Dirt cliff to dirt.png" id="12_7vqlt"]
 [ext_resource type="Texture2D" uid="uid://bf6novcojwm6h" path="res://aart/tiles/Tilled_Dirt_Wide_v2.png" id="13_6a3ic"]
 [ext_resource type="Texture2D" uid="uid://wx4yol2f6een" path="res://aart/tiles/tileset_Dirt cliff to grass.png" id="13_jafof"]
+[ext_resource type="Texture2D" uid="uid://c5ilvn43rbwjb" path="res://highlight.png" id="14_asrr6"]
 [ext_resource type="Texture2D" uid="uid://c20gtt2bpxjny" path="res://aart/decorations/plants.png" id="14_hor6k"]
+[ext_resource type="Script" uid="uid://vq2xbohrvkjj" path="res://rooms/tile_highlight.gd" id="15_04mt8"]
 [ext_resource type="Texture2D" uid="uid://b8lh3kw0o0lj8" path="res://aart/decorations/grass.png" id="15_rk0f3"]
 [ext_resource type="Texture2D" uid="uid://dev1f8ulbgl62" path="res://aart/decorations/rocks.png" id="16_ohx2c"]
 [ext_resource type="Texture2D" uid="uid://0l8ixxfrf27j" path="res://aart/tiles/shadowtile.png" id="17_5cdnq"]
@@ -2004,6 +2006,12 @@ tile_set = SubResource("TileSet_v7niv")
 
 [node name="tilled_dirt" type="TileMapLayer" parent="." unique_id=687008875 groups=["tilled_layer"]]
 tile_set = SubResource("TileSet_h48sp")
+
+[node name="TileHighlight" type="Sprite2D" parent="." unique_id=604662056]
+z_index = 1
+position = Vector2(-24, 248)
+texture = ExtResource("14_asrr6")
+script = ExtResource("15_04mt8")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2105897882]
 visible = false

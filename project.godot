@@ -60,6 +60,7 @@ leveltransition=""
 resources=""
 base=""
 tilled_layer=""
+path_layer=""
 
 [input]
 

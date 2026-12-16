@@ -31,6 +31,9 @@ var tilled_layer:TileMapLayer
 var floor_layer:TileMapLayer
 var current_cell:Vector2i=Vector2i(-9999,-9999)
 var can_plant:bool = false
+var plant_label_visible:bool:
+	get:
+		return $PlantPrompt.visible
 
 const DIR_4 = [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]
 

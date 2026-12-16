@@ -19,7 +19,9 @@
 [ext_resource type="Texture2D" uid="uid://bf6novcojwm6h" path="res://aart/tiles/Tilled_Dirt_Wide_v2.png" id="13_axgdk"]
 [ext_resource type="Texture2D" uid="uid://b8lh3kw0o0lj8" path="res://aart/decorations/grass.png" id="13_tu6p6"]
 [ext_resource type="Texture2D" uid="uid://dev1f8ulbgl62" path="res://aart/decorations/rocks.png" id="14_53vr4"]
+[ext_resource type="Texture2D" uid="uid://c5ilvn43rbwjb" path="res://highlight.png" id="14_d48bb"]
 [ext_resource type="Texture2D" uid="uid://0l8ixxfrf27j" path="res://aart/tiles/shadowtile.png" id="15_fb0mi"]
+[ext_resource type="Script" uid="uid://vq2xbohrvkjj" path="res://rooms/tile_highlight.gd" id="15_o8c3u"]
 [ext_resource type="PackedScene" uid="uid://b7qhtqla3hxv8" path="res://rooms/level_trans.tscn" id="16_1i081"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wbpbn"]
@@ -1867,6 +1869,12 @@ tile_set = SubResource("TileSet_kb334")
 
 [node name="tilled_dirt" type="TileMapLayer" parent="." unique_id=1925908356 groups=["tilled_layer"]]
 tile_set = SubResource("TileSet_d48bb")
+
+[node name="TileHighlight" type="Sprite2D" parent="." unique_id=1125247587]
+z_index = 1
+position = Vector2(-24, 248)
+texture = ExtResource("14_d48bb")
+script = ExtResource("15_o8c3u")
 
 [node name="bottom" type="Area2D" parent="." unique_id=618270898]
 visible = false

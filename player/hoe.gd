@@ -9,7 +9,7 @@ func Enter() -> void:
 	player.updateAnim("hoe")
 	try_till_ground()
 	_animation_finished = false
-
+	
 func Process(_delta:float)  -> State:
 	if _animation_finished == true:
 		return idle

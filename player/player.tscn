@@ -95,9 +95,9 @@ region = Rect2(0, 240, 48, 48)
 atlas = ExtResource("9_dx5ib")
 region = Rect2(48, 240, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pnw6m"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1u5o"]
 atlas = ExtResource("9_jd2rm")
-region = Rect2(0, 0, 22, 24)
+region = Rect2(161, 0, 22, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a2xo5"]
 atlas = ExtResource("9_jd2rm")
@@ -123,9 +123,9 @@ region = Rect2(115, 0, 22, 24)
 atlas = ExtResource("9_jd2rm")
 region = Rect2(138, 0, 22, 24)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_a1u5o"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnw6m"]
 atlas = ExtResource("9_jd2rm")
-region = Rect2(161, 0, 22, 24)
+region = Rect2(0, 0, 22, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lufic"]
 atlas = ExtResource("11_j55il")
@@ -163,9 +163,9 @@ region = Rect2(138, 0, 22, 24)
 atlas = ExtResource("11_j55il")
 region = Rect2(161, 0, 22, 24)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jbx34"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7l6ig"]
 atlas = ExtResource("11_q28gw")
-region = Rect2(0, 0, 22, 24)
+region = Rect2(161, 0, 22, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s3g0c"]
 atlas = ExtResource("11_q28gw")
@@ -191,9 +191,9 @@ region = Rect2(115, 0, 22, 24)
 atlas = ExtResource("11_q28gw")
 region = Rect2(138, 0, 22, 24)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7l6ig"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbx34"]
 atlas = ExtResource("11_q28gw")
-region = Rect2(161, 0, 22, 24)
+region = Rect2(0, 0, 22, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ejfk"]
 atlas = ExtResource("9_1s1yo")
@@ -396,7 +396,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_pnw6m")
+"texture": SubResource("AtlasTexture_a1u5o")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a2xo5")
@@ -417,7 +417,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_hjies")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_a1u5o")
+"texture": SubResource("AtlasTexture_pnw6m")
 }],
 "loop": 0,
 "name": &"dash_down",
@@ -457,7 +457,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jbx34")
+"texture": SubResource("AtlasTexture_7l6ig")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s3g0c")
@@ -468,7 +468,7 @@ animations = [{
 "duration": 0.8,
 "texture": SubResource("AtlasTexture_pjwc4")
 }, {
-"duration": 1.2,
+"duration": 1.5,
 "texture": SubResource("AtlasTexture_or4qq")
 }, {
 "duration": 1.5,
@@ -478,7 +478,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_b2j0d")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7l6ig")
+"texture": SubResource("AtlasTexture_jbx34")
 }],
 "loop": 0,
 "name": &"dash_up",
@@ -724,9 +724,9 @@ script = ExtResource("2_r7pn3")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"dash_side"
+animation = &"dash_up"
 autoplay = "idle_down"
-frame = 8
+frame = 7
 frame_progress = 1.0
 offset = Vector2(0, -9)
 

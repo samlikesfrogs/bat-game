@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://bf6novcojwm6h" path="res://aart/tiles/Tilled_Dirt_Wide_v2.png" id="13_srcs6"]
 [ext_resource type="Texture2D" uid="uid://c20gtt2bpxjny" path="res://aart/decorations/plants.png" id="13_upmbb"]
 [ext_resource type="Texture2D" uid="uid://b8lh3kw0o0lj8" path="res://aart/decorations/grass.png" id="14_e8810"]
+[ext_resource type="Texture2D" uid="uid://c5ilvn43rbwjb" path="res://highlight.png" id="14_kln75"]
+[ext_resource type="Script" uid="uid://vq2xbohrvkjj" path="res://rooms/tile_highlight.gd" id="15_g0uxk"]
 [ext_resource type="Texture2D" uid="uid://dev1f8ulbgl62" path="res://aart/decorations/rocks.png" id="15_yp6v8"]
 [ext_resource type="Texture2D" uid="uid://0l8ixxfrf27j" path="res://aart/tiles/shadowtile.png" id="16_hnlu5"]
 [ext_resource type="PackedScene" uid="uid://b7qhtqla3hxv8" path="res://rooms/level_trans.tscn" id="17_7olsm"]
@@ -1867,6 +1869,12 @@ tile_set = SubResource("TileSet_kb334")
 
 [node name="tilled_dirt" type="TileMapLayer" parent="." unique_id=628449981 groups=["tilled_layer"]]
 tile_set = SubResource("TileSet_kln75")
+
+[node name="TileHighlight" type="Sprite2D" parent="." unique_id=1327734107]
+z_index = 1
+position = Vector2(-24, 248)
+texture = ExtResource("14_kln75")
+script = ExtResource("15_g0uxk")
 
 [node name="bottom" type="Area2D" parent="." unique_id=618270898]
 visible = false
