@@ -29,6 +29,7 @@ var ammo:int
 #planting stuff
 var tilled_layer:TileMapLayer
 var floor_layer:TileMapLayer
+var path_layer:TileMapLayer
 var current_cell:Vector2i=Vector2i(-9999,-9999)
 var can_plant:bool = false
 var plant_label_visible:bool:
@@ -61,6 +62,7 @@ func _ready():
 func get_layers():
 	tilled_layer=get_tree().get_first_node_in_group("tilled_layer")
 	floor_layer=get_tree().get_first_node_in_group("base")
+	path_layer=get_tree().get_first_node_in_group("path_layer")
 	
 func _process(delta):
 	direction = Input.get_vector("left", "right", "up", "down")

@@ -3,8 +3,6 @@ extends Sprite2D
 var player: CharacterBody2D
 var floor_layer:TileMapLayer
 var cell_to_highlight:Vector2
-var cell
-var prev_cell
 
 func _physics_process(delta: float) -> void:
 	player = PlayerManager.player
@@ -19,10 +17,7 @@ func _physics_process(delta: float) -> void:
 		visible = false
 		return
 	floor_layer = player.floor_layer
-	prev_cell = cell
-	cell = floor_layer.local_to_map(player.floor_layer.to_local(cell_to_highlight))
-	if prev_cell == cell:
-		return
+	var cell = floor_layer.local_to_map(player.floor_layer.to_local(cell_to_highlight))
 	visible = floor_layer.get_cell_source_id(cell) != -1
 	if visible:
 		global_position = floor_layer.to_global(floor_layer.map_to_local(cell))
