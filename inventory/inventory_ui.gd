@@ -23,6 +23,7 @@ func _on_inventory_updated():
 		previous_focus_index = current_focused.get_index()
 	dragged_slot = null
 	clear_grid()
+	
 	for i in range(InventoryManager.inventory.size()):
 		var item = InventoryManager.inventory[i]
 		var slot = inventory_slot_scene.instantiate()
@@ -33,11 +34,17 @@ func _on_inventory_updated():
 			slot.set_item(item)
 		else:
 			slot.set_empty()
+			
+	var first_seed_index := -1	
+		
 	if InventoryManager.seeds_only:
-		for slot in grid_container.get_children():
+		for i in range(grid_container.get_child_count()):
+			var slot = grid_container.get_child(i)
 			if slot.item_type.text != "seed":
 				slot.disabled = true
 				slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			elif first_seed_index==-1:
+				first_seed_index=i
 	else:
 		for slot in grid_container.get_children():
 			slot.disabled = false
@@ -45,6 +52,8 @@ func _on_inventory_updated():
 	var child_count = grid_container.get_child_count()
 	if child_count > 0:
 		var target_index = clampi(previous_focus_index, 0, child_count -1)
+		if InventoryManager.seeds_only and first_seed_index!= -1:
+			target_index = first_seed_index
 		await get_tree().process_frame
 		grid_container.get_child(target_index).grab_focus.call_deferred()
 

@@ -724,9 +724,9 @@ script = ExtResource("2_r7pn3")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"dash_up"
+animation = &"dash_side"
 autoplay = "idle_down"
-frame = 7
+frame = 8
 frame_progress = 1.0
 offset = Vector2(0, -9)
 
