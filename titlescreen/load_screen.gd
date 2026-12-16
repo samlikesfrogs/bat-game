@@ -51,8 +51,11 @@ func setup_load_screen():
 	if not PlayerManager.using_controller:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		$Control.mouse_filter=Control.MOUSE_FILTER_PASS
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		$Control.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	await RoomManager.room_load_end
-	new_game_button.grab_focus.call_deferred()
+	$Control.get_child(0).grab_focus.call_deferred()
 
 func new_game():
 	new_game_button.mouse_filter=Control.MOUSE_FILTER_IGNORE
