@@ -20,6 +20,3 @@ Godot and Aseprite and my very own human brain !!
 How to run:
 
 Download the zip file, extract, run index.exe (https://samiiswriting.itch.io/oasis-for-terra)
-
-
-

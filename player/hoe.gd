@@ -23,14 +23,10 @@ func get_target_cell():
 
 func try_till_ground():
 	var cell: Vector2i = get_target_cell()
-	print("cell: ", cell)
 	if player.floor_layer.get_cell_source_id(cell)==-1:
 		return
 	if cell in player.floor_layer.get_used_cells():
-		print("floor: ", player.floor_layer.get_used_cells())
-		print("path: ", player.path_layer.get_used_cells())
 		if cell in player.path_layer.get_used_cells():
-			print("patj")
 			return
 		else:
 			if player.floor_layer.get_cell_atlas_coords(cell) != TILLABLE_ATLAS_COORDS:

@@ -46,6 +46,7 @@
 [ext_resource type="Texture2D" uid="uid://cstv61j30gkxd" path="res://aart/bulletfull.png" id="37_1so5t"]
 [ext_resource type="Script" uid="uid://dimgpoahg7y2y" path="res://player/hoe.gd" id="37_gswnw"]
 [ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="42_xcnuv"]
+[ext_resource type="PackedScene" uid="uid://dnjf8s8at6bvh" path="res://item_magnet.tscn" id="47_hjies"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r7pn3"]
 atlas = ExtResource("2_32hag")
@@ -707,6 +708,9 @@ height = 10.000001
 radius = 5.000001
 height = 10.000002
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_wqxq1"]
+radius = 12.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1672910458 node_paths=PackedStringArray("prompt_label") groups=["player"]]
 z_index = 2
 collision_layer = 2
@@ -959,6 +963,12 @@ step = 0.01
 fill_mode = 3
 texture_under = ExtResource("36_pnw6m")
 texture_progress = ExtResource("37_1so5t")
+
+[node name="ItemMagnet" parent="." unique_id=412721541 instance=ExtResource("47_hjies")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ItemMagnet" unique_id=86778260]
+position = Vector2(2, -7)
+shape = SubResource("CircleShape2D_wqxq1")
 
 [connection signal="player_damaged" from="." to="PlayerStateMachine/idle" method="_on_player_player_damaged"]
 [connection signal="player_damaged" from="." to="PlayerStateMachine/stun" method="_on_player_player_damaged"]
