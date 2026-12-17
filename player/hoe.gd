@@ -28,6 +28,9 @@ func try_till_ground():
 	if cell in player.floor_layer.get_used_cells():
 		if cell in player.path_layer.get_used_cells():
 			return
+		elif cell in player.tilled_layer.get_used_cells():
+			player.tilled_layer.erase_cell(cell)
+			RoomManager.room_tilled[RoomManager.current_id].erase(cell)
 		else:
 			if player.floor_layer.get_cell_atlas_coords(cell) != TILLABLE_ATLAS_COORDS:
 				return
