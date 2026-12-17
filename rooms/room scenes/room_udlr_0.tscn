@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://d1ttvx0ibe1s5" path="res://aart/tiles/tileset_Dirt cliff to dirt.png" id="12_7vqlt"]
 [ext_resource type="Texture2D" uid="uid://bf6novcojwm6h" path="res://aart/tiles/Tilled_Dirt_Wide_v2.png" id="13_6a3ic"]
 [ext_resource type="Texture2D" uid="uid://wx4yol2f6een" path="res://aart/tiles/tileset_Dirt cliff to grass.png" id="13_jafof"]
-[ext_resource type="Texture2D" uid="uid://c5ilvn43rbwjb" path="res://highlight.png" id="14_asrr6"]
+[ext_resource type="Texture2D" uid="uid://c5ilvn43rbwjb" path="res://aart/highlight.png" id="14_asrr6"]
 [ext_resource type="Texture2D" uid="uid://c20gtt2bpxjny" path="res://aart/decorations/plants.png" id="14_hor6k"]
 [ext_resource type="Script" uid="uid://vq2xbohrvkjj" path="res://rooms/tile_highlight.gd" id="15_04mt8"]
 [ext_resource type="Texture2D" uid="uid://b8lh3kw0o0lj8" path="res://aart/decorations/grass.png" id="15_rk0f3"]
@@ -1033,7 +1033,7 @@ terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0, 0, 0, 1)
 sources/0 = SubResource("TileSetAtlasSource_4sf5t")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6a3ic"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_asrr6"]
 texture = ExtResource("13_6a3ic")
 0:0/0 = 0
 0:0/0/terrain_set = 0
@@ -1284,7 +1284,7 @@ texture = ExtResource("13_6a3ic")
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/0 = SubResource("TileSetAtlasSource_6a3ic")
+sources/0 = SubResource("TileSetAtlasSource_asrr6")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_7jgn8"]
 vertices = PackedVector2Array(428.22656, 566.2578, 332.6797, 630.90625, 317.53906, 627.4219, 237.22656, 504.89844, 314.89844, 498.27344, 333.9922, 498.27344, 431.90625, 550.3828, 365.22656, 422.92188, 476.6797, 534.90625, 461.53906, 531.4219, 346.90625, 483.5, 359.14063, 437.79688, 632.7031, 214.32813, 622.28125, 792.6172, 494.9375, 566.5, 488.2422, 545.8672, 449.0703, 533.78906, 365.22656, 403.64063, 352.02344, 450.27344, 344.78125, 464.3125, 439.07813, 540.22656, 302.57813, 480.6797, 237.22656, 481.2422, 328.6797, 450.27344, 328.0703, 453.85938, 485.39844, 579.85156, 480.42188, 587.34375, 341.39844, 691.85156, 349.22656, 680.89844, 461.3203, 598.0781, 336.42188, 699.34375, 349.22656, 657.2422, 439.5703, 586.1172, 344.2422, 641.8672, 356.2422, 394.64844, 307.14844, 460.14063, 232.24219, 465.8672, 229.39844, 515.85156, 305.0703, 629.78906, 224.42188, 523.34375, 295.07813, 636.22656, 205.32031, 534.0781, 287.90625, 646.3828, 343.10156, 384.79688, -29.046875, 227.67969, 327.95313, 393.0625, 317.22656, 400.21094, 322.96875, 436.95313, 317.22656, 422.92188, 220.67969, 454.90625, 205.53906, 451.42188, 285.22656, 657.9375, -30.9375, 777.3594, 183.57031, 522.1172, 193.07031, 453.78906, 183.07813, 460.22656, 175.90625, 470.3828, 173.22656, 481.9375, 173.22656, 504.02344, 285.22656, 680.02344, 295.5703, 698.1172, 317.3203, 710.0781)

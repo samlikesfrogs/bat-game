@@ -18,27 +18,27 @@ class_name LvlTrans extends Area2D
 enum SIDE{LEFT, RIGHT, TOP, BOTTOM}
 
 var possible_rooms_right:Array[Dictionary]=[
-	{"scene_path":"res://rooms/room_ld_0.tscn",  "weight": 50},
-	{"scene_path":"res://rooms/room_lr_0.tscn", "weight": 50},
-	{"scene_path":"res://rooms/room_lu_0.tscn","weight": 50},
-	{"scene_path":"res://rooms/room_ldu_0.tscn", "weight": 30}
+	{"scene_path":"res://rooms/room scenes/room_ld_0.tscn",  "weight": 50},
+	{"scene_path":"res://rooms/room scenes/room_lr_0.tscn", "weight": 50},
+	{"scene_path":"res://rooms/room scenes/room_lu_0.tscn","weight": 50},
+	{"scene_path":"res://rooms/room scenes/room_ldu_0.tscn", "weight": 30}
 	]
 var possible_rooms_left:Array=[
-	{"scene_path": "res://rooms/room_lr_0.tscn", "weight": 50}, 
-	{"scene_path":"res://rooms/room_rd_0.tscn" , "weight": 50}, 
-	{"scene_path": "res://rooms/room_ru_0.tscn", "weight": 50}, 
+	{"scene_path": "res://rooms/room scenes/room_lr_0.tscn", "weight": 50}, 
+	{"scene_path":"res://rooms/room scenes/room_rd_0.tscn" , "weight": 50}, 
+	{"scene_path": "res://rooms/room scenes/room_ru_0.tscn", "weight": 50}, 
 	]
 var possible_rooms_bottom:Array=[
-	{"scene_path":"res://rooms/room_ud_0.tscn" , "weight": 50},
-	{"scene_path":"res://rooms/room_ru_0.tscn" , "weight": 50},
-	{"scene_path":"res://rooms/room_lu_0.tscn" , "weight": 50},
-	{"scene_path":"res://rooms/room_ldu_0.tscn" , "weight": 30}
+	{"scene_path":"res://rooms/room scenes/room_ud_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room scenes/room_ru_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room scenes/room_lu_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room scenes/room_ldu_0.tscn" , "weight": 30}
 	]
 var possible_rooms_top:Array=[
-	{"scene_path":"res://rooms/room_ud_0.tscn" , "weight": 50},
-	{"scene_path":"res://rooms/room_ld_0.tscn" , "weight": 50},
-	{"scene_path":"res://rooms/room_rd_0.tscn" , "weight": 50},
-	{"scene_path":"res://rooms/room_ldu_0.tscn" , "weight": 30}
+	{"scene_path":"res://rooms/room scenes/room_ud_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room scenes/room_ld_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room scenes/room_rd_0.tscn" , "weight": 50},
+	{"scene_path":"res://rooms/room scenes/room_ldu_0.tscn" , "weight": 30}
 	]
 	
 var position_offset:Vector2 = Vector2.ZERO
@@ -97,20 +97,20 @@ func _ready() -> void:
 				match side:
 					SIDE.LEFT:
 						possible_rooms = possible_rooms_left
-						boss_room = "res://rooms/room_r_end.tscn"
-						dead_end = "res://rooms/room_r_0.tscn"
+						boss_room = "res://rooms/room scenes/room_r_end.tscn"
+						dead_end = "res://rooms/room scenes/room_r_0.tscn"
 					SIDE.RIGHT:
 						possible_rooms = possible_rooms_right
-						boss_room = "res://rooms/room_l_end.tscn"
-						dead_end = "res://rooms/room_l_0.tscn"
+						boss_room = "res://rooms/room scenes/room_l_end.tscn"
+						dead_end = "res://rooms/room scenes/room_l_0.tscn"
 					SIDE.TOP:
 						possible_rooms = possible_rooms_top
-						boss_room = "res://rooms/room_d_end.tscn"
-						dead_end = "res://rooms/room_d_0.tscn"
+						boss_room = "res://rooms/room scenes/room_d_end.tscn"
+						dead_end = "res://rooms/room scenes/room_d_0.tscn"
 					SIDE.BOTTOM:
 						possible_rooms = possible_rooms_bottom
-						boss_room = "res://rooms/room_u_end.tscn"
-						dead_end = "res://rooms/room_u_0.tscn"
+						boss_room = "res://rooms/room scenes/room_u_end.tscn"
+						dead_end = "res://rooms/room scenes/room_u_0.tscn"
 				for room in possible_rooms:
 					room_names.append(room.get("scene_path", 1))
 				for room in RoomManager.rooms.size():

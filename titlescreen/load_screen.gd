@@ -3,7 +3,7 @@ extends Node2D
 @onready var continue_button: Button = $Control/continue
 @onready var options_button: Button = $Control/options
 @onready var quit_button: Button = $Control/quit
-const START_LEVEL:String = "res://rooms/room_town.tscn"
+const START_LEVEL:String = "res://rooms/room scenes/room_town.tscn"
 
 func _ready() -> void:
 	PlayerManager.set_as_parent(self)

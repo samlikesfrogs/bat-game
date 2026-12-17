@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://0d7fchf2prrl" path="res://aart/tiles/tileset_Pit to dirt.png" id="6_a6kyb"]
 [ext_resource type="Script" uid="uid://boj4xjemfd6c4" path="res://rooms/base.gd" id="7_0p4y8"]
 [ext_resource type="Texture2D" uid="uid://p6myp74eqqri" path="res://aart/tiles/tileset_Dirt path.png" id="8_h70wc"]
-[ext_resource type="Texture2D" uid="uid://c5ilvn43rbwjb" path="res://highlight.png" id="9_a6kyb"]
+[ext_resource type="Texture2D" uid="uid://c5ilvn43rbwjb" path="res://aart/highlight.png" id="9_a6kyb"]
 [ext_resource type="PackedScene" uid="uid://csmi717a3mp8p" path="res://rooms/player_spawner.tscn" id="9_g32i3"]
 [ext_resource type="Script" uid="uid://vq2xbohrvkjj" path="res://rooms/tile_highlight.gd" id="10_0p4y8"]
 [ext_resource type="Texture2D" uid="uid://obyba16p18ol" path="res://aart/tiles/tileset_Grass cliff to grass.png" id="10_16mwt"]

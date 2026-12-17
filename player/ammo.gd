@@ -48,7 +48,7 @@ func on_shoot(ammo:int, max_ammo:int, progress:float):
 			bar.value = 0.0
 		
 func _process(_delta: float) -> void:
-	if get_tree().current_scene.scene_file_path=="res://rooms/room_town.tscn":
+	if get_tree().current_scene.scene_file_path=="res://rooms/room scenes/room_town.tscn":
 		self.visible = false
 	else:
 		self.visible = true

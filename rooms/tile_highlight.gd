@@ -6,7 +6,7 @@ var cell_to_highlight:Vector2
 
 func _physics_process(_delta: float) -> void:
 	player = PlayerManager.player
-	if not player or not is_instance_valid(player.floor_layer) or get_tree().current_scene.scene_file_path == "res://rooms/room_town.tscn":
+	if not player or not is_instance_valid(player.floor_layer) or get_tree().current_scene.scene_file_path == "res://rooms/room scenes/room_town.tscn":
 		visible = false
 		return
 	if PlayerManager.player.plant_label_visible:

@@ -31,7 +31,7 @@ func HandleInput(_event:InputEvent)  -> State:
 				InventoryManager.seeds_only = true
 				player.inventory_ui.setup_inventory()
 				return null
-			elif get_tree().current_scene.scene_file_path=="res://rooms/room_town.tscn" or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
+			elif get_tree().current_scene.scene_file_path=="res://rooms/room scenes/room_town.tscn" or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
 				if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/axe").button_pressed == true:
 					return axe
 				if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/pickaxe").button_pressed == true:
