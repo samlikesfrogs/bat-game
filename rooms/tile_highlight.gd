@@ -4,7 +4,7 @@ var player: CharacterBody2D
 var floor_layer:TileMapLayer
 var cell_to_highlight:Vector2
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	player = PlayerManager.player
 	if not player or not is_instance_valid(player.floor_layer) or get_tree().current_scene.scene_file_path == "res://rooms/room_town.tscn":
 		visible = false

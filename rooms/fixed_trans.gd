@@ -1,5 +1,5 @@
 @tool
-extends LvlTrans
+class_name FixedTrans extends LvlTrans
 
 func _ready() -> void:	
 	if RoomManager.current_id != -1:

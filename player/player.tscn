@@ -709,7 +709,7 @@ radius = 5.000001
 height = 10.000002
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wqxq1"]
-radius = 12.0
+radius = 21.023796
 
 [node name="Player" type="CharacterBody2D" unique_id=1672910458 node_paths=PackedStringArray("prompt_label") groups=["player"]]
 z_index = 2

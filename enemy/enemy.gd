@@ -31,7 +31,6 @@ func _ready():
 	for enemy:Enemy in existing_enemies:
 		enemy.id = set_id
 		set_id += 1
-	var room_id = RoomManager.current_id
 	state_machine.Initialize(self)
 	_hit_box.Damaged.connect(_take_damage)
 	player = PlayerManager.player
@@ -80,5 +79,4 @@ func _take_damage(hurt_box:HurtBox) -> void:
 	if hp>0:
 		enemy_damaged.emit(hurt_box)
 	else:
-		var room_id = RoomManager.current_id
 		enemy_destroyed.emit(hurt_box)

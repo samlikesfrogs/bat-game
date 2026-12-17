@@ -67,7 +67,7 @@ func drop_rand_items(count):
 			valid_items=enemy.spawnable_items.filter(func(item): return item["type"] != "healing")
 		var chosen_item:Dictionary = pick_by_weight(valid_items)
 		if chosen_item["type"] == "healing":
-			health_count+=float(chosen_item["function"])/4
+			@warning_ignore("narrowing_conversion") health_count+=float(chosen_item["function"])/4
 		drop_item(chosen_item, enemy.global_position)
 		dropped += 1
 		
