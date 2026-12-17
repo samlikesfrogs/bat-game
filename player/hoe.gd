@@ -34,8 +34,6 @@ func try_till_ground():
 			player.tilled_layer.set_cells_terrain_connect([cell], 0, 0)
 			if not RoomManager.room_tilled.has(RoomManager.current_id):
 				RoomManager.room_tilled[RoomManager.current_id] = {}
-			RoomManager.room_tilled[RoomManager.current_id][cell]={
-				"pos": cell
-			}
+			RoomManager.room_tilled[RoomManager.current_id][cell]={}
 	
 	

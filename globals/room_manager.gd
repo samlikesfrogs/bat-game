@@ -106,6 +106,9 @@ func remove_plant(cell:Vector2i):
 		room_plants[current_id].erase(cell)
 		
 func _spawn_saved_plants():
+	if room_tilled.has(current_id):
+		for cell in room_tilled[current_id]:
+			get_tree().get_first_node_in_group("tilled_layer").set_cells_terrain_connect([cell], 0, 0)
 	if not room_plants.has(current_id):
 		return
 	for cell in room_plants[current_id]:
@@ -119,5 +122,3 @@ func _spawn_saved_plants():
 			var plant:Node2D = scene.instantiate()
 			plant.global_position = data["pos"]
 			get_tree().current_scene.add_child(plant)
-	for cell in room_tilled[current_id]:
-		get_tree().get_first_node_in_group("tilled_layer").set_cells_terrain_connect([cell], 0, 0)

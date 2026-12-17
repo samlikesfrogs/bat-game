@@ -100,7 +100,7 @@ func _physics_process(_delta):
 
 func _update_prompt():
 	var is_occupied:bool = RoomManager.is_cell_planted(current_cell)
-	can_plant = (tilled_layer.get_cell_source_id(current_cell) != -1 and tilled_layer != null) and not is_occupied
+	can_plant = (tilled_layer.get_cell_source_id(current_cell) != -1 and tilled_layer != null) and not is_occupied and get_tree().current_scene.scene_file_path == "res://room_farm.tscn" 
 	if can_plant:
 		prompt_label.text = "Press %s to plant" %_get_key_for_os("attack")
 		prompt_label.show()
