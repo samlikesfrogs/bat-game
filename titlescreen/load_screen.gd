@@ -3,7 +3,7 @@ extends Node2D
 @onready var continue_button: Button = $Control/continue
 @onready var options_button: Button = $Control/options
 @onready var quit_button: Button = $Control/quit
-const START_LEVEL:String = "res://rooms/room scenes/room_town.tscn"
+const START_LEVEL:String = "res://rooms/room scenes/room_farm.tscn"
 
 func _ready() -> void:
 	PlayerManager.set_as_parent(self)
@@ -66,7 +66,6 @@ func new_game():
 	RoomManager.id = 0
 	RoomManager.rooms = {}
 	RoomManager.room_transitions = {}
-	PlayerManager.player_spawn_point(Vector2(283.0, -25.0))
 	PlayerManager.set_health(12, 12)
 	SaveManager.current_save["room_spawns"] = {}
 	for i in InventoryManager.inventory.size():

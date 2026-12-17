@@ -14,7 +14,7 @@ func _ready() -> void:
 
 func on_room_load_end():
 	if get_tree().current_scene:
-		if get_tree().current_scene.scene_file_path == "res://rooms/room_scenes/room_town.tscn":
+		if get_tree().current_scene.scene_file_path == "res://rooms/room scenes/room_town.tscn":
 			self.visible = false
 			for child in container.get_children():
 				child.disabled = true

@@ -60,6 +60,8 @@ func _ready():
 	RoomManager.room_load_end.connect(get_layers)
 	
 func get_layers():
+	if not self.is_inside_tree():
+		await SaveManager.game_loaded
 	tilled_layer=get_tree().get_first_node_in_group("tilled_layer")
 	floor_layer=get_tree().get_first_node_in_group("base")
 	path_layer=get_tree().get_first_node_in_group("path_layer")
