@@ -41,6 +41,7 @@ func set_as_parent(_p:Node2D):
 		if player.get_parent():
 			player.get_parent().remove_child(player)
 		_p.add_child(player)
+		player_in_scene = false
 	
 func unparent_player(_p:Node2D):
 	_p.remove_child(player)
