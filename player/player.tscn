@@ -694,7 +694,7 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7jgn8"]
-radius = 2.0
+radius = 1.0
 height = 10.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7jgn8"]
@@ -728,20 +728,18 @@ script = ExtResource("2_r7pn3")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"dash_side"
+animation = &"idle_down"
 autoplay = "idle_down"
-frame = 8
-frame_progress = 1.0
-offset = Vector2(0, -9)
+offset = Vector2(0, -8)
 
 [node name="shadow" type="Sprite2D" parent="PlayerSprite" unique_id=199682176]
 modulate = Color(0, 0, 0, 1)
 show_behind_parent = true
-position = Vector2(1.25, 1)
+position = Vector2(1.5, 1)
 texture = ExtResource("14_e7oew")
 
 [node name="Player2" type="CollisionShape2D" parent="." unique_id=855309236]
-position = Vector2(2, -2)
+position = Vector2(2, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_7jgn8")
 

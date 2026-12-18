@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://bbv4usfv70qf4"]
+
+[ext_resource type="Script" uid="uid://b43q10iiaumtu" path="res://NPC/npc_resource.gd" id="1_3legu"]
+[ext_resource type="Texture2D" uid="uid://c0dsilo78p7u6" path="res://aart/npcs/npc2.png" id="2_rywqj"]
+
+[resource]
+script = ExtResource("1_3legu")
+npc_name = "npc2"
+sprite = ExtResource("2_rywqj")
+metadata/_custom_type_script = "uid://b43q10iiaumtu"
