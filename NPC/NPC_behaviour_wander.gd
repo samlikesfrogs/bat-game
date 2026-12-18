@@ -1,3 +1,4 @@
+@tool
 class_name wander extends NPCBehaviour
 
 const DIRECTIONS = [ Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT ]
@@ -7,16 +8,22 @@ const DIRECTIONS = [ Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT ]
 @export var wander_duration:float = 1.0
 @export var idle_duration:float = 1.0
 
-@onready var shape: CollisionShape2D = $CollisionShape2D
-
 var og_pos:Vector2
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	super()
-	shape.queue_free()
+	$CollisionShape2D.queue_free()
 	og_pos = npc.global_position
+	
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+	if abs(global_position.distance_to(og_pos)) > wander_range*16.0:
+		npc.velocity *= -1
+		npc.direction *= -1
+		npc.update_direction(global_position *npc.direction)
 
 func start():
 	if npc.do_behaviour == false:
@@ -38,5 +45,5 @@ func start():
 		
 func set_wander_range(value:int):
 	wander_range = value
-	shape.shape_radius = value*32.0
+	$CollisionShape2D.shape.radius = value*16.0
 	

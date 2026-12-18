@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://6k6daqrhuk6m" path="res://NPC/npc.tscn" id="25_8hjjd"]
 [ext_resource type="Resource" uid="uid://cpknr62xo16sc" path="res://NPC/npc1.tres" id="26_hk4a8"]
 [ext_resource type="Resource" uid="uid://bbv4usfv70qf4" path="res://NPC/npc2.tres" id="27_4ttef"]
+[ext_resource type="PackedScene" uid="uid://cmmfq6oav17yt" path="res://npc_behaviour_wander.tscn" id="27_moxls"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wbpbn"]
 
@@ -10763,9 +10764,21 @@ target_transition_area = "FarmEnter"
 size = 3
 
 [node name="NPC" parent="." unique_id=1283121895 instance=ExtResource("25_8hjjd")]
-position = Vector2(372, 39)
+position = Vector2(264, 13)
 npc_resource = ExtResource("26_hk4a8")
 
+[node name="NPC_behaviour_wander" parent="NPC" unique_id=1177334054 instance=ExtResource("27_moxls")]
+wander_range = 2
+wander_speed = 30.0
+wander_duration = 1.0
+idle_duration = 1.0
+
 [node name="NPC2" parent="." unique_id=1350228784 instance=ExtResource("25_8hjjd")]
-position = Vector2(341, 39)
+position = Vector2(354, 22)
 npc_resource = ExtResource("27_4ttef")
+
+[node name="NPC_behaviour_wander" parent="NPC2" unique_id=144048779 instance=ExtResource("27_moxls")]
+wander_range = 6
+wander_speed = 30.0
+wander_duration = 1.0
+idle_duration = 1.0

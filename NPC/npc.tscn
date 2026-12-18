@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://6k6daqrhuk6m"]
 
 [ext_resource type="Script" uid="uid://bjkqigvwce7xd" path="res://NPC/npc.gd" id="1_3etx6"]
-[ext_resource type="Script" uid="uid://pfwmrcn78noy" path="res://NPC/NPC_behaviour_wander.gd" id="3_3etx6"]
 [ext_resource type="Texture2D" uid="uid://dhwlyfc3abj40" path="res://aart/fox sprites/shadow.png" id="3_6swda"]
 
 [sub_resource type="Animation" id="Animation_3etx6"]
@@ -112,8 +111,6 @@ _data = {
 radius = 1.0
 height = 10.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_7jgn8"]
-
 [node name="NPC" type="CharacterBody2D" unique_id=1283121895]
 z_index = 2
 y_sort_enabled = true
@@ -139,9 +136,3 @@ light_mask = 0
 position = Vector2(1, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_7jgn8")
-
-[node name="NPC_behaviour_wander" type="Node2D" parent="." unique_id=1922704008]
-script = ExtResource("3_3etx6")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_behaviour_wander" unique_id=937345912]
-shape = SubResource("CircleShape2D_7jgn8")
