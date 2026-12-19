@@ -24,10 +24,6 @@
 [ext_resource type="Texture2D" uid="uid://beokkydv24saw" path="res://aart/decorations/Premade structures.png" id="22_a3xmc"]
 [ext_resource type="Texture2D" uid="uid://lebpq0pppckk" path="res://aart/decorations/housesandprops.png" id="23_1mqmx"]
 [ext_resource type="PackedScene" uid="uid://b53lwqv5llq20" path="res://rooms/fixed_trans.tscn" id="24_jvu8l"]
-[ext_resource type="PackedScene" uid="uid://6k6daqrhuk6m" path="res://NPC/npc.tscn" id="25_8hjjd"]
-[ext_resource type="Resource" uid="uid://cpknr62xo16sc" path="res://NPC/npc1.tres" id="26_hk4a8"]
-[ext_resource type="Resource" uid="uid://bbv4usfv70qf4" path="res://NPC/npc2.tres" id="27_4ttef"]
-[ext_resource type="PackedScene" uid="uid://cmmfq6oav17yt" path="res://NPC/npc_behaviour_wander.tscn" id="27_moxls"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wbpbn"]
 
@@ -10762,16 +10758,3 @@ position = Vector2(462, 71)
 level = "uid://d4m5jbrr8jnn"
 target_transition_area = "FarmEnter"
 size = 3
-
-[node name="NPC" parent="." unique_id=1283121895 instance=ExtResource("25_8hjjd")]
-position = Vector2(264, 13)
-npc_resource = ExtResource("26_hk4a8")
-
-[node name="NPC_behaviour_wander" parent="NPC" unique_id=1177334054 instance=ExtResource("27_moxls")]
-
-[node name="NPC2" parent="." unique_id=1350228784 instance=ExtResource("25_8hjjd")]
-position = Vector2(354, 22)
-npc_resource = ExtResource("27_4ttef")
-
-[node name="NPC_behaviour_wander" parent="NPC2" unique_id=144048779 instance=ExtResource("27_moxls")]
-wander_range = 6

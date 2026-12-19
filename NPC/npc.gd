@@ -20,7 +20,7 @@ func _ready() -> void:
 	do_behaviour_enabled.emit()
 	pass
 	
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	
 func update_anim():
@@ -45,5 +45,4 @@ func update_dir_name():
 		
 func setup_npc():
 	if npc_resource:
-		print("has resource", npc_resource.sprite)
 		sprite.texture = npc_resource.sprite

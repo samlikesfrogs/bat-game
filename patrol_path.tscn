@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b27kijak44cft"]
+
+[ext_resource type="Script" uid="uid://c1ij7axn00b2q" path="res://patrol_path.gd" id="1_jwa7i"]
+
+[node name="PatrolPath" type="Node2D" unique_id=1389690436]
+show_behind_parent = true
+script = ExtResource("1_jwa7i")
+wait_time = 1.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1065117719]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.24705882, 1, 1)
+
+[node name="Line2D" type="Line2D" parent="ColorRect" unique_id=1542114502]
+position = Vector2(20, 20)
+points = PackedVector2Array(0, 0, 21.40396, 0)
+width = 1.0
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=1751935587]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "0"
+
+[node name="Label2" type="Label" parent="ColorRect" unique_id=1874651830]
+layout_mode = 0
+offset_top = 17.0
+offset_right = 59.0
+offset_bottom = 40.0
+text = "wait: 1.0s"

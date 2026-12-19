@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://d4m5jbrr8jnn"]
 
-[ext_resource type="Script" uid="uid://d1oulh5fo446k" path="res://rooms/room_town.gd" id="1_op6xp"]
+[ext_resource type="Script" uid="uid://cgc7v7gwkun3" path="res://rooms/room_town.gd" id="1_op6xp"]
 [ext_resource type="Texture2D" uid="uid://jo85n1ng082y" path="res://aart/tiles/tileset_Dirt to grass - dirt path.png" id="2_7dmao"]
 [ext_resource type="Texture2D" uid="uid://ci0rm8546pcjm" path="res://aart/tiles/tileset_Dirt to water.png" id="3_op6xp"]
 [ext_resource type="Texture2D" uid="uid://b3hvu0cr8ngk2" path="res://aart/tiles/tileset_Lake to dit.png" id="4_w7ojt"]
@@ -23,6 +23,12 @@
 [ext_resource type="Texture2D" uid="uid://lebpq0pppckk" path="res://aart/decorations/housesandprops.png" id="20_dacqv"]
 [ext_resource type="PackedScene" uid="uid://b53lwqv5llq20" path="res://rooms/fixed_trans.tscn" id="20_op6xp"]
 [ext_resource type="Texture2D" uid="uid://beokkydv24saw" path="res://aart/decorations/Premade structures.png" id="20_w7ojt"]
+[ext_resource type="PackedScene" uid="uid://6k6daqrhuk6m" path="res://NPC/npc.tscn" id="24_uln2v"]
+[ext_resource type="Resource" uid="uid://cpknr62xo16sc" path="res://NPC/npc1.tres" id="25_6o2fu"]
+[ext_resource type="PackedScene" uid="uid://cmmfq6oav17yt" path="res://NPC/npc_behaviour_wander.tscn" id="26_wj1e8"]
+[ext_resource type="Resource" uid="uid://bbv4usfv70qf4" path="res://NPC/npc2.tres" id="27_cmk71"]
+[ext_resource type="PackedScene" uid="uid://cwup48cavkhbv" path="res://NPC/npc_behaviour_path.tscn" id="27_wj1e8"]
+[ext_resource type="PackedScene" uid="uid://b27kijak44cft" path="res://patrol_path.tscn" id="28_cmk71"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a6kyb"]
 
@@ -10511,3 +10517,22 @@ position = Vector2(-204, 120)
 level = "uid://ghayoab2xo2n"
 target_transition_area = "FarmExit"
 size = 3
+
+[node name="NPC" parent="." unique_id=1283121895 instance=ExtResource("24_uln2v")]
+position = Vector2(71, 133)
+npc_resource = ExtResource("25_6o2fu")
+
+[node name="npc_behaviour_path" parent="NPC" unique_id=2181873 instance=ExtResource("27_wj1e8")]
+process_mode = 4
+
+[node name="PatrolPath" parent="NPC/npc_behaviour_path" unique_id=1389690436 instance=ExtResource("28_cmk71")]
+
+[node name="PatrolPath2" parent="NPC/npc_behaviour_path" unique_id=505742570 instance=ExtResource("28_cmk71")]
+position = Vector2(81, -3)
+
+[node name="NPC2" parent="." unique_id=1609385138 instance=ExtResource("24_uln2v")]
+position = Vector2(150, 142)
+npc_resource = ExtResource("27_cmk71")
+
+[node name="NPC_behaviour_wander" parent="NPC2" unique_id=247968948 instance=ExtResource("26_wj1e8")]
+wander_range = 6

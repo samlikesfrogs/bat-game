@@ -70,9 +70,6 @@ func remove_item(item_name):
 			return true
 	return false
 	
-#func increase_inventory_size():
-	#inventory_updated.emit()
-	
 func swap_inventory_items(index1, index2):
 	if (index1 < 0 or index1 >= inventory.size()) or (index2 < 0 or index2 >= inventory.size()):
 		return false

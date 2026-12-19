@@ -20,7 +20,7 @@ func _ready() -> void:
 	$CollisionShape2D.queue_free()
 	og_pos = npc.global_position
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	if abs(global_position.distance_to(og_pos)) > wander_range*16.0:
