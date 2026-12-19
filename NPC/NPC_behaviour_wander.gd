@@ -12,6 +12,9 @@ var og_pos:Vector2
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
+		if $CollisionShape2D.shape:
+			$CollisionShape2D.shape = $CollisionShape2D.shape.duplicate()
+			set_wander_range(wander_range)
 		return
 	super()
 	$CollisionShape2D.queue_free()

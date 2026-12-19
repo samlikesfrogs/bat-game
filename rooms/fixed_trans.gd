@@ -2,15 +2,14 @@
 class_name FixedTrans extends LvlTrans
 
 func _ready() -> void:	
+	if Engine.is_editor_hint():
+		return
 	if RoomManager.current_id != -1:
 		# init dict if not present
 		if RoomManager.current_id not in RoomManager.room_transitions.keys():
 			RoomManager.room_transitions[RoomManager.current_id] = {}
 		if side not in RoomManager.room_transitions[RoomManager.current_id].keys():
 			RoomManager.room_transitions[RoomManager.current_id][side] = {}
-
-	if Engine.is_editor_hint():
-		return
 		
 	monitoring = false
 	player_pos()
