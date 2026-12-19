@@ -25,6 +25,20 @@ func gather_patrol_path_locations(_node:Node = null):
 		if child is PatrolPath:
 			patrol_path_locations.append(child)
 
+	if Engine.is_editor_hint():
+		if patrol_path_locations.size() >0:
+			for i in patrol_path_locations.size():
+				var p = patrol_path_locations[i] as PatrolPath
+				if not p.transform_changed.is_connected(gather_patrol_path_locations):
+					p.transform_changed.connect(gather_patrol_path_locations)
+				p.update_label(str(i))
+				
+				var next:PatrolPath
+				if i<patrol_path_locations.size()-1:
+					next = patrol_path_locations[i+1]
+				else:
+					next = patrol_path_locations[0]
+				p.update_line(next.position)
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return

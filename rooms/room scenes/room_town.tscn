@@ -10523,14 +10523,14 @@ position = Vector2(71, 133)
 npc_resource = ExtResource("25_6o2fu")
 
 [node name="npc_behaviour_path" parent="NPC" unique_id=2181873 instance=ExtResource("27_wj1e8")]
-process_mode = 4
 
 [node name="PatrolPath" parent="NPC/npc_behaviour_path" unique_id=1389690436 instance=ExtResource("28_cmk71")]
 
-[node name="PatrolPath2" parent="NPC/npc_behaviour_path" unique_id=505742570 instance=ExtResource("28_cmk71")]
-position = Vector2(81, -3)
+[node name="PatrolPath2" parent="NPC/npc_behaviour_path" unique_id=1567915400 instance=ExtResource("28_cmk71")]
+position = Vector2(82, -6)
 
 [node name="NPC2" parent="." unique_id=1609385138 instance=ExtResource("24_uln2v")]
+visible = false
 position = Vector2(150, 142)
 npc_resource = ExtResource("27_cmk71")
 
