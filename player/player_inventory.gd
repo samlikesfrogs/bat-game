@@ -7,7 +7,7 @@ extends CanvasLayer
 
 
 func _ready() -> void:
-	RoomManager.room_load_end.connect(on_room_load_end)
+	RoomManager.room_load_start.connect(on_room_load_end)
 	self.visible = false
 
 func _process(_delta: float) -> void:

@@ -52,8 +52,6 @@ var temp_level_storage:String
 var is_locked:bool =  false
 
 func _ready() -> void:
-	if not RoomManager.room_transitions.has(RoomManager.current_id):
-		self.level = null
 	match self.name:
 		"EnterLeft":
 			target_transition_area = "ExitRight"
@@ -68,7 +66,9 @@ func _ready() -> void:
 			
 	if Engine.is_editor_hint():
 		return
-		
+	
+	if not RoomManager.room_transitions.has(RoomManager.current_id):
+		self.level = null	
 	if RoomManager.current_id == -1:
 		await get_tree().process_frame
 	if RoomManager.current_id != -1:
