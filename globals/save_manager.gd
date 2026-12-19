@@ -93,7 +93,7 @@ func die_to_town():
 	await RoomManager.room_load_start
 	current_save.player.hp = PlayerManager.player.max_hp
 	current_save.player.max_hp = PlayerManager.player.max_hp
-	PlayerManager.player_spawn_point(Vector2(296.0, -25.0))
+	PlayerManager.player_in_scene=false
 	PlayerManager.player.revive_player()
 	await RoomManager.room_load_end
 	for i in range(current_save.items.size()):

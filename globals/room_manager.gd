@@ -19,6 +19,7 @@ var room_grid:Dictionary = {}
 var room_coords: Dictionary = {}
 var room_plants:Dictionary = {}
 var room_tilled:Dictionary = {}
+var first_time:bool = true
 const PLANT_SCENES:Dictionary = {"pomegranate": preload("res://plants/pomegranate.tscn"), "wheat": preload("res://plants/wheat.tscn")}
 
 func _ready() -> void:
