@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://cfc48sc26ldib"]
+
+[ext_resource type="Script" uid="uid://c7d5w1w4eghnq" path="res://dialogue_system.gd" id="1_k6lpl"]
+[ext_resource type="Texture2D" uid="uid://bhs2bffoomyul" path="res://aart/UI/Theme Wood/nine_path_panel.png" id="2_jslty"]
+[ext_resource type="FontFile" uid="uid://td35nwle7fa6" path="res://aart/UI/Theme Wood/quaver.ttf" id="3_aal2s"]
+[ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="4_aal2s"]
+
+[sub_resource type="Gradient" id="Gradient_bfllj"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7jgn8"]
+gradient = SubResource("Gradient_bfllj")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7jgn8"]
+texture = ExtResource("2_jslty")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[node name="DialogueManager" type="CanvasLayer" unique_id=1421976452]
+process_mode = 3
+layer = 0
+script = ExtResource("1_k6lpl")
+
+[node name="DialogueUI" type="Control" parent="." unique_id=2093080390]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="DialogueUI" unique_id=1768867313]
+modulate = Color(0.094720505, 4.737871e-08, 1.35367735e-08, 0.6745098)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -284.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_7jgn8")
+
+[node name="PanelContainer" type="PanelContainer" parent="DialogueUI" unique_id=921758307]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -77.0
+offset_top = -56.0
+offset_right = 78.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_7jgn8")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DialogueUI/PanelContainer" unique_id=473002769]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_aal2s")
+theme_override_fonts/bold_font = ExtResource("3_aal2s")
+theme_override_fonts/bold_italics_font = ExtResource("3_aal2s")
+theme_override_fonts/italics_font = ExtResource("3_aal2s")
+theme_override_fonts/mono_font = ExtResource("3_aal2s")
+theme_override_font_sizes/normal_font_size = 8
+theme_override_font_sizes/bold_font_size = 8
+theme_override_font_sizes/bold_italics_font_size = 8
+theme_override_font_sizes/italics_font_size = 8
+theme_override_font_sizes/mono_font_size = 8
+bbcode_enabled = true
+text = "example text"
+scroll_active = false
+
+[node name="Label" type="Label" parent="DialogueUI" unique_id=1743886276]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = -66.0
+offset_right = 78.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0.17254902, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("3_aal2s")
+theme_override_font_sizes/font_size = 8
+text = "NAME"
+horizontal_alignment = 2
+
+[node name="DialogueProgress" type="PanelContainer" parent="DialogueUI" unique_id=460840830]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 51.0
+offset_top = -22.0
+offset_right = 70.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="DialogueUI/DialogueProgress" unique_id=534935733]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_aal2s")
+theme_override_font_sizes/font_size = 8
+text = "next"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="DialogueUI" unique_id=1975976164]

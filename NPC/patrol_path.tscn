@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b27kijak44cft"]
 
-[ext_resource type="Script" uid="uid://c1ij7axn00b2q" path="res://patrol_path.gd" id="1_jwa7i"]
+[ext_resource type="Script" uid="uid://c1ij7axn00b2q" path="res://NPC/patrol_path.gd" id="1_jwa7i"]
 
 [node name="PatrolPath" type="Node2D" unique_id=1389690436]
 show_behind_parent = true
