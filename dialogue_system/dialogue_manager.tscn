@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cfc48sc26ldib"]
 
-[ext_resource type="Script" uid="uid://c7d5w1w4eghnq" path="res://dialogue_system.gd" id="1_k6lpl"]
-[ext_resource type="Texture2D" uid="uid://bhs2bffoomyul" path="res://aart/UI/Theme Wood/nine_path_panel.png" id="2_jslty"]
-[ext_resource type="FontFile" uid="uid://td35nwle7fa6" path="res://aart/UI/Theme Wood/quaver.ttf" id="3_aal2s"]
-[ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="4_aal2s"]
+[ext_resource type="Script" uid="uid://c7d5w1w4eghnq" path="res://dialogue_system/dialogue_system.gd" id="1_04o0c"]
+[ext_resource type="Texture2D" uid="uid://bhs2bffoomyul" path="res://aart/UI/Theme Wood/nine_path_panel.png" id="2_tpmc7"]
+[ext_resource type="FontFile" uid="uid://td35nwle7fa6" path="res://aart/UI/Theme Wood/quaver.ttf" id="3_swhvo"]
+[ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="4_tlm0e"]
 
 [sub_resource type="Gradient" id="Gradient_bfllj"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -13,7 +13,7 @@ gradient = SubResource("Gradient_bfllj")
 fill_from = Vector2(1, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7jgn8"]
-texture = ExtResource("2_jslty")
+texture = ExtResource("2_tpmc7")
 texture_margin_left = 8.0
 texture_margin_top = 8.0
 texture_margin_right = 8.0
@@ -22,7 +22,7 @@ texture_margin_bottom = 8.0
 [node name="DialogueManager" type="CanvasLayer" unique_id=1421976452]
 process_mode = 3
 layer = 0
-script = ExtResource("1_k6lpl")
+script = ExtResource("1_04o0c")
 
 [node name="DialogueUI" type="Control" parent="." unique_id=2093080390]
 layout_mode = 3
@@ -61,11 +61,11 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_7jgn8")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="DialogueUI/PanelContainer" unique_id=473002769]
 layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("3_aal2s")
-theme_override_fonts/bold_font = ExtResource("3_aal2s")
-theme_override_fonts/bold_italics_font = ExtResource("3_aal2s")
-theme_override_fonts/italics_font = ExtResource("3_aal2s")
-theme_override_fonts/mono_font = ExtResource("3_aal2s")
+theme_override_fonts/normal_font = ExtResource("3_swhvo")
+theme_override_fonts/bold_font = ExtResource("3_swhvo")
+theme_override_fonts/bold_italics_font = ExtResource("3_swhvo")
+theme_override_fonts/italics_font = ExtResource("3_swhvo")
+theme_override_fonts/mono_font = ExtResource("3_swhvo")
 theme_override_font_sizes/normal_font_size = 8
 theme_override_font_sizes/bold_font_size = 8
 theme_override_font_sizes/bold_italics_font_size = 8
@@ -91,7 +91,7 @@ grow_vertical = 0
 theme_override_colors/font_shadow_color = Color(0.17254902, 0, 0, 1)
 theme_override_constants/shadow_offset_y = 0
 theme_override_constants/shadow_outline_size = 0
-theme_override_fonts/font = ExtResource("3_aal2s")
+theme_override_fonts/font = ExtResource("3_swhvo")
 theme_override_font_sizes/font_size = 8
 text = "NAME"
 horizontal_alignment = 2
@@ -112,7 +112,7 @@ grow_vertical = 0
 
 [node name="Label" type="Label" parent="DialogueUI/DialogueProgress" unique_id=534935733]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_aal2s")
+theme_override_fonts/font = ExtResource("4_tlm0e")
 theme_override_font_sizes/font_size = 8
 text = "next"
 horizontal_alignment = 1
