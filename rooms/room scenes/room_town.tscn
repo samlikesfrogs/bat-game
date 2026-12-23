@@ -29,6 +29,8 @@
 [ext_resource type="Resource" uid="uid://bbv4usfv70qf4" path="res://NPC/npc2.tres" id="27_cmk71"]
 [ext_resource type="PackedScene" uid="uid://cwup48cavkhbv" path="res://NPC/npc_behaviour_path.tscn" id="27_wj1e8"]
 [ext_resource type="PackedScene" uid="uid://b27kijak44cft" path="res://NPC/patrol_path.tscn" id="28_cmk71"]
+[ext_resource type="PackedScene" uid="uid://c2j48vvubft5a" path="res://dialogue_system/dialogue_interact.tscn" id="28_exl0l"]
+[ext_resource type="Script" uid="uid://bdup518x3hf3n" path="res://dialogue_system/dialogue_text.gd" id="29_exl0l"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a6kyb"]
 
@@ -10529,7 +10531,15 @@ npc_resource = ExtResource("25_6o2fu")
 [node name="PatrolPath2" parent="NPC/npc_behaviour_path" unique_id=1567915400 instance=ExtResource("28_cmk71")]
 position = Vector2(82, -16)
 
+[node name="DialogueInteract" parent="NPC" unique_id=1263098870 instance=ExtResource("28_exl0l")]
+enabled = null
+
+[node name="DialogueText" type="Node" parent="NPC/DialogueInteract" unique_id=213397852]
+script = ExtResource("29_exl0l")
+metadata/_custom_type_script = "uid://bdup518x3hf3n"
+
 [node name="NPC2" parent="." unique_id=1609385138 instance=ExtResource("24_uln2v")]
+visible = false
 position = Vector2(150, 142)
 npc_resource = ExtResource("27_cmk71")
 

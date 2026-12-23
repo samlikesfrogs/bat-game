@@ -3,6 +3,7 @@ class_name Room extends Node2D
 @export var excluded_physics_layer:int = 0
 @export_flags_2d_physics var obstacle_mask:int = 16
 @onready var floor_layer:TileMapLayer = $base
+@onready var path_layer:TileMapLayer = $path
 @onready var wall_layer:TileMapLayer = $"on top of base"
 @onready var nav_region:NavigationRegion2D=$NavigationRegion2D
 var spawned:= false
@@ -69,10 +70,13 @@ func get_open_cells()->Array[Vector2i]:
 	query.collide_with_areas = true
 	
 	for cell in floor_layer.get_used_cells():
-		var world_pos := floor_layer.to_global(floor_layer.map_to_local(cell))
-		query.transform =  Transform2D(0.0, world_pos)
-		if space_state.intersect_shape(query, 1).is_empty():
-			cells.append(cell)
+		if cell in path_layer.get_used_cells():
+			pass
+		else:
+			var world_pos := floor_layer.to_global(floor_layer.map_to_local(cell))
+			query.transform =  Transform2D(0.0, world_pos)
+			if space_state.intersect_shape(query, 1).is_empty():
+				cells.append(cell)
 	return cells
 	
 func save_room_state():

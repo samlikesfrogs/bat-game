@@ -7,6 +7,8 @@ var player_in_scene:bool = false
 var using_controller: bool = false
 var connected_joypads = []
 
+signal interact_pressed
+
 func _ready() -> void:
 	connected_joypads = Input.get_connected_joypads()
 	if connected_joypads.size() > 0:

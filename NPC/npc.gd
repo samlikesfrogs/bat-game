@@ -17,12 +17,32 @@ func _ready() -> void:
 	setup_npc()
 	if Engine.is_editor_hint():
 		return
+	gather_interactables()
 	do_behaviour_enabled.emit()
 	pass
 	
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
+
+func gather_interactables():
+	for child in get_children():
+		if child is DialogueInteract:
+			child.player_interacted.connect(on_player_interacted)
+			child.finished.connect(on_interaction_finished)
 	
+func on_player_interacted():
+	update_direction(PlayerManager.player.global_position)
+	state = "idle"
+	velocity = Vector2.ZERO
+	update_anim()
+	do_behaviour=false
+	
+func on_interaction_finished():
+	state = "idle"
+	update_anim()
+	do_behaviour=true
+	do_behaviour_enabled.emit()
+			
 func update_anim():
 	animation.play(state + "_" + direction_name)
 	

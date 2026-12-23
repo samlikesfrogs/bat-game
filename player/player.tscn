@@ -35,6 +35,7 @@
 [ext_resource type="AudioStream" uid="uid://cynjbdas47ruv" path="res://sound/11_human_damage_3.wav" id="25_knn7v"]
 [ext_resource type="Script" uid="uid://qju7jxxbdgkf" path="res://player/player_inventory.gd" id="26_uw77l"]
 [ext_resource type="Script" uid="uid://bcmf6p0wmgtug" path="res://player/death.gd" id="27_2uvqg"]
+[ext_resource type="Script" uid="uid://deevayeb4qtoj" path="res://player/hoe_hurt_box.gd" id="27_8pxes"]
 [ext_resource type="Texture2D" uid="uid://bhs2bffoomyul" path="res://aart/UI/Theme Wood/nine_path_panel.png" id="27_rptt4"]
 [ext_resource type="Script" uid="uid://b0g1fdifmfgxp" path="res://player/dash.gd" id="29_5ejfk"]
 [ext_resource type="PackedScene" uid="uid://dcfq6rdhx3frq" path="res://inventory/inventory_ui.tscn" id="29_r7pn3"]
@@ -45,6 +46,7 @@
 [ext_resource type="Texture2D" uid="uid://ymppi0e34cam" path="res://aart/bulletempty.png" id="36_pnw6m"]
 [ext_resource type="Texture2D" uid="uid://cstv61j30gkxd" path="res://aart/bulletfull.png" id="37_1so5t"]
 [ext_resource type="Script" uid="uid://dimgpoahg7y2y" path="res://player/hoe.gd" id="37_gswnw"]
+[ext_resource type="Script" uid="uid://11hpumqfxwwm" path="res://player/player_interact.gd" id="39_mmwog"]
 [ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="42_xcnuv"]
 [ext_resource type="PackedScene" uid="uid://dnjf8s8at6bvh" path="res://player/item magnet/item_magnet.tscn" id="47_hjies"]
 
@@ -708,6 +710,9 @@ height = 10.000001
 radius = 5.000001
 height = 10.000002
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jgn8"]
+size = Vector2(16, 20)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_wqxq1"]
 radius = 21.023796
 
@@ -728,8 +733,10 @@ script = ExtResource("2_r7pn3")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"idle_down"
+animation = &"hoe_down"
 autoplay = "idle_down"
+frame = 1
+frame_progress = 1.0
 offset = Vector2(0, -8)
 
 [node name="shadow" type="Sprite2D" parent="PlayerSprite" unique_id=199682176]
@@ -739,11 +746,13 @@ position = Vector2(1.5, 1)
 texture = ExtResource("14_e7oew")
 
 [node name="Player2" type="CollisionShape2D" parent="." unique_id=855309236]
+visible = false
 position = Vector2(2, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_7jgn8")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=93171895]
+visible = false
 position = Vector2(2, 7)
 rotation = 1.5707964
 collision_mask = 0
@@ -754,6 +763,7 @@ position = Vector2(-12, 6.318211e-07)
 shape = SubResource("CircleShape2D_7jgn8")
 
 [node name="AxeHurtBox" type="Area2D" parent="." unique_id=514096918]
+visible = false
 position = Vector2(2, 7)
 rotation = 1.5707964
 collision_mask = 16
@@ -765,6 +775,7 @@ position = Vector2(-10, -11)
 shape = SubResource("CapsuleShape2D_wqxq1")
 
 [node name="PickaxeHurtBox" type="Area2D" parent="." unique_id=771459964]
+visible = false
 position = Vector2(2, 7)
 rotation = 1.5707964
 collision_mask = 16
@@ -773,6 +784,15 @@ damage = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickaxeHurtBox" unique_id=1416459151]
 position = Vector2(-10, -11)
+shape = SubResource("CapsuleShape2D_v7niv")
+
+[node name="HoeHurtBox" type="Area2D" parent="." unique_id=920291229]
+position = Vector2(0, 1)
+script = ExtResource("27_8pxes")
+damage = 1
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="HoeHurtBox" unique_id=2064259677]
+position = Vector2(-3, -1)
 shape = SubResource("CapsuleShape2D_v7niv")
 
 [node name="PlayerStateMachine" type="Node" parent="." unique_id=2114198284]
@@ -819,6 +839,19 @@ script = ExtResource("36_gswnw")
 
 [node name="hoe" type="Node" parent="PlayerStateMachine" unique_id=1202350283]
 script = ExtResource("37_gswnw")
+
+[node name="Interaction" type="Node2D" parent="." unique_id=1554860768]
+visible = false
+script = ExtResource("39_mmwog")
+
+[node name="Area2D" type="Area2D" parent="Interaction" unique_id=1385715955]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interaction/Area2D" unique_id=963303623]
+position = Vector2(2, 8)
+shape = SubResource("RectangleShape2D_7jgn8")
 
 [node name="inventory_ui" type="CanvasLayer" parent="." unique_id=2009687029]
 process_mode = 3
@@ -963,6 +996,7 @@ texture_under = ExtResource("36_pnw6m")
 texture_progress = ExtResource("37_1so5t")
 
 [node name="ItemMagnet" parent="." unique_id=412721541 instance=ExtResource("47_hjies")]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ItemMagnet" unique_id=86778260]
 position = Vector2(2, -7)

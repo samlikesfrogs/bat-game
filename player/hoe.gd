@@ -4,11 +4,25 @@ class_name StateHoe extends State
 var _animation_finished:bool
 @onready var idle: State_Idle = $"../idle"
 const TILLABLE_ATLAS_COORDS := Vector2i(1,1)
+@onready var hurt_box:CollisionShape2D = $"../../HoeHurtBox/CollisionShape2D2"
 
 func Enter() -> void:
+	hurt_box.disabled=false
 	player.updateAnim("hoe")
 	try_till_ground()
 	_animation_finished = false
+	match player.cardinal_dir:
+		Vector2.UP:
+			hurt_box.position = Vector2(13.0, -2.0)
+		Vector2.DOWN:
+			hurt_box.position = Vector2(-3.0, -1.0)
+		Vector2.LEFT:
+			hurt_box.position = Vector2(-10.0, -3.0)
+		Vector2.RIGHT:
+			hurt_box.position = Vector2(10.0, -3.0)
+
+func Exit() -> void:
+	hurt_box.disabled=true
 	
 func Process(_delta:float)  -> State:
 	if _animation_finished == true:

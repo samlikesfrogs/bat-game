@@ -42,6 +42,7 @@ signal shoot
 signal inventory_opened 
 signal player_damaged(hurt_box:HurtBox)
 signal shots_fired(current_ammo, max_ammo, progress)
+signal direction_changed(new_direction)
 
 var connected_joypads
 
@@ -58,6 +59,8 @@ func _ready():
 	if prompt_label:
 		prompt_label.hide()
 	RoomManager.room_load_end.connect(get_layers)
+	await get_tree().process_frame
+	$HoeHurtBox/CollisionShape2D2.disabled=true
 	
 func get_layers():
 	if not self.is_inside_tree():
@@ -141,6 +144,7 @@ func setDirection() -> bool:
 	last_angle = current_angle
 	player_sprite.flip_h = true if cardinal_dir == Vector2.RIGHT else false
 	player_sprite.offset.x = 3 if cardinal_dir == Vector2.RIGHT else 0
+	direction_changed.emit(cardinal_dir)
 	return true
 
 func AnimDirection() -> String:

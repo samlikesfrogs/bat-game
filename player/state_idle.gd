@@ -43,6 +43,8 @@ func HandleInput(_event:InputEvent)  -> State:
 					return attack
 	elif _event.is_action_pressed("dash"):
 		return dash
+	if _event.is_action_pressed("interact"):
+		PlayerManager.interact_pressed.emit()
 	return null
 
 func _on_player_player_damaged(_hurt_box:HurtBox) -> void:
