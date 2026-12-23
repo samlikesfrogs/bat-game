@@ -727,8 +727,7 @@ prompt_label = NodePath("PlantPrompt")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1229852486]
 position = Vector2(2, 0)
 process_callback = 0
-position_smoothing_enabled = true
-position_smoothing_speed = 16.0
+position_smoothing_speed = 60.0
 script = ExtResource("2_r7pn3")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]

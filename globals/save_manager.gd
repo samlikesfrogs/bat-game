@@ -88,6 +88,7 @@ func update_inventory():
 	current_save.items = InventoryManager.inventory.duplicate(true)
 	
 func die_to_town():
+	RoomManager.first_time = true
 	RoomManager.current_id = -1
 	RoomManager.load_level("res://rooms/room scenes/room_town.tscn", "", Vector2.ZERO, false, 0) 
 	await RoomManager.room_load_start

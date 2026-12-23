@@ -70,12 +70,13 @@ func load_level(level_path, _target_transition_area:String, _position_offset:Vec
 			room_transitions[prev_id][from_dir]["level"] = scene_path
 			room_transitions[prev_id][from_dir]["id"] = id
 		id += 1
+	
 	time_to_spawn.emit()
 	_spawn_saved_plants()
 	await get_tree().process_frame
 	room_load_end.emit()
+	await get_tree().process_frame
 	await SceneTransUi.fade_out()
-	
 
 func go_back(_target_transition_area:String, _position_offset:Vector2):
 	var _temp_trans = _target_transition_area
