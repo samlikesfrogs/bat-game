@@ -31,7 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://b27kijak44cft" path="res://NPC/patrol_path.tscn" id="28_cmk71"]
 [ext_resource type="PackedScene" uid="uid://c2j48vvubft5a" path="res://dialogue_system/dialogue_interact.tscn" id="28_exl0l"]
 [ext_resource type="Script" uid="uid://bdup518x3hf3n" path="res://dialogue_system/dialogue_text.gd" id="29_exl0l"]
-[ext_resource type="Script" uid="uid://b43q10iiaumtu" path="res://NPC/npc_resource.gd" id="30_jy7r0"]
+[ext_resource type="Resource" uid="uid://yom6q5puyky2" path="res://player.tres" id="30_jy7r0"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a6kyb"]
 
@@ -10436,12 +10436,8 @@ physics_layer_0/collision_layer = 16
 physics_layer_0/collision_mask = 18
 sources/0 = SubResource("TileSetAtlasSource_dd07w")
 
-[sub_resource type="Resource" id="Resource_s3fex"]
-script = ExtResource("30_jy7r0")
-npc_name = "fox"
-metadata/_custom_type_script = "uid://b43q10iiaumtu"
-
 [node name="RoomTown" type="Node2D" unique_id=256073624]
+y_sort_enabled = true
 script = ExtResource("1_op6xp")
 
 [node name="base" type="TileMapLayer" parent="." unique_id=1032946250 groups=["base"]]
@@ -10531,6 +10527,7 @@ position = Vector2(71, 133)
 npc_resource = ExtResource("25_6o2fu")
 
 [node name="npc_behaviour_path" parent="NPC" unique_id=2181873 instance=ExtResource("27_wj1e8")]
+process_mode = 1
 
 [node name="PatrolPath" parent="NPC/npc_behaviour_path" unique_id=1389690436 instance=ExtResource("28_cmk71")]
 
@@ -10548,7 +10545,7 @@ metadata/_custom_type_script = "uid://bdup518x3hf3n"
 [node name="DialogueText2" type="Node" parent="NPC/DialogueInteract" unique_id=636395680]
 script = ExtResource("29_exl0l")
 text = "hi i am the player"
-npc_data = SubResource("Resource_s3fex")
+npc_data = ExtResource("30_jy7r0")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="NPC2" parent="." unique_id=1609385138 instance=ExtResource("24_uln2v")]

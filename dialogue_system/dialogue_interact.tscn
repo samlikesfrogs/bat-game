@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://drsce7ahoqs8x" path="res://dialogue_system/dialogue_interact.gd" id="1_xneq4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7jgn8"]
-size = Vector2(32, 20)
+size = Vector2(40, 40)
 
 [node name="DialogueInteract" type="Area2D" unique_id=1263098870]
 collision_layer = 0

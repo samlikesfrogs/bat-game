@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bhs2bffoomyul" path="res://aart/UI/Theme Wood/nine_path_panel.png" id="2_tpmc7"]
 [ext_resource type="FontFile" uid="uid://td35nwle7fa6" path="res://aart/UI/Theme Wood/quaver.ttf" id="3_swhvo"]
 [ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="4_tlm0e"]
+[ext_resource type="Script" uid="uid://c0hn4aoxrqql2" path="res://dialogue_system/dialogue_portrait.gd" id="5_3rj38"]
+[ext_resource type="AudioStream" uid="uid://w4sl2flmkdlm" path="res://sound/voice_blip.wav" id="5_yipp8"]
 
 [sub_resource type="Gradient" id="Gradient_bfllj"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -96,6 +98,10 @@ theme_override_font_sizes/font_size = 8
 text = "NAME"
 horizontal_alignment = 2
 
+[node name="Sprite2D" type="Sprite2D" parent="DialogueUI" unique_id=1415665094]
+position = Vector2(491, 474)
+script = ExtResource("5_3rj38")
+
 [node name="DialogueProgress" type="PanelContainer" parent="DialogueUI" unique_id=460840830]
 layout_mode = 1
 anchors_preset = 7
@@ -118,4 +124,9 @@ text = "next"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="DialogueUI" unique_id=1975976164]
+[node name="voice_sfx" type="AudioStreamPlayer" parent="DialogueUI" unique_id=1975976164]
+stream = ExtResource("5_yipp8")
+max_polyphony = 6
+
+[node name="Timer" type="Timer" parent="DialogueUI" unique_id=1630605041]
+one_shot = true

@@ -9,4 +9,5 @@ load_path = "res://.godot/imported/npc1.png-61065df18dd6464bf3dea99eb8b9e746.cte
 script = ExtResource("1_ud8v5")
 npc_name = "npc1"
 sprite = SubResource("CompressedTexture2D_ud8v5")
+dialog_audio_pitch = 1.5
 metadata/_custom_type_script = "uid://b43q10iiaumtu"

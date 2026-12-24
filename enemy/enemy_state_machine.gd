@@ -26,7 +26,7 @@ func Initialize(_enemy : Enemy) -> void:
 	if states.size() > 0:
 		states[0].enemy = _enemy
 		ChangeState(states[0])
-		process_mode = Node.PROCESS_MODE_INHERIT
+		process_mode = Node.PROCESS_MODE_PAUSABLE
 		
 func ChangeState(new_state : EnemyState) -> void: 
 	if new_state == null || new_state == current_state:

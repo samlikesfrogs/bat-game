@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://w4sl2flmkdlm"
-path="res://.godot/imported/Voice10.wav-e015e38606dbdee3be16ec6c1402becd.sample"
+path="res://.godot/imported/voice_blip.wav-4f82b4f2ff9f9d60db43bf8dfa2f23d0.sample"
 
 [deps]
 
-source_file="res://sound/Sounds/Voice/Voice10.wav"
-dest_files=["res://.godot/imported/Voice10.wav-e015e38606dbdee3be16ec6c1402becd.sample"]
+source_file="res://sound/voice_blip.wav"
+dest_files=["res://.godot/imported/voice_blip.wav-4f82b4f2ff9f9d60db43bf8dfa2f23d0.sample"]
 
 [params]
 

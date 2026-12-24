@@ -40,6 +40,7 @@ func add_item(item):
 	var has_item:bool = false
 	if not get_tree().paused:
 		var audio = AudioStreamPlayer.new()
+		audio.max_polyphony = 3
 		await get_tree().process_frame
 		get_tree().root.add_child(audio)
 		audio.stream = preload("res://sound/Cozy SFX Volume 1/UI/ITEM_PICKUP_3.wav")

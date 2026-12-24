@@ -6,13 +6,21 @@ class_name DialogueSystem extends CanvasLayer
 @onready var name_label: Label = $DialogueUI/Label
 @onready var dialogue_progress: PanelContainer = $DialogueUI/DialogueProgress
 @onready var label: Label = $DialogueUI/DialogueProgress/Label
-#portrait sprite here eventually 
+@onready var portrait_sprite: DialoguePortrait = $DialogueUI/Sprite2D
+@onready var voice_sfx: AudioStreamPlayer = $DialogueUI/voice_sfx
+@onready var timer: Timer = $DialogueUI/Timer
+
 
 var is_active:bool = false
+var text_in_progress:bool = false
+var text_speed:float = 0.02
+var text_length:int = 0
+var plain_text:String
 var dialogue_items:Array[DialogueItem]
 var dialogue_item_index:int = 0
 
 signal finished
+signal letter_added(letter:String)
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -20,12 +28,19 @@ func _ready() -> void:
 			get_parent().remove_child(self)
 			return
 		return
+	timer.timeout.connect(on_timer_timeout)
 	hide_dialogue()
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if is_active == false:
 		return
 	if event.is_action_pressed("interact") or event.is_action_pressed("attack") or event.is_action_pressed("ui_accept"):
+		if text_in_progress==true:
+			content.visible_characters=text_length
+			timer.stop()
+			text_in_progress=false
+			show_dialogue_button(true)
+			return
 		dialogue_item_index += 1
 		if dialogue_item_index < dialogue_items.size():
 			start_dialogue()
@@ -52,15 +67,33 @@ func hide_dialogue():
 	pass
 	
 func start_dialogue():
-	show_dialogue_button(true)
+	show_dialogue_button(false)
 	content.text = dialogue_items[dialogue_item_index].text
 	set_dialogue_data(dialogue_items[dialogue_item_index])
+	content.visible_characters = 0
+	text_length = content.get_total_character_count()
+	plain_text=content.get_parsed_text()
+	text_in_progress = true
+	start_timer()
+
+func start_timer():
+	timer.wait_time = text_speed
+	timer.start()
+
+func on_timer_timeout():
+	content.visible_characters+=2
+	if content.visible_characters == text_length:
+		show_dialogue_button(true)
+	else:
+		letter_added.emit(plain_text[content.visible_characters-1])
+		start_timer()
 	
 func set_dialogue_data(d:DialogueItem):
 	if d is DialogueText:
 		content.text = d.text
 	name_label.text = d.npc_data.npc_name
 	#portrait_sprite.texture = d.npc_data.portrait 
+	portrait_sprite.audio_pitch = d.npc_data.dialog_audio_pitch
 		
 func show_dialogue_button(_is_visible:bool):
 	dialogue_progress.visible = _is_visible
