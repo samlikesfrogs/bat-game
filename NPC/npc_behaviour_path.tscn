@@ -5,3 +5,6 @@
 [node name="npc_behaviour_path" type="Node2D" unique_id=2181873]
 show_behind_parent = true
 script = ExtResource("1_s4luj")
+
+[node name="Timer" type="Timer" parent="." unique_id=166171144]
+one_shot = true
