@@ -10532,10 +10532,11 @@ npc_resource = ExtResource("25_6o2fu")
 position = Vector2(82, -16)
 
 [node name="DialogueInteract" parent="NPC" unique_id=1263098870 instance=ExtResource("28_exl0l")]
-enabled = null
 
 [node name="DialogueText" type="Node" parent="NPC/DialogueInteract" unique_id=213397852]
 script = ExtResource("29_exl0l")
+text = "something different"
+npc_data = ExtResource("25_6o2fu")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="NPC2" parent="." unique_id=1609385138 instance=ExtResource("24_uln2v")]

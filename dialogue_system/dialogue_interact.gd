@@ -17,18 +17,22 @@ func _ready() -> void:
 		if child is DialogueItem:
 			dialogue_items.append(child)
 
-func on_area_entered(area:Area2D):
+func on_area_entered(_area:Area2D):
 	if enabled == false or dialogue_items.size() == 0:
 		return
 	PlayerManager.interact_pressed.connect(player_interact)
 	
 func player_interact():
 	player_interacted.emit()
-	
+	DialogueManager.show_dialogue(dialogue_items)
 	pass
 	
-func on_area_exited(area:Area2D):
+func on_area_exited(_area:Area2D):
 	PlayerManager.interact_pressed.disconnect(player_interact)
+
+func on_dialogue_finished():
+	DialogueManager.finished.disconnect(on_dialogue_finished)
+	finished.emit()
 	
 func _get_configuration_warnings() -> PackedStringArray:
 	if check_for_items() == false:
