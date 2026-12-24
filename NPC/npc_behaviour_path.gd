@@ -39,6 +39,7 @@ func gather_patrol_path_locations(_node:Node = null):
 				else:
 					next = patrol_path_locations[0]
 				p.update_line(next.position)
+				
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
@@ -60,6 +61,7 @@ func start():
 	target=patrol_path_locations[current_location_index]
 	await get_tree().create_timer(wait_time).timeout
 	if npc.do_behaviour ==  false:
+		print("not going here")
 		return
 		
 	npc.state = "walk"

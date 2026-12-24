@@ -24,7 +24,10 @@ func on_area_entered(_area:Area2D):
 	
 func player_interact():
 	player_interacted.emit()
+	await get_tree().process_frame
+	await get_tree().process_frame
 	DialogueManager.show_dialogue(dialogue_items)
+	DialogueManager.finished.connect(on_dialogue_finished)
 	pass
 	
 func on_area_exited(_area:Area2D):

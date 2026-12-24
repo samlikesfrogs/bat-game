@@ -25,6 +25,12 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if is_active == false:
 		return
+	if event.is_action_pressed("interact") or event.is_action_pressed("attack") or event.is_action_pressed("ui_accept"):
+		dialogue_item_index += 1
+		if dialogue_item_index < dialogue_items.size():
+			start_dialogue()
+		else:
+			hide_dialogue()
 			
 func show_dialogue(items:Array[DialogueItem]):
 	is_active = true
@@ -42,6 +48,7 @@ func hide_dialogue():
 	dialogue_ui.visible = false
 	dialogue_ui.process_mode = Node.PROCESS_MODE_DISABLED
 	get_tree().paused = false
+	finished.emit()
 	pass
 	
 func start_dialogue():
@@ -55,8 +62,8 @@ func set_dialogue_data(d:DialogueItem):
 	name_label.text = d.npc_data.npc_name
 	#portrait_sprite.texture = d.npc_data.portrait 
 		
-func show_dialogue_button(is_visible:bool):
-	dialogue_progress.visible = is_visible
+func show_dialogue_button(_is_visible:bool):
+	dialogue_progress.visible = _is_visible
 	if dialogue_item_index + 1 < dialogue_items.size():
 		label.text = "next"
 	else:
