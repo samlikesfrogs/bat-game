@@ -78,6 +78,10 @@ func start_dialogue():
 
 func start_timer():
 	timer.wait_time = text_speed
+	if ".?!".contains(plain_text[content.visible_characters-1]):
+		timer.wait_time*=4
+	elif ",".contains(plain_text[content.visible_characters-1]):
+		timer.wait_time*=2
 	timer.start()
 
 func on_timer_timeout():

@@ -10549,9 +10549,7 @@ npc_data = ExtResource("30_jy7r0")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="NPC2" parent="." unique_id=1609385138 instance=ExtResource("24_uln2v")]
-visible = false
-position = Vector2(150, 142)
+position = Vector2(210, 123)
 npc_resource = ExtResource("27_cmk71")
 
 [node name="NPC_behaviour_wander" parent="NPC2" unique_id=247968948 instance=ExtResource("26_wj1e8")]
-wander_range = 6

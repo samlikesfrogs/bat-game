@@ -25,11 +25,16 @@ func check_mouth_open(letter:String):
 		voice_sfx.pitch_scale*randf_range(audio_pitch-0.04, audio_pitch+0.04)
 		voice_sfx.play()
 	elif ".,?!".contains(letter):
+		voice_sfx.pitch_scale=audio_pitch-0.1
+		voice_sfx.play()
 		mouth_open_frames = 0
 	if mouth_open_frames >0:
 		mouth_open_frames -=1
 	if mouth_open_frames==0:
-		open_mouth=false
+		if open_mouth==true:
+			open_mouth=false
+			voice_sfx.pitch_scale*randf_range(audio_pitch-0.02, audio_pitch+0.00)
+			voice_sfx.play()
 
 func update_portrait():
 	pass

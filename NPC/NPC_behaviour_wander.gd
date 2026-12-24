@@ -35,6 +35,8 @@ func start():
 	npc.velocity = Vector2.ZERO
 	npc.update_anim()
 	await get_tree().create_timer(randf_range(0.5*idle_duration, 2*idle_duration)).timeout
+	if npc.do_behaviour==false:
+		return
 	npc.state = "walk"
 	var _dir:Vector2 = DIRECTIONS[randi_range(0,3)]
 	npc.direction=_dir
