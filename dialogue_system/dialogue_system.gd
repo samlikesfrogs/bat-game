@@ -9,10 +9,11 @@ class_name DialogueSystem extends CanvasLayer
 @onready var portrait_sprite: DialoguePortrait = $DialogueUI/Sprite2D
 @onready var voice_sfx: AudioStreamPlayer = $DialogueUI/voice_sfx
 @onready var timer: Timer = $DialogueUI/Timer
-
+@onready var choices: VBoxContainer = $DialogueUI/VBoxContainer
 
 var is_active:bool = false
 var text_in_progress:bool = false
+var waiting_for_choice:bool = false
 var text_speed:float = 0.02
 var text_length:int = 0
 var plain_text:String
@@ -40,6 +41,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			timer.stop()
 			text_in_progress=false
 			show_dialogue_button(true)
+		elif waiting_for_choice == true:
+			return
 		dialogue_item_index += 1
 		if dialogue_item_index < dialogue_items.size():
 			start_dialogue()
@@ -59,6 +62,7 @@ func show_dialogue(items:Array[DialogueItem]):
 	
 func hide_dialogue():
 	is_active = false
+	choices.visible = false
 	dialogue_ui.visible = false
 	dialogue_ui.process_mode = Node.PROCESS_MODE_DISABLED
 	get_tree().paused = false
@@ -66,15 +70,14 @@ func hide_dialogue():
 	pass
 	
 func start_dialogue():
+	waiting_for_choice=false
 	show_dialogue_button(false)
-	content.text = dialogue_items[dialogue_item_index].text
-	set_dialogue_data(dialogue_items[dialogue_item_index])
-	content.visible_characters = 0
-	text_length = content.get_total_character_count()
-	plain_text=content.get_parsed_text()
-	text_in_progress = true
-	start_timer()
-
+	var data = dialogue_items[dialogue_item_index]
+	if data is DialogueText:
+		set_dialogue_text(data as DialogueText)
+	elif data is DialogueChoice:
+		set_dialogue_choice(data as DialogueChoice)
+	
 func start_timer():
 	timer.wait_time = text_speed
 	if ".?!".contains(plain_text[content.visible_characters-1]):
@@ -84,24 +87,43 @@ func start_timer():
 	timer.start()
 
 func on_timer_timeout():
-	content.visible_characters+=2
-	if content.visible_characters == text_length:
-		show_dialogue_button(true)
-	else:
+	content.visible_characters+=1
+	if content.visible_characters <= text_length:
 		letter_added.emit(plain_text[content.visible_characters-1])
 		start_timer()
+	else:
+		show_dialogue_button(true)
+		text_in_progress=false
 	
-func set_dialogue_data(d:DialogueItem):
-	if d is DialogueText:
-		content.text = d.text
-	name_label.text = d.npc_data.npc_name
+func set_dialogue_text(data:DialogueText):
+	content.text = data.text
+	name_label.text = data.npc_data.npc_name
 	#portrait_sprite.texture = d.npc_data.portrait 
-	portrait_sprite.audio_pitch = d.npc_data.dialog_audio_pitch
-		
+	portrait_sprite.audio_pitch = data.npc_data.dialog_audio_pitch
+	content.visible_characters = 0
+	text_length = content.get_total_character_count()
+	plain_text=content.get_parsed_text()
+	text_in_progress = true
+	start_timer()
+	
+func set_dialogue_choice(data:DialogueChoice):
+	choices.visible = true
+	waiting_for_choice=true
+	for child in choices.get_children():
+		child.queue_free()
+	for i in data.dialogue_branches.size():
+		var new_choice:Button = Button.new()
+		new_choice.text = data.dialogue_branches[i].text
+		new_choice.pressed.connect(dialogue_choice_made)
+		choices.add_child(new_choice)
+
+func dialogue_choice_made():
+	pass
+	
 func show_dialogue_button(_is_visible:bool):
 	dialogue_progress.visible = _is_visible
 	if dialogue_item_index + 1 < dialogue_items.size():
-		label.text = "next"
+		label.text = "next >"
 	else:
-		label.text = "end"
+		label.text = "end >"
 	

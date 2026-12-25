@@ -31,7 +31,8 @@
 [ext_resource type="PackedScene" uid="uid://b27kijak44cft" path="res://NPC/patrol_path.tscn" id="28_cmk71"]
 [ext_resource type="PackedScene" uid="uid://c2j48vvubft5a" path="res://dialogue_system/dialogue_interact.tscn" id="28_exl0l"]
 [ext_resource type="Script" uid="uid://bdup518x3hf3n" path="res://dialogue_system/dialogue_text.gd" id="29_exl0l"]
-[ext_resource type="Resource" uid="uid://yom6q5puyky2" path="res://player.tres" id="30_jy7r0"]
+[ext_resource type="Script" uid="uid://drybe70ryxot3" path="res://dialogue_system/dialogue_choice.gd" id="31_jh4am"]
+[ext_resource type="Script" uid="uid://dtphlr3uq8105" path="res://dialogue_system/dialogue_branch.gd" id="32_eb7b5"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a6kyb"]
 
@@ -10538,14 +10539,38 @@ position = Vector2(82, -16)
 
 [node name="DialogueText" type="Node" parent="NPC/DialogueInteract" unique_id=213397852]
 script = ExtResource("29_exl0l")
-text = "hi i am an npc"
+text = "hello! can you help me test my dialogue system?"
 npc_data = ExtResource("25_6o2fu")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
-[node name="DialogueText2" type="Node" parent="NPC/DialogueInteract" unique_id=636395680]
+[node name="DialogueChoice" type="Node" parent="NPC/DialogueInteract" unique_id=31137297]
+script = ExtResource("31_jh4am")
+npc_data = ExtResource("25_6o2fu")
+metadata/_custom_type_script = "uid://drybe70ryxot3"
+
+[node name="DialogueBranch1" type="Node" parent="NPC/DialogueInteract/DialogueChoice" unique_id=1379485419]
+script = ExtResource("32_eb7b5")
+text = "of course!"
+metadata/_custom_type_script = "uid://dtphlr3uq8105"
+
+[node name="DialogueText" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch1" unique_id=583126488]
 script = ExtResource("29_exl0l")
-text = "hi i am the player"
-npc_data = ExtResource("30_jy7r0")
+text = "thank you!!"
+metadata/_custom_type_script = "uid://bdup518x3hf3n"
+
+[node name="DialogueText2" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch1" unique_id=17046375]
+script = ExtResource("29_exl0l")
+text = "i am also saying a second thing"
+metadata/_custom_type_script = "uid://bdup518x3hf3n"
+
+[node name="DialogueBranch2" type="Node" parent="NPC/DialogueInteract/DialogueChoice" unique_id=1475567199]
+script = ExtResource("32_eb7b5")
+text = "no >:("
+metadata/_custom_type_script = "uid://dtphlr3uq8105"
+
+[node name="DialogueText" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch2" unique_id=1908357622]
+script = ExtResource("29_exl0l")
+text = "this is so sad"
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="NPC2" parent="." unique_id=1609385138 instance=ExtResource("24_uln2v")]

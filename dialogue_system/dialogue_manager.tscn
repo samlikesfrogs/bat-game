@@ -22,6 +22,8 @@ texture_margin_top = 8.0
 texture_margin_right = 8.0
 texture_margin_bottom = 8.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ud8v5"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_olxfh"]
 texture = ExtResource("2_tpmc7")
 texture_margin_left = 8.0
@@ -119,19 +121,20 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 51.0
-offset_top = -22.0
-offset_right = 70.0
-offset_bottom = -11.0
+offset_left = 48.5
+offset_top = -21.0
+offset_right = 70.5
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ud8v5")
 
 [node name="Label" type="Label" parent="DialogueUI/DialogueProgress" unique_id=534935733]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+theme_override_colors/font_color = Color(0.4117647, 0.105882354, 0.13333334, 1)
 theme_override_fonts/font = ExtResource("4_tlm0e")
 theme_override_font_sizes/font_size = 8
-text = "next"
+text = "next >"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -149,10 +152,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -77.0
-offset_top = 124.5
-offset_right = 51.0
-offset_bottom = 225.5
+offset_left = -64.0
+offset_top = -50.5
+offset_right = 64.0
+offset_bottom = 50.5
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
