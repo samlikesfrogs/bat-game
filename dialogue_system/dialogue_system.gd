@@ -40,7 +40,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			timer.stop()
 			text_in_progress=false
 			show_dialogue_button(true)
-			return
 		dialogue_item_index += 1
 		if dialogue_item_index < dialogue_items.size():
 			start_dialogue()

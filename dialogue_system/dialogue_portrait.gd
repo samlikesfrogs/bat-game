@@ -22,7 +22,7 @@ func check_mouth_open(letter:String):
 	if "aeiouy".contains(letter):
 		open_mouth = true
 		mouth_open_frames += 3
-		voice_sfx.pitch_scale*randf_range(audio_pitch-0.04, audio_pitch+0.04)
+		voice_sfx.pitch_scale*randf_range(audio_pitch*0.96, audio_pitch*1.04)
 		voice_sfx.play()
 	elif ".,?!".contains(letter):
 		voice_sfx.pitch_scale=audio_pitch-0.1

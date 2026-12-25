@@ -9,7 +9,6 @@ var patrol_path_locations:Array[PatrolPath]
 var current_location_index:int = 0
 var target:PatrolPath
 var has_started:bool
-var last_phase:String=""
 var direction:Vector2
 
 func _ready() -> void:
