@@ -114,13 +114,16 @@ func set_dialogue_choice(data:DialogueChoice):
 	for i in data.dialogue_branches.size():
 		var new_choice:Button = Button.new()
 		new_choice.text = data.dialogue_branches[i].text
-		new_choice.pressed.connect(dialogue_choice_made)
+		new_choice.pressed.connect(dialogue_choice_made.bind(data.dialogue_branches[i]))
 		new_choice.theme = load("res://button_theme.tres")
 		choices.add_child(new_choice)
 	await get_tree().process_frame
 	choices.get_child(0).grab_focus()
 
-func dialogue_choice_made():
+func dialogue_choice_made(data:DialogueBranch):
+	#play sfx
+	choices.visible = false
+	show_dialogue(data.dialogue_items)
 	pass
 	
 func show_dialogue_button(_is_visible:bool):
@@ -129,4 +132,3 @@ func show_dialogue_button(_is_visible:bool):
 		label.text = "next >"
 	else:
 		label.text = "end >"
-	
