@@ -6,7 +6,7 @@ class_name DialogueSystem extends CanvasLayer
 @onready var name_label: Label = $DialogueUI/Label
 @onready var dialogue_progress: PanelContainer = $DialogueUI/DialogueProgress
 @onready var label: Label = $DialogueUI/DialogueProgress/Label
-@onready var portrait_sprite: DialoguePortrait = $DialogueUI/Sprite2D
+@onready var portrait_sprite: DialoguePortrait = $DialogueUI/Control/Sprite2D
 @onready var voice_sfx: AudioStreamPlayer = $DialogueUI/voice_sfx
 @onready var timer: Timer = $DialogueUI/Timer
 @onready var choices: VBoxContainer = $DialogueUI/VBoxContainer
@@ -99,7 +99,8 @@ func on_timer_timeout():
 func set_dialogue_text(data:DialogueText):
 	content.text = data.text
 	name_label.text = data.npc_data.npc_name
-	#portrait_sprite.texture = d.npc_data.portrait 
+	if data.npc_data.portrait:
+		portrait_sprite.texture = data.npc_data.portrait 
 	portrait_sprite.audio_pitch = data.npc_data.dialog_audio_pitch
 	content.visible_characters = 0
 	text_length = content.get_total_character_count()

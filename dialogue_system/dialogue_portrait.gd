@@ -1,6 +1,6 @@
 class_name DialoguePortrait extends Sprite2D
 
-@onready var voice_sfx: AudioStreamPlayer = $"../voice_sfx"
+@onready var voice_sfx: AudioStreamPlayer = $"../../voice_sfx"
 
 var blink:bool = false: set = set_blink
 var open_mouth:bool = false:set = set_open_mouth
@@ -22,7 +22,7 @@ func check_mouth_open(letter:String):
 	if "aeiouy".contains(letter):
 		open_mouth = true
 		mouth_open_frames += 3
-		voice_sfx.pitch_scale*randf_range(audio_pitch*0.96, audio_pitch*1.04)
+		voice_sfx.pitch_scale=randf_range(audio_pitch*0.96, audio_pitch*1.04)
 		voice_sfx.play()
 	elif ".,?!".contains(letter):
 		voice_sfx.pitch_scale=audio_pitch-0.1
@@ -33,12 +33,11 @@ func check_mouth_open(letter:String):
 	if mouth_open_frames==0:
 		if open_mouth==true:
 			open_mouth=false
-			voice_sfx.pitch_scale*randf_range(audio_pitch-0.02, audio_pitch+0.00)
+			voice_sfx.pitch_scale=randf_range(audio_pitch-0.02, audio_pitch+0.00)
 			voice_sfx.play()
 
 func update_portrait():
-	pass
-	#if open_mouth==true:
-	#	frame = 1
-	#else:
-	#	frame = 0	
+	if open_mouth==true:
+		frame = 1
+	else:
+		frame = 0	
