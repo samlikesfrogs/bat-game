@@ -115,7 +115,10 @@ func set_dialogue_choice(data:DialogueChoice):
 		var new_choice:Button = Button.new()
 		new_choice.text = data.dialogue_branches[i].text
 		new_choice.pressed.connect(dialogue_choice_made)
+		new_choice.theme = load("res://button_theme.tres")
 		choices.add_child(new_choice)
+	await get_tree().process_frame
+	choices.get_child(0).grab_focus()
 
 func dialogue_choice_made():
 	pass

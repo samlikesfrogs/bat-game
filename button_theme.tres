@@ -1,0 +1,21 @@
+[gd_resource type="Theme" format=3 uid="uid://bvait1tcdvu8d"]
+
+[ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="1_jjpe7"]
+[ext_resource type="Texture2D" uid="uid://bhs2bffoomyul" path="res://aart/UI/Theme Wood/nine_path_panel.png" id="2_5nl6s"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bs5pm"]
+texture = ExtResource("2_5nl6s")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[resource]
+Button/colors/font_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+Button/colors/font_disabled_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+Button/colors/font_focus_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+Button/colors/font_hover_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+Button/colors/font_hover_pressed_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+Button/font_sizes/font_size = 8
+Button/fonts/font = ExtResource("1_jjpe7")
+Button/styles/normal = SubResource("StyleBoxTexture_bs5pm")

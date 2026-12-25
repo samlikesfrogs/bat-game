@@ -28,7 +28,8 @@ func update_label(string:String):
 
 func update_wait_time_label():
 	if Engine.is_editor_hint():
-		$ColorRect/Label2.text = "wait: "+ str(snappedf(wait_time, 0.1))+ "s"
+		if $ColorRect/Label2:
+			$ColorRect/Label2.text = "wait: "+ str(snappedf(wait_time, 0.1))+ "s"
 
 func update_line(next_location:Vector2):
 	var line:Line2D = $ColorRect/Line2D

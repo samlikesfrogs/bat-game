@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="4_tlm0e"]
 [ext_resource type="Script" uid="uid://c0hn4aoxrqql2" path="res://dialogue_system/dialogue_portrait.gd" id="5_3rj38"]
 [ext_resource type="AudioStream" uid="uid://w4sl2flmkdlm" path="res://sound/voice_blip.wav" id="5_yipp8"]
+[ext_resource type="Theme" uid="uid://bvait1tcdvu8d" path="res://button_theme.tres" id="7_olxfh"]
 
 [sub_resource type="Gradient" id="Gradient_bfllj"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -23,6 +24,8 @@ texture_margin_right = 8.0
 texture_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ud8v5"]
+
+[sub_resource type="Theme" id="Theme_xdqp5"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_olxfh"]
 texture = ExtResource("2_tpmc7")
@@ -162,18 +165,16 @@ alignment = 1
 
 [node name="Button2" type="Button" parent="DialogueUI/VBoxContainer" unique_id=395300850]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
-theme_override_colors/font_focus_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
-theme_override_colors/font_pressed_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+theme = ExtResource("7_olxfh")
 theme_override_constants/h_separation = 2
 theme_override_fonts/font = ExtResource("4_tlm0e")
 theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxTexture_olxfh")
 text = "choice 2"
 alignment = 0
 
 [node name="Button3" type="Button" parent="DialogueUI/VBoxContainer" unique_id=1340607434]
 layout_mode = 2
+theme = SubResource("Theme_xdqp5")
 theme_override_colors/font_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 theme_override_colors/font_focus_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 theme_override_colors/font_pressed_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
@@ -186,6 +187,7 @@ alignment = 0
 
 [node name="Button" type="Button" parent="DialogueUI/VBoxContainer" unique_id=460254032]
 layout_mode = 2
+theme = SubResource("Theme_xdqp5")
 theme_override_colors/font_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 theme_override_colors/font_focus_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 theme_override_colors/font_pressed_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
