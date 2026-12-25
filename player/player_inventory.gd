@@ -12,6 +12,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("inventory"):
+		if get_tree().paused == true:
+			if DialogueManager.is_active:
+				return
 		setup_inventory()
 		
 func setup_inventory():

@@ -41,6 +41,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			timer.stop()
 			text_in_progress=false
 			show_dialogue_button(true)
+			return
 		elif waiting_for_choice == true:
 			return
 		dialogue_item_index += 1
