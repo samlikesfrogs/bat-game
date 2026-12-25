@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://m0clnmyjgwdu" path="res://aart/tiles/tileset_Lake to grass.png" id="5_6a3ic"]
 [ext_resource type="Resource" uid="uid://cx3q07hwuq2py" path="res://spawnables/normal_enemy_room.tres" id="5_asrr6"]
 [ext_resource type="Texture2D" uid="uid://0d7fchf2prrl" path="res://aart/tiles/tileset_Pit to dirt.png" id="6_1py64"]
-[ext_resource type="Resource" uid="uid://ciet3yquwjbt1" path="res://normal_tillspot_room.tres" id="6_fhkih"]
+[ext_resource type="Resource" uid="uid://ciet3yquwjbt1" path="res://spawnables/normal_tillspot_room.tres" id="6_fhkih"]
 [ext_resource type="Script" uid="uid://boj4xjemfd6c4" path="res://rooms/base.gd" id="7_asrr6"]
 [ext_resource type="Texture2D" uid="uid://p6myp74eqqri" path="res://aart/tiles/tileset_Dirt path.png" id="8_04mt8"]
 [ext_resource type="Texture2D" uid="uid://obyba16p18ol" path="res://aart/tiles/tileset_Grass cliff to grass.png" id="11_y3nyr"]

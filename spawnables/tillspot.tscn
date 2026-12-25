@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://csw0xuoryrljb"]
 
 [ext_resource type="Texture2D" uid="uid://b11n6ojcypne8" path="res://aart/hoe_slot.png" id="1_pc0gy"]
-[ext_resource type="Script" uid="uid://kay457nug4or" path="res://till_spot_hit_box.gd" id="2_j5qww"]
-[ext_resource type="Script" uid="uid://blyy7xbs7xldx" path="res://tillspot.gd" id="2_votae"]
+[ext_resource type="Script" uid="uid://kay457nug4or" path="res://spawnables/till_spot_hit_box.gd" id="2_j5qww"]
+[ext_resource type="Script" uid="uid://blyy7xbs7xldx" path="res://spawnables/tillspot.gd" id="2_votae"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7jgn8"]
 
