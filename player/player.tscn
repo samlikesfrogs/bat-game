@@ -710,6 +710,8 @@ height = 10.000001
 radius = 5.000001
 height = 10.000002
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rqiq3"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7jgn8"]
 size = Vector2(16, 20)
 
@@ -732,10 +734,8 @@ script = ExtResource("2_r7pn3")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1379615556]
 sprite_frames = SubResource("SpriteFrames_7jgn8")
-animation = &"hoe_down"
+animation = &"idle_down"
 autoplay = "idle_down"
-frame = 1
-frame_progress = 1.0
 offset = Vector2(0, -8)
 
 [node name="shadow" type="Sprite2D" parent="PlayerSprite" unique_id=199682176]
@@ -792,7 +792,7 @@ damage = 1
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="HoeHurtBox" unique_id=2064259677]
 position = Vector2(-3, -1)
-shape = SubResource("CapsuleShape2D_v7niv")
+shape = SubResource("RectangleShape2D_rqiq3")
 
 [node name="PlayerStateMachine" type="Node" parent="." unique_id=2114198284]
 script = ExtResource("5_sweqy")

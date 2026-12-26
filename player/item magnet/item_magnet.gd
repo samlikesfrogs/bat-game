@@ -2,7 +2,7 @@ class_name ItemMagnet extends Area2D
 var items:Array[InventoryItem]=[]
 var speeds:Array[float] = []
 
-@export var magnet_strength:float = 2.0
+@export var magnet_strength:float = 1.2
 
 
 func _ready() -> void:

@@ -17,7 +17,7 @@ func _take_damage(hurt_box:HurtBox):
 		tween.tween_property($".", "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.2)
 		drop_rand_items(1)
 		await tween.finished
-		tween.finished.connect($".".queue_free)
+		$".".queue_free()
 
 func drop_rand_items(count):
 	var dropped = 0

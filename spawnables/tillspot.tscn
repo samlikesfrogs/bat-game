@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://csw0xuoryrljb"]
 
-[ext_resource type="Texture2D" uid="uid://b11n6ojcypne8" path="res://aart/hoe_slot.png" id="1_pc0gy"]
+[ext_resource type="Texture2D" uid="uid://dh4ax3dhujjyj" path="res://aart/till_spot.png" id="1_81vvv"]
 [ext_resource type="Script" uid="uid://kay457nug4or" path="res://spawnables/till_spot_hit_box.gd" id="2_j5qww"]
 [ext_resource type="Script" uid="uid://blyy7xbs7xldx" path="res://spawnables/tillspot.gd" id="2_votae"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7jgn8"]
 
 [node name="Sprite2D" type="Sprite2D" unique_id=209231063]
-texture = ExtResource("1_pc0gy")
+texture = ExtResource("1_81vvv")
 script = ExtResource("2_votae")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=720302568]

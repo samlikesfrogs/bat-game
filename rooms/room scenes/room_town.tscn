@@ -10556,7 +10556,7 @@ metadata/_custom_type_script = "uid://dtphlr3uq8105"
 
 [node name="DialogueText" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch1" unique_id=583126488]
 script = ExtResource("29_exl0l")
-text = "yeah no prob"
+text = "yeah no prob."
 npc_data = ExtResource("32_jh4am")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
@@ -10568,7 +10568,7 @@ metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="DialogueText2" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch1" unique_id=17046375]
 script = ExtResource("29_exl0l")
-text = "i am also saying a second thing"
+text = "i am also saying a second thing!"
 npc_data = ExtResource("25_6o2fu")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
@@ -10579,7 +10579,7 @@ metadata/_custom_type_script = "uid://dtphlr3uq8105"
 
 [node name="DialogueText" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch2" unique_id=1908357622]
 script = ExtResource("29_exl0l")
-text = "this is so sad"
+text = "this is so sad..."
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="NPC2" parent="." unique_id=1609385138 instance=ExtResource("24_uln2v")]
@@ -10587,3 +10587,10 @@ position = Vector2(210, 123)
 npc_resource = ExtResource("27_cmk71")
 
 [node name="NPC_behaviour_wander" parent="NPC2" unique_id=247968948 instance=ExtResource("26_wj1e8")]
+
+[node name="DialogueInteract" parent="NPC2" unique_id=112690718 instance=ExtResource("28_exl0l")]
+
+[node name="DialogueText" type="Node" parent="NPC2/DialogueInteract" unique_id=346642639]
+script = ExtResource("29_exl0l")
+text = "hello. "
+metadata/_custom_type_script = "uid://bdup518x3hf3n"
