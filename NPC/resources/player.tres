@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://yom6q5puyky2"]
 
-[ext_resource type="Texture2D" uid="uid://bvir874aj1bm8" path="res://aart/fox_portrait-sheet.png" id="1_dnapp"]
+[ext_resource type="Texture2D" uid="uid://d1u3ot0n2wq7x" path="res://aart/fox_portrait-sheet2.png" id="1_dnapp"]
 [ext_resource type="Script" uid="uid://b43q10iiaumtu" path="res://NPC/npc_resource.gd" id="1_snmwc"]
 
 [resource]
