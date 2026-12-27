@@ -1,5 +1,8 @@
 extends Room
 
+#add collision at door to keep player from knockbacking self out of room
+#add practice target dummys
+
 func _ready() -> void:
 	PlayerManager.set_as_parent(self)
 	if RoomManager.first_time:
