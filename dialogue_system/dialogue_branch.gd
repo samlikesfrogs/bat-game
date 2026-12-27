@@ -26,9 +26,9 @@ func set_based_on_sibling():
 	var p = get_parent() #dialoguebranch
 	var pp = p.get_parent() #dialoguechoice
 	var i = p.get_index()
-	var text = pp.get_child(i-1)
-	if text is DialogueText:
-		example_dialogue.set_dialogue_text(text)
+	var _text = pp.get_child(i-1)
+	if _text is DialogueText:
+		example_dialogue.set_dialogue_text(_text)
 		example_dialogue.content.visisble_characters = -1
 		
 func set_text(value:String):

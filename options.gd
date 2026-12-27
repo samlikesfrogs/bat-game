@@ -42,12 +42,12 @@ func save_settings():
 func load_settings():
 	var cfg := ConfigFile.new()
 	var err := cfg.load(SETTINGS_PATH)
-	var vol: float = cfg.get_value("audio", "master_volume", volume.value)
-	var is_fullscreen:bool = cfg.get_value("video", "fullscreen", fullscreen.button_pressed)
+	var vol: float = cfg.get_value("audio", "master_volume", volume.value) if err == OK else 0.8
+	var is_fullscreen:bool = cfg.get_value("video", "fullscreen", fullscreen.button_pressed) if err == OK else true
 	
-	volume.set_value_no_signal(vol)
-	fullscreen.set_pressed_no_signal(is_fullscreen)
-	apply_wo_saving(vol, is_fullscreen)
+	volume.set_value_no_signal(vol) 
+	fullscreen.set_pressed_no_signal(is_fullscreen) 
+	apply_wo_saving(vol, is_fullscreen) 
 	
 func apply_wo_saving(vol:float, fullscreen:bool):
 	var bus_idx := AudioServer.get_bus_index("Master")

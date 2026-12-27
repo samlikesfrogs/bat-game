@@ -35,7 +35,6 @@ func HandleInput(_event:InputEvent)  -> State:
 				return null
 			else:
 				if player.ammo > 0 and player.fire_timer<=0.0:
-					print("not waiting...")
 					return attack
 		elif _event.is_action_pressed("dash"):
 			return dash

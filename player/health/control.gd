@@ -30,7 +30,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			for button in container.get_children():
 				if button.button_pressed == true:
 					focus = button
-					print(focus)
 			if event.button_index == JOY_BUTTON_RIGHT_SHOULDER:
 				move_to_slot(focus.get_node(focus.focus_neighbor_bottom))
 			elif event.button_index == JOY_BUTTON_LEFT_SHOULDER:

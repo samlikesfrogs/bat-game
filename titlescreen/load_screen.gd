@@ -8,7 +8,6 @@ const START_LEVEL:String = "res://rooms/room scenes/room_farm.tscn"
 func _ready() -> void:
 	PlayerManager.set_as_parent(self)
 	get_tree().paused = true
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	DifferentName.visible = false
 	if SaveManager.get_save_file() == null:
 		continue_button.disabled = true
