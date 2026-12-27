@@ -29,16 +29,19 @@ func Process(_delta:float)  -> State:
 	
 	
 func HandleInput(_event:InputEvent)  -> State:
-	if _event.is_action_pressed("attack"):
-		if player.ammo > 0 and player.fire_timer<=0.0:
-			if get_tree().current_scene.scene_file_path=="res://rooms/room_scenes/room_town.tscn" or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
+	if not PlayerManager.waiting:
+		if _event.is_action_pressed("attack"):
+			print(get_tree().current_scene.scene_file_path=="res://rooms/room_scenes/room_town.tscn", "vs ", get_tree().current_scene.scene_file_path)
+			if get_tree().current_scene.scene_file_path=="res://rooms/room scenes/room_town.tscn" or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
 				return null
 			else:
-				return attack
-	elif _event.is_action_pressed("dash"):
-		return dash
-	if _event.is_action_pressed("interact"):
-		PlayerManager.interact_pressed.emit()
+				if player.ammo > 0 and player.fire_timer<=0.0:
+					print("not waiting...")
+					return attack
+		elif _event.is_action_pressed("dash"):
+			return dash
+		if _event.is_action_pressed("interact"):
+			PlayerManager.interact_pressed.emit()
 	return null
 
 #this right here is absolute bullshit

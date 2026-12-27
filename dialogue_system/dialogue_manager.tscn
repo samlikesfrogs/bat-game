@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://td35nwle7fa6" path="res://aart/UI/Theme Wood/quaver.ttf" id="3_swhvo"]
 [ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="4_tlm0e"]
 [ext_resource type="Script" uid="uid://c0hn4aoxrqql2" path="res://dialogue_system/dialogue_portrait.gd" id="5_3rj38"]
-[ext_resource type="Texture2D" uid="uid://d1u3ot0n2wq7x" path="res://aart/fox_portrait-sheet2.png" id="5_mafla"]
+[ext_resource type="Texture2D" uid="uid://cpl1ejcftv1d8" path="res://aart/sue_portrait-sheet.png" id="5_mafla"]
 [ext_resource type="AudioStream" uid="uid://w4sl2flmkdlm" path="res://sound/voice_blip.wav" id="5_yipp8"]
 [ext_resource type="Theme" uid="uid://bvait1tcdvu8d" path="res://button_theme.tres" id="7_olxfh"]
 

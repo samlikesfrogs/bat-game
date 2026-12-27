@@ -5,7 +5,8 @@ extends Node
 var player:Player
 var player_in_scene:bool = false
 var using_controller: bool = false
-var connected_joypads = []
+var connected_joypads:Array = []
+var waiting:bool = false
 
 signal interact_pressed
 

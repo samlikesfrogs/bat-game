@@ -33,6 +33,7 @@ func update_map_limits(limits:Array[Vector2]) -> void:
 func load_level(level_path, _target_transition_area:String, _position_offset:Vector2, _go_back_called:bool, room_id := -1, trans_dir := -1, from_dir := -1):
 	prev_id = current_id
 	current_id = room_id if room_id != -1 else id
+	PlayerManager.waiting = true
 	
 	if room_id >= 1:
 		var new_coord := Vector2i.ZERO
@@ -47,6 +48,8 @@ func load_level(level_path, _target_transition_area:String, _position_offset:Vec
 	room_load_start.emit()
 	await get_tree().process_frame
 	get_tree().change_scene_to_file(level_path)
+	for bullet in get_tree().get_nodes_in_group("bullets"):
+		bullet.queue_free()
 	get_tree().paused =false
 	DifferentName.hide_game_over()
 	await get_tree().process_frame
@@ -77,6 +80,9 @@ func load_level(level_path, _target_transition_area:String, _position_offset:Vec
 	room_load_end.emit()
 	await get_tree().process_frame
 	await SceneTransUi.fade_out()
+	await get_tree().create_timer(2.0).timeout
+	await get_tree().process_frame
+	PlayerManager.waiting = false
 
 func go_back(_target_transition_area:String, _position_offset:Vector2):
 	var _temp_trans = _target_transition_area

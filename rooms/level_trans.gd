@@ -192,6 +192,8 @@ func get_room_door(scene_path:String, check_side:SIDE)->bool:
 	return false
 	
 func on_player_entered(_player:Node2D):
+
+	PlayerManager.waiting = true
 	if RoomManager.current_id != -1:
 		if "id" in RoomManager.room_transitions[RoomManager.current_id][side]:
 			var id = RoomManager.room_transitions[RoomManager.current_id][side]["id"]
