@@ -8,7 +8,7 @@ var using_controller: bool = false
 var connected_joypads:Array = []
 var waiting:bool = false
 
-signal interact_pressed
+@warning_ignore("unused_signal") signal interact_pressed
 
 func _ready() -> void:
 	connected_joypads = Input.get_connected_joypads()
