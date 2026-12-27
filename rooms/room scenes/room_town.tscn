@@ -25,7 +25,6 @@
 [ext_resource type="Texture2D" uid="uid://beokkydv24saw" path="res://aart/decorations/Premade structures.png" id="20_w7ojt"]
 [ext_resource type="PackedScene" uid="uid://6k6daqrhuk6m" path="res://NPC/npc.tscn" id="24_uln2v"]
 [ext_resource type="Resource" uid="uid://cpknr62xo16sc" path="res://NPC/resources/sue.tres" id="25_6o2fu"]
-[ext_resource type="PackedScene" uid="uid://cmmfq6oav17yt" path="res://NPC/npc_behaviour_wander.tscn" id="26_wj1e8"]
 [ext_resource type="Resource" uid="uid://bbv4usfv70qf4" path="res://NPC/resources/npc2.tres" id="27_cmk71"]
 [ext_resource type="PackedScene" uid="uid://cwup48cavkhbv" path="res://NPC/npc_behaviour_path.tscn" id="27_wj1e8"]
 [ext_resource type="PackedScene" uid="uid://b27kijak44cft" path="res://NPC/patrol_path.tscn" id="28_cmk71"]
@@ -10584,12 +10583,8 @@ text = "this is so sad..."
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="NPC2" parent="." unique_id=1609385138 instance=ExtResource("24_uln2v")]
-visible = false
 position = Vector2(210, 123)
 npc_resource = ExtResource("27_cmk71")
-
-[node name="NPC_behaviour_wander" parent="NPC2" unique_id=247968948 instance=ExtResource("26_wj1e8")]
-visible = false
 
 [node name="DialogueInteract" parent="NPC2" unique_id=112690718 instance=ExtResource("28_exl0l")]
 
