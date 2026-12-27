@@ -2,14 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://cpl1ejcftv1d8" path="res://aart/sue_portrait-sheet.png" id="1_hepjp"]
 [ext_resource type="Script" uid="uid://b43q10iiaumtu" path="res://NPC/npc_resource.gd" id="1_ud8v5"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ud8v5"]
-load_path = "res://.godot/imported/npc1.png-61065df18dd6464bf3dea99eb8b9e746.ctex"
+[ext_resource type="Texture2D" uid="uid://cki7npdbxadub" path="res://aart/sue_idle.png" id="3_4eyfd"]
 
 [resource]
 script = ExtResource("1_ud8v5")
 npc_name = "Sue"
-sprite = SubResource("CompressedTexture2D_ud8v5")
+sprite = ExtResource("3_4eyfd")
 portrait = ExtResource("1_hepjp")
 dialog_audio_pitch = 1.5
 metadata/_custom_type_script = "uid://b43q10iiaumtu"

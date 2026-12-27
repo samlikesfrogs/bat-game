@@ -10584,6 +10584,7 @@ text = "this is so sad..."
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="NPC2" parent="." unique_id=1609385138 instance=ExtResource("24_uln2v")]
+visible = false
 position = Vector2(210, 123)
 npc_resource = ExtResource("27_cmk71")
 

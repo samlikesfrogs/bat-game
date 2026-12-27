@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://6k6daqrhuk6m"]
 
 [ext_resource type="Script" uid="uid://bjkqigvwce7xd" path="res://NPC/npc.gd" id="1_3etx6"]
+[ext_resource type="Texture2D" uid="uid://cki7npdbxadub" path="res://aart/sue_idle.png" id="2_3etx6"]
 [ext_resource type="Texture2D" uid="uid://dhwlyfc3abj40" path="res://aart/fox sprites/shadow.png" id="3_6swda"]
 
 [sub_resource type="Animation" id="Animation_3etx6"]
@@ -45,7 +46,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0]
+"values": [2]
 }
 
 [sub_resource type="Animation" id="Animation_rovd1"]
@@ -60,7 +61,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0]
+"values": [2]
 }
 
 [sub_resource type="Animation" id="Animation_u08xh"]
@@ -72,10 +73,10 @@ tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0, 0]
+"values": [0]
 }
 
 [sub_resource type="Animation" id="Animation_m2dqh"]
@@ -90,11 +91,23 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0]
+"values": [2]
 }
 
 [sub_resource type="Animation" id="Animation_bey1f"]
 resource_name = "walk_up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hhshi"]
 _data = {
@@ -119,7 +132,9 @@ collision_mask = 16
 script = ExtResource("1_3etx6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=968762307]
+texture = ExtResource("2_3etx6")
 offset = Vector2(0, -8)
+hframes = 3
 
 [node name="shadow" type="Sprite2D" parent="Sprite2D" unique_id=668368070]
 modulate = Color(0, 0, 0, 1)
