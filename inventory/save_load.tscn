@@ -194,5 +194,5 @@ are unfought enemies!"
 
 [connection signal="pressed" from="GridContainer/Save" to="." method="_on_save_pressed"]
 [connection signal="pressed" from="GridContainer/Load" to="." method="_on_load_pressed"]
-[connection signal="pressed" from="GridContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="GridContainer/Options" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="GridContainer/Options" to="." method="_on_options_pressed"]

@@ -58,3 +58,9 @@ func _on_load_pressed() -> void:
 		
 func _on_focus_entered():
 	sfx_hover.play()
+
+
+func _on_options_pressed() -> void:
+	var options = load("res://options.tscn").instantiate()
+	#options.closed.connect(hide_options)
+	add_child(options)

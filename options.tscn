@@ -3,11 +3,17 @@
 [ext_resource type="Script" uid="uid://c80c0wpk34w81" path="res://options.gd" id="1_5v8ap"]
 [ext_resource type="Texture2D" uid="uid://vq70yvq8nmd8" path="res://aart/UI/Theme Wood/nine_path_panel_3.png" id="2_kls10"]
 [ext_resource type="Texture2D" uid="uid://djdv6yfew4axk" path="res://aart/UI/Theme Wood/h_slidder_grabber.png" id="3_0kfld"]
+[ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="3_8bfjn"]
 [ext_resource type="Texture2D" uid="uid://djy5wxlnde68p" path="res://aart/UI/Theme Wood/h_slidder_grabber_hover.png" id="4_w5qgn"]
 [ext_resource type="Texture2D" uid="uid://fgsmhfltpb4u" path="res://aart/UI/Theme Wood/h_slidder_grabber_disabled.png" id="5_vmi34"]
 [ext_resource type="Texture2D" uid="uid://cw25yq60kb7kt" path="res://aart/UI/Theme Wood/slider_progress.png" id="6_o5iem"]
 [ext_resource type="Texture2D" uid="uid://c46fmf10308vp" path="res://aart/UI/Theme Wood/slider_progress_hover.png" id="7_0kfld"]
 [ext_resource type="Script" uid="uid://clb810i740jej" path="res://h_slider.gd" id="8_w5qgn"]
+[ext_resource type="Texture2D" uid="uid://dww45bcutqx8t" path="res://aart/UI/Theme Wood/button_checked.png" id="10_b5xj6"]
+[ext_resource type="Texture2D" uid="uid://cw6y76w1x6qna" path="res://aart/UI/Theme Wood/button_unchecked.png" id="11_hwfyw"]
+[ext_resource type="Texture2D" uid="uid://wuywlhvk2a5l" path="res://aart/UI/Theme Wood/button_checked_disabled.png" id="12_r1yhy"]
+[ext_resource type="Texture2D" uid="uid://dc52ke5msh5d3" path="res://aart/UI/Theme Wood/button_unchecked_disabled.png" id="13_ew8p8"]
+[ext_resource type="Theme" uid="uid://bvait1tcdvu8d" path="res://button_theme.tres" id="14_yow6a"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_se8ut"]
 texture = ExtResource("2_kls10")
@@ -23,6 +29,7 @@ texture_margin_bottom = 8.0
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v7niv"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=824341683]
+layer = 3
 script = ExtResource("1_5v8ap")
 
 [node name="Control" type="Control" parent="." unique_id=614925419]
@@ -40,9 +47,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -24.5
+offset_left = -30.0
 offset_top = -55.5
-offset_right = 24.5
+offset_right = 29.0
 offset_bottom = 55.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -60,6 +67,14 @@ theme_override_constants/margin_bottom = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MarginContainer" unique_id=1923821812]
 layout_mode = 2
 
+[node name="Label" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1548418496]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3372549, 0.039215688, 0.15686275, 1)
+theme_override_fonts/font = ExtResource("3_8bfjn")
+theme_override_font_sizes/font_size = 8
+text = "volume"
+horizontal_alignment = 1
+
 [node name="TextureProgressBar" type="TextureProgressBar" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=166113919]
 layout_mode = 2
 size_flags_vertical = 4
@@ -76,9 +91,10 @@ texture_progress = ExtResource("7_0kfld")
 [node name="HSlider" type="HSlider" parent="Control/PanelContainer/MarginContainer/VBoxContainer/TextureProgressBar" unique_id=1723118776]
 custom_minimum_size = Vector2(45, 0)
 layout_mode = 0
-offset_top = 3.0
-offset_right = 45.0
-offset_bottom = 14.0
+offset_left = -3.0
+offset_top = 2.5
+offset_right = 42.0
+offset_bottom = 13.5
 theme_override_icons/grabber = ExtResource("3_0kfld")
 theme_override_icons/grabber_highlight = ExtResource("4_w5qgn")
 theme_override_icons/grabber_disabled = ExtResource("5_vmi34")
@@ -87,14 +103,25 @@ theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_wqxq1")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_v7niv")
 max_value = 1.0
 step = 0.01
+ticks_on_borders = true
 script = ExtResource("8_w5qgn")
+
+[node name="Label2" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1699380368]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3372549, 0.039215688, 0.15686275, 1)
+theme_override_fonts/font = ExtResource("3_8bfjn")
+theme_override_font_sizes/font_size = 8
+text = "fullscreen"
+horizontal_alignment = 1
 
 [node name="CheckButton" type="CheckButton" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=2096659251]
 layout_mode = 2
-
-[node name="CheckButton2" type="CheckButton" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=211716439]
-layout_mode = 2
+theme_override_icons/checked = ExtResource("10_b5xj6")
+theme_override_icons/unchecked = ExtResource("11_hwfyw")
+theme_override_icons/checked_disabled = ExtResource("12_r1yhy")
+theme_override_icons/unchecked_disabled = ExtResource("13_ew8p8")
 
 [node name="Button" type="Button" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=484057375]
 layout_mode = 2
+theme = ExtResource("14_yow6a")
 text = "back"
