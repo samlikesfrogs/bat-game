@@ -8,6 +8,7 @@ const START_LEVEL:String = "res://rooms/room scenes/room_farm.tscn"
 func _ready() -> void:
 	PlayerManager.set_as_parent(self)
 	get_tree().paused = true
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	DifferentName.visible = false
 	if SaveManager.get_save_file() == null:
 		continue_button.disabled = true
@@ -90,9 +91,14 @@ func continue_game():
 
 func show_options():
 	options_button.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	print("options pressed")
 	$sfx_click.play()
+	var options = load("res://options.tscn").instantiate()
+	options.closed.connect(hide_options)
+	add_child(options)
 
+func hide_options():
+	options_button.mouse_filter=Control.MOUSE_FILTER_PASS
+	
 func quit_game():
 	$Control.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	get_tree().quit()
