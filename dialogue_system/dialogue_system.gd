@@ -98,6 +98,7 @@ func on_timer_timeout():
 	
 func set_dialogue_text(data:DialogueText):
 	content.text = data.text
+	choices.visible = false
 	name_label.text = data.npc_data.npc_name
 	if data.npc_data.portrait:
 		portrait_sprite.texture = data.npc_data.portrait 
@@ -119,6 +120,8 @@ func set_dialogue_choice(data:DialogueChoice):
 		new_choice.pressed.connect(dialogue_choice_made.bind(data.dialogue_branches[i]))
 		new_choice.theme = load("res://button_theme.tres")
 		choices.add_child(new_choice)
+	if Engine.is_editor_hint():
+		return
 	await get_tree().process_frame
 	choices.get_child(0).grab_focus()
 

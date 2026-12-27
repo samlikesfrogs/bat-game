@@ -10530,6 +10530,7 @@ npc_resource = ExtResource("25_6o2fu")
 
 [node name="npc_behaviour_path" parent="NPC" unique_id=2181873 instance=ExtResource("27_wj1e8")]
 process_mode = 1
+visible = false
 
 [node name="PatrolPath" parent="NPC/npc_behaviour_path" unique_id=1389690436 instance=ExtResource("28_cmk71")]
 
@@ -10587,10 +10588,12 @@ position = Vector2(210, 123)
 npc_resource = ExtResource("27_cmk71")
 
 [node name="NPC_behaviour_wander" parent="NPC2" unique_id=247968948 instance=ExtResource("26_wj1e8")]
+visible = false
 
 [node name="DialogueInteract" parent="NPC2" unique_id=112690718 instance=ExtResource("28_exl0l")]
 
 [node name="DialogueText" type="Node" parent="NPC2/DialogueInteract" unique_id=346642639]
 script = ExtResource("29_exl0l")
 text = "hello. "
+npc_data = ExtResource("27_cmk71")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
