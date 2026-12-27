@@ -123,6 +123,7 @@ func set_dialogue_choice(data:DialogueChoice):
 	if Engine.is_editor_hint():
 		return
 	await get_tree().process_frame
+	await get_tree().process_frame
 	choices.get_child(0).grab_focus()
 
 func dialogue_choice_made(data:DialogueBranch):
