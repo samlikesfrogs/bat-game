@@ -32,7 +32,7 @@ func _ready() -> void:
 	timer.timeout.connect(on_timer_timeout)
 	hide_dialogue()
 	
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if is_active == false:
 		return
 	if event.is_action_pressed("interact") or event.is_action_pressed("attack") or event.is_action_pressed("ui_accept"):
