@@ -61,6 +61,8 @@ func _on_focus_entered():
 
 
 func _on_options_pressed() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
 	var options = load("res://options.tscn").instantiate()
 	#options.closed.connect(hide_options)
 	add_child(options)

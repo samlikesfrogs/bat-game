@@ -2,6 +2,7 @@ extends CanvasLayer
 
 
 signal closed
+signal settings_loaded
 
 const SETTINGS_PATH := "user://settings.cfg"
 
@@ -13,6 +14,7 @@ func _ready() -> void:
 	volume.value_changed.connect(on_volume_changed)
 	fullscreen.toggled.connect(on_fullscreen_toggled)
 	back.pressed.connect(on_back_pressed)
+	$Control/PanelContainer.reset_size()
 	load_settings()
 	
 func on_volume_changed(value:float):
@@ -25,7 +27,7 @@ func on_volume_changed(value:float):
 	save_settings()
 	
 func on_fullscreen_toggled(enabled:bool):
-	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if enabled else DisplayServer.WINDOW_MODE_WINDOWED
+	var mode := DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if enabled else DisplayServer.WINDOW_MODE_WINDOWED
 	DisplayServer.window_set_mode(mode)
 	save_settings()
 	
@@ -48,12 +50,16 @@ func load_settings():
 	volume.set_value_no_signal(vol) 
 	fullscreen.set_pressed_no_signal(is_fullscreen) 
 	apply_wo_saving(vol, is_fullscreen) 
+	settings_loaded.emit()
 	
-func apply_wo_saving(vol:float, fullscreen:bool):
+func apply_wo_saving(vol:float, is_fullscreen:bool):
 	var bus_idx := AudioServer.get_bus_index("Master")
 	if vol <= 0.001:
 		AudioServer.set_bus_mute(bus_idx, true)
 	else:
 		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(vol))
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
+	var target = DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if is_fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
+	if DisplayServer.window_get_mode() != target:
+		print("Current mode: ", DisplayServer.window_get_mode(), " | Target: ", target, " | is_fullscreen: ", is_fullscreen)
+		DisplayServer.window_set_mode(target)
 	

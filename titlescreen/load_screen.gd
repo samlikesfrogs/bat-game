@@ -93,6 +93,8 @@ func show_options():
 	$sfx_click.play()
 	var options = load("res://options.tscn").instantiate()
 	options.closed.connect(hide_options)
+	await get_tree().process_frame
+	await get_tree().process_frame
 	add_child(options)
 
 func hide_options():

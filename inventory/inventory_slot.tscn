@@ -13,10 +13,10 @@ texture = ExtResource("2_75pi0")
 texture = ExtResource("5_rhcms")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_26s8d"]
-texture = ExtResource("5_ry1ev")
+texture = ExtResource("2_75pi0")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_05kf6"]
-texture = ExtResource("5_ry1ev")
+texture = ExtResource("2_75pi0")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xcnuv"]
 texture = ExtResource("2_75pi0")

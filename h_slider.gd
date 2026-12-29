@@ -3,6 +3,7 @@ extends HSlider
 @onready var texture_progress_bar: TextureProgressBar = $".."
 
 func _ready() -> void:
+	await $"../../../../../..".settings_loaded
 	texture_progress_bar.min_value=min_value
 	texture_progress_bar.max_value=max_value
 	texture_progress_bar.value = value
