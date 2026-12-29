@@ -44,6 +44,7 @@ func add_item(item):
 		await get_tree().process_frame
 		get_tree().root.add_child(audio)
 		audio.stream = preload("res://sound/Cozy SFX Volume 1/UI/ITEM_PICKUP_3.wav")
+		audio.bus = "SFX"
 		audio.play()
 	for i in range(inventory.size()):
 		if inventory[i]!=null:

@@ -58,6 +58,7 @@ shape = SubResource("CapsuleShape2D_wqxq1")
 y_sort_enabled = true
 stream = ExtResource("5_w2xys")
 volume_db = 4.0
+bus = &"SFX"
 
 [node name="shadow" type="Sprite2D" parent="." unique_id=1249256081]
 modulate = Color(0, 0, 0, 1)

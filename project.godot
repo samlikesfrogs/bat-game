@@ -15,10 +15,6 @@ run/main_scene="uid://d04doy62kl4sb"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
-[audio]
-
-buses/default_bus_layout=""
-
 [autoload]
 
 InventoryManager="*uid://c6wldcsxte2qv"

@@ -156,8 +156,8 @@ collision_layer = 0
 collision_mask = 256
 monitorable = false
 script = ExtResource("3_0qjqd")
-damage = 1
 go_through = null
+damage = 1
 
 [node name="HurtBox2" type="CollisionShape2D" parent="HurtBox" unique_id=2112991129]
 position = Vector2(0, -3)
@@ -178,3 +178,4 @@ offset = Vector2(0, -9)
 stream = ExtResource("5_ynyjt")
 volume_db = -10.0
 pitch_scale = 3.0
+bus = &"SFX"

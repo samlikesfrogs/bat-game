@@ -238,9 +238,11 @@ frame_progress = 0.3608654
 process_mode = 3
 stream = ExtResource("11_hg1ua")
 volume_db = 4.0
+bus = &"SFX"
 playback_type = 1
 
 [node name="sfx_hover" type="AudioStreamPlayer2D" parent="." unique_id=1287585037]
 process_mode = 3
 stream = ExtResource("12_gp6q8")
 volume_db = -4.0
+bus = &"SFX"

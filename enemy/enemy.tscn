@@ -747,6 +747,7 @@ next_state = NodePath("../idle2")
 stream = ExtResource("13_34gv7")
 volume_db = -10.0
 pitch_scale = 0.79
+bus = &"SFX"
 
 [node name="idle2" type="Node" parent="EnemyStateMachine" unique_id=1690054435 node_paths=PackedStringArray("next_state")]
 script = ExtResource("6_5ffra")
@@ -760,6 +761,7 @@ next_state = NodePath("../chase")
 stream = ExtResource("14_rovcg")
 volume_db = -13.0
 pitch_scale = 2.0
+bus = &"SFX"
 
 [node name="destroy" type="Node" parent="EnemyStateMachine" unique_id=454031519]
 script = ExtResource("11_6yflr")
@@ -768,6 +770,7 @@ script = ExtResource("11_6yflr")
 stream = ExtResource("16_n2hyd")
 volume_db = -9.0
 pitch_scale = 2.0
+bus = &"SFX"
 
 [node name="chase" type="Node" parent="EnemyStateMachine" unique_id=410512597 node_paths=PackedStringArray("next_state")]
 script = ExtResource("7_5ffra")
@@ -777,6 +780,7 @@ next_state = NodePath("../goin")
 stream = ExtResource("19_pg32h")
 volume_db = -1.5
 pitch_scale = 1.8
+bus = &"SFX"
 
 [node name="attack" type="Node" parent="EnemyStateMachine" unique_id=721569554 node_paths=PackedStringArray("next_state")]
 script = ExtResource("22_nfy00")
@@ -786,6 +790,7 @@ next_state = NodePath("../chase")
 stream = ExtResource("13_34gv7")
 volume_db = -8.0
 pitch_scale = 0.79
+bus = &"SFX"
 
 [node name="goin" type="Node" parent="EnemyStateMachine" unique_id=1380778986 node_paths=PackedStringArray("next_state")]
 script = ExtResource("13_tbw0t")

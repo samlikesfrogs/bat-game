@@ -1,6 +1,6 @@
 extends HSlider
 
-@onready var texture_progress_bar: TextureProgressBar = $".."
+@onready var texture_progress_bar: TextureProgressBar = self.get_parent()
 
 func _ready() -> void:
 	await $"../../../../../..".settings_loaded

@@ -12,6 +12,7 @@ func _ready() -> void:
 	for i in music_players_count:
 		var music_player = AudioStreamPlayer.new()
 		add_child(music_player)
+		music_player.bus = "Music"
 		music_player.volume_db = -40.0
 		music_players.append(music_player)
 
