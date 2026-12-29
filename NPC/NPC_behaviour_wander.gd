@@ -23,10 +23,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	if abs(global_position.distance_to(og_pos)) > wander_range*16.0:
-		npc.velocity *= -1
-		npc.direction *= -1
-		npc.update_direction(global_position *npc.direction)
 
 func start():
 	if npc.do_behaviour == false:
@@ -39,6 +35,12 @@ func start():
 		return
 	npc.state = "walk"
 	var _dir:Vector2 = DIRECTIONS[randi_range(0,3)]
+	if abs(global_position.distance_to(og_pos)) > wander_range*16.0:
+		var dir_to_area:Vector2 = global_position.direction_to(og_pos)
+		var best_directions:Array[float]
+		for direction in DIRECTIONS:
+			best_directions.append(direction.dot(dir_to_area))
+		_dir = DIRECTIONS[best_directions.find(best_directions.max())]
 	npc.direction=_dir
 	npc.velocity = wander_speed * _dir
 	npc.update_direction(global_position*_dir)
