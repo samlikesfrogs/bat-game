@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://dxrxealopbm5w"]
+
+[ext_resource type="Texture2D" uid="uid://10e6imaix2jc" path="res://aart/nine_path_panel_hovered.png" id="1_cm5sj"]
+
+[resource]
+texture = ExtResource("1_cm5sj")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
