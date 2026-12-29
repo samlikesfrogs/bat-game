@@ -6,14 +6,16 @@ signal settings_loaded
 
 const SETTINGS_PATH := "user://settings.cfg"
 
-@onready var master_volume: HSlider = $Control/PanelContainer/MarginContainer/VBoxContainer/TextureProgressBar/HSlider
-@onready var sfx_volume: HSlider = $Control/PanelContainer/MarginContainer/VBoxContainer/TextureProgressBar2/HSlider
-@onready var fullscreen: CheckButton = $Control/PanelContainer/MarginContainer/VBoxContainer/CheckButton
-@onready var back: Button = $Control/PanelContainer/MarginContainer/VBoxContainer/Button
+@onready var master_volume: HSlider = $Control/PanelContainer/MarginContainer/GridContainer/TextureProgressBar/HSlider
+@onready var sfx_volume: HSlider = $Control/PanelContainer/MarginContainer/GridContainer/TextureProgressBar2/HSlider
+@onready var music_volume: HSlider = $Control/PanelContainer/MarginContainer/GridContainer/TextureProgressBar3/HSlider
+@onready var fullscreen: CheckButton = $Control/PanelContainer/MarginContainer/GridContainer/CheckButton
+@onready var back: Button = $Control/PanelContainer/MarginContainer/GridContainer/Button
 
 func _ready() -> void:
 	master_volume.value_changed.connect(on_volume_changed.bind("Master", true))
 	sfx_volume.value_changed.connect(on_volume_changed.bind("SFX", true))
+	music_volume.value_changed.connect(on_volume_changed.bind("Music", true))
 	fullscreen.toggled.connect(on_fullscreen_toggled)
 	back.pressed.connect(on_back_pressed)
 	load_settings()
@@ -41,6 +43,7 @@ func save_settings():
 	var cfg := ConfigFile.new()
 	cfg.set_value("audio", "master_volume", master_volume.value)
 	cfg.set_value("audio", "SFX_volume", sfx_volume.value)
+	cfg.set_value("audio", "Music_volume", music_volume.value)
 	cfg.set_value("video", "fullscreen", fullscreen.button_pressed)
 	cfg.save(SETTINGS_PATH)
 	
@@ -49,17 +52,20 @@ func load_settings():
 	var err := cfg.load(SETTINGS_PATH)
 	var vol: float = cfg.get_value("audio", "master_volume", master_volume.value) if err == OK else 0.8
 	var sfx_vol: float = cfg.get_value("audio", "sfx_volume", sfx_volume.value) if err == OK else 0.8
+	var music_vol: float = cfg.get_value("audio", "music_volume", music_volume.value) if err == OK else 0.8
 	var is_fullscreen:bool = cfg.get_value("video", "fullscreen", fullscreen.button_pressed) if err == OK else true
 	
 	master_volume.set_value_no_signal(vol) 
 	sfx_volume.set_value_no_signal(sfx_vol) 
+	music_volume.set_value_no_signal(music_vol)
 	fullscreen.set_pressed_no_signal(is_fullscreen) 
-	apply_wo_saving(sfx_vol, vol, is_fullscreen) 
+	apply_wo_saving(music_vol, sfx_vol, vol, is_fullscreen) 
 	settings_loaded.emit()
 	
-func apply_wo_saving(sfx_vol:float, vol:float, is_fullscreen:bool):
+func apply_wo_saving(music_vol:float, sfx_vol:float, vol:float, is_fullscreen:bool):
 	on_volume_changed( sfx_vol, "SFX", false)
 	on_volume_changed(vol, "Master", false)
+	on_volume_changed(music_vol, "SFX", false)
 	var target = DisplayServer.WINDOW_MODE_FULLSCREEN if is_fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
 	if DisplayServer.window_get_mode() != target:
 		DisplayServer.window_set_mode(target)
