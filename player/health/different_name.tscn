@@ -20,21 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://mykpf7rqbqv2" path="res://aart/hoe_hober.png" id="17_1nx2n"]
 [ext_resource type="Texture2D" uid="uid://b1hnxeirjvoxv" path="res://aart/pickaxe_hover.png" id="19_arhf0"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ydt1a"]
-texture = ExtResource("4_uvawp")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vhlj3"]
-texture = ExtResource("5_1kiys")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5pbxq"]
-texture = ExtResource("5_1kiys")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ynp7w"]
-texture = ExtResource("6_h7hnc")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjyqx"]
-texture = ExtResource("6_h7hnc")
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7jgn8"]
 texture = ExtResource("11_jjyqx")
 
@@ -74,6 +59,21 @@ expand_margin_left = 1.0
 expand_margin_top = 1.0
 expand_margin_right = 1.0
 expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ydt1a"]
+texture = ExtResource("4_uvawp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vhlj3"]
+texture = ExtResource("5_1kiys")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5pbxq"]
+texture = ExtResource("5_1kiys")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ynp7w"]
+texture = ExtResource("6_h7hnc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjyqx"]
+texture = ExtResource("6_h7hnc")
 
 [node name="Control" type="CanvasLayer" unique_id=769851107]
 script = ExtResource("1_ywbvf")
@@ -118,113 +118,6 @@ layout_mode = 2
 
 [node name="heart_ui10" parent="HFlowContainer" unique_id=774990733 instance=ExtResource("2_772x5")]
 layout_mode = 2
-
-[node name="gameover" type="Control" parent="." unique_id=1926836495]
-process_mode = 3
-modulate = Color(1, 1, 1, 0)
-custom_maximum_size = Vector2(960, 540)
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("3_uvawp")
-
-[node name="Label" type="Label" parent="gameover" unique_id=581606196]
-process_mode = 3
-z_index = 100
-custom_maximum_size = Vector2(88, 16)
-layout_mode = 0
-offset_left = 112.0
-offset_top = 50.0
-offset_right = 200.0
-offset_bottom = 66.0
-theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_fonts/font = ExtResource("3_a8rms")
-theme_override_font_sizes/font_size = 16
-text = "GAME OVER"
-
-[node name="ColorRect3" type="ColorRect" parent="gameover" unique_id=1070009127]
-process_mode = 3
-custom_maximum_size = Vector2(960, 540)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.17254902, 0, 0, 0.7764706)
-
-[node name="continue" type="Button" parent="gameover" unique_id=1567162381]
-process_mode = 3
-custom_maximum_size = Vector2(132, 32)
-layout_mode = 0
-offset_left = 120.0
-offset_top = 85.0
-offset_right = 252.0
-offset_bottom = 117.0
-scale = Vector2(0.5, 0.5)
-theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_colors/font_pressed_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_fonts/font = ExtResource("3_a8rms")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxTexture_ydt1a")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_vhlj3")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_5pbxq")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ynp7w")
-theme_override_styles/focus = SubResource("StyleBoxTexture_jjyqx")
-text = "continue"
-
-[node name="title" type="Button" parent="gameover" unique_id=1430314548]
-process_mode = 3
-custom_maximum_size = Vector2(132, 32)
-layout_mode = 0
-offset_left = 120.0
-offset_top = 104.0
-offset_right = 252.0
-offset_bottom = 136.0
-scale = Vector2(0.5, 0.5)
-theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_colors/font_pressed_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_fonts/font = ExtResource("3_a8rms")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxTexture_ydt1a")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_vhlj3")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_5pbxq")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ynp7w")
-theme_override_styles/focus = SubResource("StyleBoxTexture_jjyqx")
-text = "back to title"
-
-[node name="ColorRect" type="ColorRect" parent="gameover" unique_id=603764568]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -9.0
-offset_right = -20.0
-offset_bottom = -9.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 0)
-
-[node name="sfx_click" type="AudioStreamPlayer2D" parent="gameover" unique_id=490681813]
-process_mode = 3
-stream = ExtResource("8_h7hnc")
-volume_db = 4.0
-playback_type = 1
-
-[node name="sfx_hover" type="AudioStreamPlayer2D" parent="gameover" unique_id=38340811]
-process_mode = 3
-stream = ExtResource("9_ydt1a")
-volume_db = -4.0
 
 [node name="toolbar" type="Control" parent="." unique_id=1682692711]
 custom_maximum_size = Vector2(128, 28)
@@ -302,3 +195,131 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_h48sp")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_1nx2n")
 toggle_mode = true
 button_mask = 0
+
+[node name="gameover" type="Control" parent="." unique_id=1926836495]
+process_mode = 3
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(960, 540)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_uvawp")
+
+[node name="Label" type="Label" parent="gameover" unique_id=581606196]
+process_mode = 3
+z_index = 100
+custom_maximum_size = Vector2(88, 16)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -32.0
+offset_right = 44.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_fonts/font = ExtResource("3_a8rms")
+theme_override_font_sizes/font_size = 16
+text = "GAME OVER"
+
+[node name="ColorRect3" type="ColorRect" parent="gameover" unique_id=1070009127]
+process_mode = 3
+custom_minimum_size = Vector2(960, 540)
+custom_maximum_size = Vector2(960, 540)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.17254902, 0, 0, 0.7764706)
+
+[node name="continue" type="Button" parent="gameover" unique_id=1567162381]
+process_mode = 3
+custom_maximum_size = Vector2(132, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.0
+offset_top = -4.0
+offset_right = 99.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_pressed_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_fonts/font = ExtResource("3_a8rms")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_ydt1a")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vhlj3")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_5pbxq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ynp7w")
+theme_override_styles/focus = SubResource("StyleBoxTexture_jjyqx")
+text = "continue"
+
+[node name="title" type="Button" parent="gameover" unique_id=1430314548]
+process_mode = 3
+custom_maximum_size = Vector2(132, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.0
+offset_top = 16.0
+offset_right = 99.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_pressed_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_fonts/font = ExtResource("3_a8rms")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_ydt1a")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vhlj3")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_5pbxq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ynp7w")
+theme_override_styles/focus = SubResource("StyleBoxTexture_jjyqx")
+text = "back to title"
+
+[node name="ColorRect" type="ColorRect" parent="gameover" unique_id=603764568]
+custom_maximum_size = Vector2(960, 540)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="sfx_click" type="AudioStreamPlayer2D" parent="gameover" unique_id=490681813]
+process_mode = 3
+stream = ExtResource("8_h7hnc")
+volume_db = 4.0
+playback_type = 1
+
+[node name="sfx_hover" type="AudioStreamPlayer2D" parent="gameover" unique_id=38340811]
+process_mode = 3
+stream = ExtResource("9_ydt1a")
+volume_db = -4.0
