@@ -9,8 +9,8 @@ const FONT = preload("uid://c1tpdh11d0q75")
 const SETTINGS_PATH := "user://settings.cfg"
 const REBINDABLE_ACTIONS := {
 	"Move Up": "up",
-	"Move Down": "down",
 	"Move Left": "left",
+	"Move Down": "down",
 	"Move Right": "right",
 	"Open Inventory": "inventory",
 	"Interact/Speak": "interact",
