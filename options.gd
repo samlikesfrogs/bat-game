@@ -18,22 +18,28 @@ const REBINDABLE_ACTIONS := {
 	"Dash":"dash"
 }
 
+enum DeviceType {KEYBOARD, GAMEPAD}
+
 @onready var rebind_list: VBoxContainer = $Control/PanelContainer2/MarginContainer/RebindList
 @onready var master_volume: HSlider = $Control/PanelContainer/MarginContainer/GridContainer/TextureProgressBar/HSlider
 @onready var sfx_volume: HSlider = $Control/PanelContainer/MarginContainer/GridContainer/TextureProgressBar2/HSlider
 @onready var music_volume: HSlider = $Control/PanelContainer/MarginContainer/GridContainer/TextureProgressBar3/HSlider
 @onready var fullscreen: CheckButton = $Control/PanelContainer/MarginContainer/GridContainer/CheckButton
 @onready var back: Button = $Control/PanelContainer/MarginContainer/GridContainer/Button
-@onready var back2: Button = $Control/PanelContainer2/MarginContainer/RebindList2/Button
+@onready var back2: Button = $Control/PanelContainer2/MarginContainer/HBoxContainer/Button
 @onready var controls: Button = $Control/PanelContainer/MarginContainer/GridContainer/Button2
 @onready var panel1: PanelContainer = $Control/PanelContainer
 @onready var panel2: PanelContainer = $Control/PanelContainer2
+@onready var reset: Button = $Control/PanelContainer2/MarginContainer/HBoxContainer/Button2
 
-
+var default_bindings:Dictionary = {}
+var device_to_remap:DeviceType = DeviceType.KEYBOARD
 var action_to_remap:String = ""
 var active_button:Button = null
 
 func _ready() -> void:
+	cache_default_bindings()
+	reset.pressed.connect(on_reset_pressed)
 	master_volume.value_changed.connect(on_volume_changed.bind("Master", true))
 	sfx_volume.value_changed.connect(on_volume_changed.bind("SFX", true))
 	music_volume.value_changed.connect(on_volume_changed.bind("Music", true))
@@ -44,11 +50,41 @@ func _ready() -> void:
 	load_settings()
 	on_off(panel1, true)
 	build_rebind_rows()
-	
+
+func cache_default_bindings():
+	default_bindings.clear()
+	for action_name in REBINDABLE_ACTIONS.values():
+		var events_copy:Array[InputEvent] = []
+		for event in InputMap.action_get_events(action_name):
+			events_copy.append(event.duplicate())
+		default_bindings[action_name] = events_copy
+		
 func build_rebind_rows():
 	for child in rebind_list.get_children():
 		child.queue_free()
 		
+	var header := HBoxContainer.new()
+	var action_header:= Label.new()
+	action_header.text = "Action"
+	action_header.size_flags_horizontal = Control.SIZE_EXPAND
+	action_header.add_theme_font_override("font", FONT)
+	action_header.add_theme_font_size_override("font_size", 8)
+	var keyboard_header := Label.new()
+	keyboard_header.text = "Keyboard/Mouse"
+	keyboard_header.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	keyboard_header.add_theme_font_override("font", FONT)
+	keyboard_header.add_theme_font_size_override("font_size", 8)
+	var gamepad_header := Label.new()
+	gamepad_header.text = "Gamepad"
+	gamepad_header.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	gamepad_header.add_theme_font_override("font", FONT)
+	gamepad_header.add_theme_font_size_override("font_size", 8)
+	header.add_child(action_header)
+	if PlayerManager.using_controller:
+		header.add_child(gamepad_header)
+	else:
+		header.add_child(keyboard_header)
+	
 	for label_text in REBINDABLE_ACTIONS:
 		var action_name:String = REBINDABLE_ACTIONS[label_text]
 		var row := HBoxContainer.new()
@@ -57,25 +93,47 @@ func build_rebind_rows():
 		label.add_theme_font_override("font", FONT)
 		label.add_theme_font_size_override("font_size", 8)
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var _button = Button.new()
-		_button.text = get_action_key_name(action_name)
-		_button.pressed.connect(start_rebind.bind(action_name, _button))
-		_button.theme = BUTTON_THEME
+		
+		var keyboard_button = Button.new()
+		keyboard_button.text = get_binding_text(action_name, DeviceType.KEYBOARD)
+		keyboard_button.pressed.connect(start_rebind.bind(action_name, DeviceType.KEYBOARD, keyboard_button))
+		keyboard_button.theme = BUTTON_THEME
+		
+		var gamepad_button = Button.new()
+		gamepad_button.text = get_binding_text(action_name, DeviceType.GAMEPAD)
+		gamepad_button.pressed.connect(start_rebind.bind(action_name, DeviceType.GAMEPAD, gamepad_button))
+		gamepad_button.theme = BUTTON_THEME
+		
 		row.add_child(label)
-		row.add_child(_button)
+		if PlayerManager.using_controller:
+			row.add_child(gamepad_button)
+		else:
+			row.add_child(keyboard_button)
 		rebind_list.add_child(row)
 
-func get_action_key_name(action_name:String) -> String:
-	var events := InputMap.action_get_events(action_name)
-	if events.is_empty():
-		return "Unbound"
+func get_binding_text(action_name:String, device:DeviceType) -> String:
+	for event in InputMap.action_get_events(action_name):
+		if is_device_event(event, device):
+			return format_event_name(event)
+	return "unbound"
+			
+func format_event_name(event:InputEvent) -> String:
+	if event is InputEventJoypadMotion:
+		var dir := "+" if event.axis_value > 0 else "-"
+		return "Axis %d (%s)" %[event.axis, dir]
 	else:
-		return events[0].as_text().trim_suffix("- Physical")
+		return event.as_text().trim_suffix(" - Physical")
+		
+func is_device_event(event:InputEvent, device:DeviceType):
+	if device == DeviceType.KEYBOARD:
+		return event is InputEventKey or event is InputEventMouseButton
+	else:
+		return event is InputEventJoypadButton or (event is InputEventJoypadMotion and abs(event.axis_value) > 0.5)
 
-func start_rebind(action_name:String, _button:Button):
+func start_rebind(action_name:String, device:DeviceType, _button:Button):
 	action_to_remap = action_name
 	active_button = _button
-	_button.text = "press any key"
+	_button.text = "press any key" if device == DeviceType.KEYBOARD else "press any button"
 	
 func _input(event: InputEvent) -> void:
 	if action_to_remap == "":
@@ -83,9 +141,16 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion or not event.is_pressed():
 		return
 	#way to cancel??
-	InputMap.action_erase_events(action_to_remap)
+	if not is_device_event(event, device_to_remap):
+		return
+	if event is InputEventJoypadMotion:
+		event = event.duplicate()
+		event.axis_value = sign(event.axis_value)
+	for existing_binding in InputMap.action_get_events(action_to_remap):
+		if is_device_event(existing_binding, device_to_remap):
+			InputMap.action_erase_event(action_to_remap, existing_binding)
 	InputMap.action_add_event(action_to_remap, event)
-	active_button.text = get_action_key_name(action_to_remap)
+	active_button.text = get_binding_text(action_to_remap, device_to_remap)
 	action_to_remap=""
 	active_button = null
 	get_viewport().set_input_as_handled()
@@ -156,6 +221,16 @@ func apply_wo_saving(music_vol:float, sfx_vol:float, vol:float, is_fullscreen:bo
 		
 func on_controls_pressed():
 	on_off(panel2, true)
+	
+func on_reset_pressed():
+	action_to_remap=""
+	active_button=null
+	for action_name in default_bindings:
+		InputMap.action_erase_events(action_name)
+		for event in default_bindings[action_name]:
+			InputMap.action_add_event(action_name, event.duplicate())
+	build_rebind_rows()
+	save_settings()
 	
 func on_off(panel:PanelContainer, on:bool):
 	var opposite_panel

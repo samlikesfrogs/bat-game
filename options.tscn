@@ -245,13 +245,19 @@ theme_override_constants/margin_bottom = 2
 layout_mode = 2
 theme_override_constants/separation = -3
 
-[node name="RebindList2" type="VBoxContainer" parent="Control/PanelContainer2/MarginContainer" unique_id=1619802026]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/PanelContainer2/MarginContainer" unique_id=2130911190]
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 8
-theme_override_constants/separation = -3
 
-[node name="Button" type="Button" parent="Control/PanelContainer2/MarginContainer/RebindList2" unique_id=521265169]
+[node name="Button" type="Button" parent="Control/PanelContainer2/MarginContainer/HBoxContainer" unique_id=521265169]
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("14_yow6a")
 text = "back"
+
+[node name="Button2" type="Button" parent="Control/PanelContainer2/MarginContainer/HBoxContainer" unique_id=1492083265]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("14_yow6a")
+text = "reset to defaults"
