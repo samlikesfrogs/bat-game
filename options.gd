@@ -40,21 +40,34 @@ var active_button:Button = null
 func _ready() -> void:
 	self.visible = false
 	cache_default_bindings()
-	sfx_volume.drag_started.connect(play_click)
-	sfx_volume.drag_ended.connect(play_hover)
-	music_volume.drag_started.connect(play_click)
-	music_volume.drag_ended.connect(play_hover)
-	master_volume.drag_started.connect(play_click)
-	master_volume.drag_ended.connect(play_hover)
-	reset.pressed.connect(on_reset_pressed)
+	
+	for child in $Control/PanelContainer/MarginContainer/GridContainer.get_children():
+		if child is TextureProgressBar:
+			var child2:HSlider = child.get_child(0)
+			child2.drag_started.connect(play_click)
+			child2.drag_ended.connect(play_hover)
+
 	master_volume.value_changed.connect(on_volume_changed.bind("Master", true))
 	sfx_volume.value_changed.connect(on_volume_changed.bind("SFX", true))
 	music_volume.value_changed.connect(on_volume_changed.bind("Music", true))
+	
+	for child in $Control/PanelContainer/MarginContainer/GridContainer.get_children():
+		if child is Button:
+			child.mouse_entered.connect(child.grab_focus)
+			child.focus_entered.connect(play_hover)
+	for child in $Control/PanelContainer2/MarginContainer/HBoxContainer.get_children():
+		if child is Button:
+			child.mouse_entered.connect(child.grab_focus)
+			child.focus_entered.connect(play_hover)
+			
 	fullscreen.toggled.connect(on_fullscreen_toggled)
 	back.pressed.connect(on_back_pressed)
 	back2.pressed.connect(on_back_pressed)
 	controls.pressed.connect(on_controls_pressed)
+	reset.pressed.connect(on_reset_pressed)
+	
 	self.visibility_changed.connect(on_visibility_changed)
+	
 	load_settings()
 	build_rebind_rows()
 	
@@ -106,11 +119,13 @@ func build_rebind_rows():
 		
 		var keyboard_button = Button.new()
 		keyboard_button.text = get_binding_text(action_name, DeviceType.KEYBOARD)
+		keyboard_button.mouse_entered.connect(play_hover)
 		keyboard_button.pressed.connect(start_rebind.bind(action_name, DeviceType.KEYBOARD, keyboard_button))
 		keyboard_button.theme = BUTTON_THEME
 		
 		var gamepad_button = Button.new()
 		gamepad_button.text = get_binding_text(action_name, DeviceType.GAMEPAD)
+		gamepad_button.focus_entered.connect(play_hover)
 		gamepad_button.pressed.connect(start_rebind.bind(action_name, DeviceType.GAMEPAD, gamepad_button))
 		gamepad_button.theme = BUTTON_THEME
 		
@@ -141,6 +156,7 @@ func is_device_event(event:InputEvent, device:DeviceType):
 		return event is InputEventJoypadButton or (event is InputEventJoypadMotion and abs(event.axis_value) > 0.5)
 
 func start_rebind(action_name:String, device:DeviceType, _button:Button):
+	play_click()
 	action_to_remap = action_name
 	device_to_remap = device
 	active_button = _button
@@ -178,11 +194,13 @@ func on_volume_changed(value:float, bus_name, save:bool):
 		save_settings()
 	
 func on_fullscreen_toggled(enabled:bool):
+	play_click()
 	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if enabled else DisplayServer.WINDOW_MODE_WINDOWED
 	DisplayServer.window_set_mode(mode)
 	save_settings()
 	
 func on_back_pressed():
+	play_click()
 	if panel2.visible == true:
 		on_off(panel1, true)
 	else:
@@ -233,6 +251,7 @@ func on_controls_pressed():
 	on_off(panel2, true)
 	
 func on_reset_pressed():
+	play_click()
 	action_to_remap=""
 	active_button=null
 	for action_name in default_bindings:
@@ -256,5 +275,5 @@ func on_off(panel, on:bool):
 func play_click():
 	$sfx_click.play()
 	
-func play_hover(_value_changed:bool):
+func play_hover(_value_changed:bool=false):
 	$sfx_hover.play()

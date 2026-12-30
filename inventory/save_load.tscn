@@ -181,6 +181,7 @@ process_mode = 3
 position = Vector2(19, -28)
 stream = ExtResource("6_2rg3e")
 volume_db = -4.0
+max_polyphony = 4
 bus = &"SFX"
 
 [node name="Label" type="Label" parent="." unique_id=1126586889]
