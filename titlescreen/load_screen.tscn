@@ -256,5 +256,4 @@ playback_type = 1
 process_mode = 3
 stream = ExtResource("12_gp6q8")
 volume_db = -4.0
-max_polyphony = 4
 bus = &"SFX"

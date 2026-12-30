@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bhs2bffoomyul" path="res://aart/UI/Theme Wood/nine_path_panel.png" id="2_5nl6s"]
 [ext_resource type="StyleBox" uid="uid://qmw00pcfa5jt" path="res://pressed.tres" id="2_22sbv"]
 [ext_resource type="StyleBox" uid="uid://dxrxealopbm5w" path="res://hovered.tres" id="3_2kni4"]
+[ext_resource type="Texture2D" uid="uid://bnvh8p2lcegp0" path="res://normal.tres" id="3_k2yff"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5nl6s"]
 content_margin_left = 4.0
@@ -16,6 +17,13 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_22sbv"]
+texture = ExtResource("3_k2yff")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bs5pm"]
 texture = ExtResource("2_5nl6s")
@@ -45,8 +53,8 @@ Button/constants/outline_size = 0
 Button/font_sizes/font_size = 8
 Button/fonts/font = ExtResource("1_jjpe7")
 Button/styles/disabled = SubResource("StyleBoxFlat_5nl6s")
-Button/styles/focus = ExtResource("2_22sbv")
-Button/styles/hover = ExtResource("3_2kni4")
+Button/styles/focus = ExtResource("3_2kni4")
+Button/styles/hover = SubResource("StyleBoxTexture_22sbv")
 Button/styles/normal = SubResource("StyleBoxTexture_bs5pm")
 Button/styles/pressed = ExtResource("2_22sbv")
 Button/styles/pressed_mirrored = ExtResource("2_22sbv")

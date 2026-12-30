@@ -119,7 +119,8 @@ func build_rebind_rows():
 		
 		var keyboard_button = Button.new()
 		keyboard_button.text = get_binding_text(action_name, DeviceType.KEYBOARD)
-		keyboard_button.mouse_entered.connect(play_hover)
+		keyboard_button.mouse_entered.connect(keyboard_button.grab_focus)
+		keyboard_button.focus_entered.connect(play_hover)
 		keyboard_button.pressed.connect(start_rebind.bind(action_name, DeviceType.KEYBOARD, keyboard_button))
 		keyboard_button.theme = BUTTON_THEME
 		
