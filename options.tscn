@@ -245,6 +245,7 @@ theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Control/PanelContainer2/MarginContainer" unique_id=1727577350]
+custom_maximum_size = Vector2(116, 84)
 layout_mode = 2
 
 [node name="RebindList" type="VBoxContainer" parent="Control/PanelContainer2/MarginContainer/ScrollContainer" unique_id=854245896]
