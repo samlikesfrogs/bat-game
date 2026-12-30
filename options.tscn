@@ -216,18 +216,19 @@ size_flags_vertical = 4
 theme = ExtResource("14_yow6a")
 text = "controls"
 
-[node name="PanelContainer2" type="PanelContainer" parent="Control" unique_id=1882011670]
-custom_minimum_size = Vector2(58, 110)
+[node name="PanelContainer2" type="PanelContainer" parent="Control" unique_id=167987210]
+custom_minimum_size = Vector2(132, 128)
+custom_maximum_size = Vector2(132, 128)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = -50.0
-offset_right = 50.0
-offset_bottom = 50.0
+offset_left = -66.0
+offset_top = -64.0
+offset_right = 66.0
+offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
@@ -235,20 +236,26 @@ size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxTexture_se8ut")
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer2" unique_id=338902514]
+clip_children = 1
+clip_contents = true
 layout_mode = 2
 theme_override_constants/margin_left = 2
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="RebindList" type="VBoxContainer" parent="Control/PanelContainer2/MarginContainer" unique_id=854245896]
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/PanelContainer2/MarginContainer" unique_id=1727577350]
 layout_mode = 2
-theme_override_constants/separation = -3
+
+[node name="RebindList" type="VBoxContainer" parent="Control/PanelContainer2/MarginContainer/ScrollContainer" unique_id=854245896]
+layout_mode = 2
+theme_override_constants/separation = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/PanelContainer2/MarginContainer" unique_id=2130911190]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
+theme_override_constants/separation = 2
 
 [node name="Button" type="Button" parent="Control/PanelContainer2/MarginContainer/HBoxContainer" unique_id=521265169]
 layout_mode = 2

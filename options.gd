@@ -20,7 +20,7 @@ const REBINDABLE_ACTIONS := {
 
 enum DeviceType {KEYBOARD, GAMEPAD}
 
-@onready var rebind_list: VBoxContainer = $Control/PanelContainer2/MarginContainer/RebindList
+@onready var rebind_list: VBoxContainer = $Control/PanelContainer2/MarginContainer/ScrollContainer/RebindList
 @onready var master_volume: HSlider = $Control/PanelContainer/MarginContainer/GridContainer/TextureProgressBar/HSlider
 @onready var sfx_volume: HSlider = $Control/PanelContainer/MarginContainer/GridContainer/TextureProgressBar2/HSlider
 @onready var music_volume: HSlider = $Control/PanelContainer/MarginContainer/GridContainer/TextureProgressBar3/HSlider
@@ -185,9 +185,7 @@ func save_settings():
 	cfg.set_value("audio", "Music_volume", music_volume.value)
 	cfg.set_value("video", "fullscreen", fullscreen.button_pressed)
 	for action_name in REBINDABLE_ACTIONS.values():
-		var events := InputMap.action_get_events(action_name)
-		if not events.is_empty():
-			cfg.set_value("controls", action_name, events[0])
+		cfg.set_value("controls", action_name, InputMap.action_get_events(action_name))
 	cfg.save(SETTINGS_PATH)
 	
 func load_settings():
@@ -205,10 +203,11 @@ func load_settings():
 	apply_wo_saving(music_vol, sfx_vol, vol, is_fullscreen)
 	for action_name in REBINDABLE_ACTIONS.values():
 		if cfg.has_section_key("controls", action_name):
-			var saved_event: InputEvent = cfg.get_value("controls", action_name)
+			var saved_events: Array = cfg.get_value("controls", action_name, [])
 			InputMap.action_erase_events(action_name)
-			InputMap.action_add_event(action_name, saved_event) 
-	build_rebind_rows()
+			for event in saved_events:
+				if event is InputEvent:
+					InputMap.action_add_event(action_name, event)
 	settings_loaded.emit()
 	
 func apply_wo_saving(music_vol:float, sfx_vol:float, vol:float, is_fullscreen:bool):
@@ -232,7 +231,7 @@ func on_reset_pressed():
 	build_rebind_rows()
 	save_settings()
 	
-func on_off(panel:PanelContainer, on:bool):
+func on_off(panel, on:bool):
 	var opposite_panel
 	if panel == panel1:
 		opposite_panel = panel2
