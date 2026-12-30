@@ -40,6 +40,12 @@ var active_button:Button = null
 func _ready() -> void:
 	self.visible = false
 	cache_default_bindings()
+	sfx_volume.drag_started.connect(play_click)
+	sfx_volume.drag_ended.connect(play_hover)
+	music_volume.drag_started.connect(play_click)
+	music_volume.drag_ended.connect(play_hover)
+	master_volume.drag_started.connect(play_click)
+	master_volume.drag_ended.connect(play_hover)
 	reset.pressed.connect(on_reset_pressed)
 	master_volume.value_changed.connect(on_volume_changed.bind("Master", true))
 	sfx_volume.value_changed.connect(on_volume_changed.bind("SFX", true))
@@ -247,3 +253,8 @@ func on_off(panel, on:bool):
 		if child is Button or child is Slider:
 			child.disabled = on
 	
+func play_click():
+	$sfx_click.play()
+	
+func play_hover(_value_changed:bool):
+	$sfx_hover.play()

@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://wuywlhvk2a5l" path="res://aart/UI/Theme Wood/button_checked_disabled.png" id="12_r1yhy"]
 [ext_resource type="Texture2D" uid="uid://dc52ke5msh5d3" path="res://aart/UI/Theme Wood/button_unchecked_disabled.png" id="13_ew8p8"]
 [ext_resource type="Theme" uid="uid://bvait1tcdvu8d" path="res://button_theme.tres" id="14_yow6a"]
+[ext_resource type="AudioStream" uid="uid://db3ow1e3psb8t" path="res://sound/Cozy SFX Volume 1/UI/MENU_CLICK_2.wav" id="15_hwfyw"]
+[ext_resource type="AudioStream" uid="uid://dlpp787yhydl1" path="res://sound/Cozy SFX Volume 1/UI/MENU_HOVER_2.wav" id="16_r1yhy"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_se8ut"]
 texture = ExtResource("2_kls10")
@@ -269,3 +271,16 @@ layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("14_yow6a")
 text = "reset to defaults"
+
+[node name="sfx_click" type="AudioStreamPlayer2D" parent="." unique_id=1014945604]
+process_mode = 3
+stream = ExtResource("15_hwfyw")
+volume_db = 4.0
+bus = &"SFX"
+playback_type = 1
+
+[node name="sfx_hover" type="AudioStreamPlayer2D" parent="." unique_id=1314271582]
+process_mode = 3
+stream = ExtResource("16_r1yhy")
+volume_db = -4.0
+bus = &"SFX"
