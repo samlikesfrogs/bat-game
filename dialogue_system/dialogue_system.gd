@@ -120,6 +120,10 @@ func set_dialogue_choice(data:DialogueChoice):
 		new_choice.pressed.connect(dialogue_choice_made.bind(data.dialogue_branches[i]))
 		new_choice.theme = load("res://button_theme.tres")
 		choices.add_child(new_choice)
+	for child in choices.get_children():
+		child.mouse_entered.connect(child.grab_focus)
+		child.focus_entered.connect(on_focus_entered)
+		child.pressed.connect(on_pressed)
 	if Engine.is_editor_hint():
 		return
 	await get_tree().process_frame
@@ -138,3 +142,9 @@ func show_dialogue_button(_is_visible:bool):
 		label.text = "next >"
 	else:
 		label.text = "end >"
+		
+func on_focus_entered():
+	$DialogueUI/sfx_hover.play()
+	
+func on_pressed():
+	$DialogueUI/sfx_click.play()

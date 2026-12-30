@@ -26,6 +26,7 @@ BulletManager="*uid://dygy17k5dgraw"
 SceneTransUi="*uid://cvq1uxb6adx4"
 SaveManager="*uid://bbwa7ywrhc8qj"
 DialogueManager="*uid://cfc48sc26ldib"
+Options="*uid://dxus5vuruvcph"
 
 [display]
 

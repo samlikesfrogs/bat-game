@@ -38,6 +38,7 @@ var action_to_remap:String = ""
 var active_button:Button = null
 
 func _ready() -> void:
+	self.visible = false
 	cache_default_bindings()
 	reset.pressed.connect(on_reset_pressed)
 	master_volume.value_changed.connect(on_volume_changed.bind("Master", true))
@@ -47,10 +48,13 @@ func _ready() -> void:
 	back.pressed.connect(on_back_pressed)
 	back2.pressed.connect(on_back_pressed)
 	controls.pressed.connect(on_controls_pressed)
+	self.visibility_changed.connect(on_visibility_changed)
 	load_settings()
-	on_off(panel1, true)
 	build_rebind_rows()
-
+	
+func on_visibility_changed():
+	on_off(panel1, true)
+	
 func cache_default_bindings():
 	default_bindings.clear()
 	for action_name in REBINDABLE_ACTIONS.values():
@@ -132,6 +136,7 @@ func is_device_event(event:InputEvent, device:DeviceType):
 
 func start_rebind(action_name:String, device:DeviceType, _button:Button):
 	action_to_remap = action_name
+	device_to_remap = device
 	active_button = _button
 	_button.text = "press any key" if device == DeviceType.KEYBOARD else "press any button"
 	
@@ -181,8 +186,8 @@ func on_back_pressed():
 func save_settings():
 	var cfg := ConfigFile.new()
 	cfg.set_value("audio", "master_volume", master_volume.value)
-	cfg.set_value("audio", "SFX_volume", sfx_volume.value)
-	cfg.set_value("audio", "Music_volume", music_volume.value)
+	cfg.set_value("audio", "sfx_volume", sfx_volume.value)
+	cfg.set_value("audio", "music_volume", music_volume.value)
 	cfg.set_value("video", "fullscreen", fullscreen.button_pressed)
 	for action_name in REBINDABLE_ACTIONS.values():
 		cfg.set_value("controls", action_name, InputMap.action_get_events(action_name))
@@ -213,7 +218,7 @@ func load_settings():
 func apply_wo_saving(music_vol:float, sfx_vol:float, vol:float, is_fullscreen:bool):
 	on_volume_changed( sfx_vol, "SFX", false)
 	on_volume_changed(vol, "Master", false)
-	on_volume_changed(music_vol, "SFX", false)
+	on_volume_changed(music_vol, "Music", false)
 	var target = DisplayServer.WINDOW_MODE_FULLSCREEN if is_fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
 	if DisplayServer.window_get_mode() != target:
 		DisplayServer.window_set_mode(target)
@@ -232,21 +237,13 @@ func on_reset_pressed():
 	save_settings()
 	
 func on_off(panel, on:bool):
-	var opposite_panel
-	if panel == panel1:
-		opposite_panel = panel2
-	else:
-		opposite_panel = panel1
+	var opposite_panel := panel2 if panel == panel1 else panel1
 	panel.visible = on
 	for child in panel.get_children():
-		if child is not Button or Slider:
-			child.visible = on
-		else:
+		if child is Button or child is Slider:
 			child.disabled = !on
 	opposite_panel.visible = !on
 	for child in opposite_panel.get_children():
-		if child is not Button or Slider:
-			child.visible = !on
-		else:
+		if child is Button or child is Slider:
 			child.disabled = on
 	

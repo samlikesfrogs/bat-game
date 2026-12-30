@@ -96,6 +96,7 @@ func show_options():
 	await get_tree().process_frame
 	await get_tree().process_frame
 	add_child(options)
+	options.visible = true
 
 func hide_options():
 	options_button.mouse_filter=Control.MOUSE_FILTER_PASS

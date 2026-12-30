@@ -59,7 +59,6 @@ func _on_load_pressed() -> void:
 func _on_focus_entered():
 	sfx_hover.play()
 
-
 func _on_options_pressed() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame

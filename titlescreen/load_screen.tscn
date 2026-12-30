@@ -240,7 +240,7 @@ theme_override_styles/focus = SubResource("StyleBoxTexture_nkkl2")
 text = "quit"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1573737557]
-position = Vector2(166, 40)
+position = Vector2(162, 40)
 sprite_frames = SubResource("SpriteFrames_7jgn8")
 autoplay = "default"
 frame_progress = 0.3608654

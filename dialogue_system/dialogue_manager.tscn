@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://cpl1ejcftv1d8" path="res://aart/sue_portrait-sheet.png" id="5_mafla"]
 [ext_resource type="AudioStream" uid="uid://w4sl2flmkdlm" path="res://sound/voice_blip.wav" id="5_yipp8"]
 [ext_resource type="Theme" uid="uid://bvait1tcdvu8d" path="res://button_theme.tres" id="7_olxfh"]
+[ext_resource type="AudioStream" uid="uid://db3ow1e3psb8t" path="res://sound/Cozy SFX Volume 1/UI/MENU_CLICK_2.wav" id="10_7rj3u"]
+[ext_resource type="AudioStream" uid="uid://dlpp787yhydl1" path="res://sound/Cozy SFX Volume 1/UI/MENU_HOVER_2.wav" id="11_x8hls"]
 
 [sub_resource type="Gradient" id="Gradient_bfllj"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -229,3 +231,18 @@ theme_override_font_sizes/font_size = 8
 theme_override_styles/normal = SubResource("StyleBoxTexture_olxfh")
 text = "Choice1"
 alignment = 0
+
+[node name="sfx_click" type="AudioStreamPlayer2D" parent="DialogueUI" unique_id=1253848350]
+process_mode = 3
+position = Vector2(416, 284.5)
+stream = ExtResource("10_7rj3u")
+volume_db = 4.0
+bus = &"SFX"
+playback_type = 1
+
+[node name="sfx_hover" type="AudioStreamPlayer2D" parent="DialogueUI" unique_id=970341436]
+process_mode = 3
+position = Vector2(416, 284.5)
+stream = ExtResource("11_x8hls")
+volume_db = -4.0
+bus = &"SFX"
