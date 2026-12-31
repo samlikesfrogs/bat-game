@@ -115,6 +115,7 @@ func build_rebind_rows():
 		var row := HBoxContainer.new()
 		var label = Label.new()
 		label.text = label_text
+		label.add_theme_color_override("font_color", Color("560a28ff"))
 		label.add_theme_font_override("font", FONT)
 		label.add_theme_font_size_override("font_size", 8)
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -125,6 +126,7 @@ func build_rebind_rows():
 		keyboard_button.focus_entered.connect(play_hover)
 		keyboard_button.pressed.connect(start_rebind.bind(action_name, DeviceType.KEYBOARD, keyboard_button))
 		keyboard_button.theme = BUTTON_THEME
+		keyboard_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		
 		var gamepad_button = Button.new()
 		gamepad_button.text = get_binding_text(action_name, DeviceType.GAMEPAD)
