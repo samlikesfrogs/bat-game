@@ -245,5 +245,4 @@ process_mode = 3
 position = Vector2(416, 284.5)
 stream = ExtResource("11_x8hls")
 volume_db = -4.0
-max_polyphony = 4
 bus = &"SFX"

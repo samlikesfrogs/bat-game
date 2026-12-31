@@ -77,9 +77,11 @@ func on_visibility_changed():
 func cache_default_bindings():
 	default_bindings.clear()
 	for action_name in REBINDABLE_ACTIONS.values():
+		var action_setting:Dictionary = ProjectSettings.get_setting("input/"+action_name,{})
 		var events_copy:Array[InputEvent] = []
-		for event in InputMap.action_get_events(action_name):
-			events_copy.append(event.duplicate())
+		for event in action_setting.get("events", []):
+			if event is InputEvent:
+				events_copy.append(event.duplicate())
 		default_bindings[action_name] = events_copy
 		
 func build_rebind_rows():

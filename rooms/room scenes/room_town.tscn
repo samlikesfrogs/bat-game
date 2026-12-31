@@ -33,6 +33,7 @@
 [ext_resource type="Script" uid="uid://drybe70ryxot3" path="res://dialogue_system/dialogue_choice.gd" id="31_jh4am"]
 [ext_resource type="Script" uid="uid://dtphlr3uq8105" path="res://dialogue_system/dialogue_branch.gd" id="32_eb7b5"]
 [ext_resource type="Resource" uid="uid://yom6q5puyky2" path="res://NPC/resources/player.tres" id="32_jh4am"]
+[ext_resource type="PackedScene" uid="uid://b7qhtqla3hxv8" path="res://rooms/level_trans.tscn" id="34_jh4am"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a6kyb"]
 
@@ -10600,3 +10601,10 @@ process_mode = 1
 
 [node name="PatrolPath2" parent="NPC2/npc_behaviour_path" unique_id=1438923967 instance=ExtResource("28_cmk71")]
 position = Vector2(12, 53)
+
+[node name="ShopEnter" parent="." unique_id=1035810176 instance=ExtResource("34_jh4am")]
+position = Vector2(-8, 49)
+level = "uid://bioe1ubux81h0"
+target_transition_area = "ShopExit"
+size = 1
+side = 2
