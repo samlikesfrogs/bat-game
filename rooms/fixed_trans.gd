@@ -49,16 +49,16 @@ func get_offset()->Vector2:
 	match side:
 		SIDE.LEFT:
 			offset.y = _player_pos.y - global_position.y
-			offset.x = -8
+			offset.x = -2
 		SIDE.RIGHT:
 			offset.y = _player_pos.y - global_position.y
-			offset.x = 8
+			offset.x = 2
 		SIDE.TOP:
 			offset.x = _player_pos.x - global_position.x
-			offset.y = -48
+			offset.y = -2
 		SIDE.BOTTOM:
 			offset.x = _player_pos.x - global_position.x
-			offset.y = 8
+			offset.y = 2
 	return offset
 		
 func update_area()-> void:
