@@ -23,16 +23,6 @@
 [ext_resource type="Texture2D" uid="uid://lebpq0pppckk" path="res://aart/decorations/housesandprops.png" id="20_dacqv"]
 [ext_resource type="PackedScene" uid="uid://b53lwqv5llq20" path="res://rooms/fixed_trans.tscn" id="20_op6xp"]
 [ext_resource type="Texture2D" uid="uid://beokkydv24saw" path="res://aart/decorations/Premade structures.png" id="20_w7ojt"]
-[ext_resource type="PackedScene" uid="uid://6k6daqrhuk6m" path="res://NPC/npc.tscn" id="24_uln2v"]
-[ext_resource type="Resource" uid="uid://cpknr62xo16sc" path="res://NPC/resources/sue.tres" id="25_6o2fu"]
-[ext_resource type="Resource" uid="uid://bbv4usfv70qf4" path="res://NPC/resources/npc2.tres" id="27_cmk71"]
-[ext_resource type="PackedScene" uid="uid://cwup48cavkhbv" path="res://NPC/npc_behaviour_path.tscn" id="27_wj1e8"]
-[ext_resource type="PackedScene" uid="uid://b27kijak44cft" path="res://NPC/patrol_path.tscn" id="28_cmk71"]
-[ext_resource type="PackedScene" uid="uid://c2j48vvubft5a" path="res://dialogue_system/dialogue_interact.tscn" id="28_exl0l"]
-[ext_resource type="Script" uid="uid://bdup518x3hf3n" path="res://dialogue_system/dialogue_text.gd" id="29_exl0l"]
-[ext_resource type="Script" uid="uid://drybe70ryxot3" path="res://dialogue_system/dialogue_choice.gd" id="31_jh4am"]
-[ext_resource type="Script" uid="uid://dtphlr3uq8105" path="res://dialogue_system/dialogue_branch.gd" id="32_eb7b5"]
-[ext_resource type="Resource" uid="uid://yom6q5puyky2" path="res://NPC/resources/player.tres" id="32_jh4am"]
 [ext_resource type="PackedScene" uid="uid://dmn267721rdul" path="res://rooms/level_trans_interact.tscn" id="34_jh4am"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a6kyb"]
@@ -10523,84 +10513,6 @@ position = Vector2(-204, 120)
 level = "uid://ghayoab2xo2n"
 target_transition_area = "FarmExit"
 size = 3
-
-[node name="NPC" parent="." unique_id=1283121895 instance=ExtResource("24_uln2v")]
-position = Vector2(71, 133)
-npc_resource = ExtResource("25_6o2fu")
-
-[node name="npc_behaviour_path" parent="NPC" unique_id=2181873 instance=ExtResource("27_wj1e8")]
-process_mode = 1
-
-[node name="PatrolPath" parent="NPC/npc_behaviour_path" unique_id=1389690436 instance=ExtResource("28_cmk71")]
-
-[node name="PatrolPath2" parent="NPC/npc_behaviour_path" unique_id=1567915400 instance=ExtResource("28_cmk71")]
-position = Vector2(82, -16)
-
-[node name="DialogueInteract" parent="NPC" unique_id=1263098870 instance=ExtResource("28_exl0l")]
-
-[node name="DialogueText" type="Node" parent="NPC/DialogueInteract" unique_id=213397852]
-script = ExtResource("29_exl0l")
-text = "hello! can you help me test my dialogue system?"
-npc_data = ExtResource("25_6o2fu")
-metadata/_custom_type_script = "uid://bdup518x3hf3n"
-
-[node name="DialogueChoice" type="Node" parent="NPC/DialogueInteract" unique_id=31137297]
-script = ExtResource("31_jh4am")
-npc_data = ExtResource("25_6o2fu")
-metadata/_custom_type_script = "uid://drybe70ryxot3"
-
-[node name="DialogueBranch1" type="Node" parent="NPC/DialogueInteract/DialogueChoice" unique_id=1379485419]
-script = ExtResource("32_eb7b5")
-text = "of course!"
-metadata/_custom_type_script = "uid://dtphlr3uq8105"
-
-[node name="DialogueText" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch1" unique_id=583126488]
-script = ExtResource("29_exl0l")
-text = "yeah no prob."
-npc_data = ExtResource("32_jh4am")
-metadata/_custom_type_script = "uid://bdup518x3hf3n"
-
-[node name="DialogueText3" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch1" unique_id=1328483968]
-script = ExtResource("29_exl0l")
-text = "thank you!!"
-npc_data = ExtResource("25_6o2fu")
-metadata/_custom_type_script = "uid://bdup518x3hf3n"
-
-[node name="DialogueText2" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch1" unique_id=17046375]
-script = ExtResource("29_exl0l")
-text = "i am also saying a second thing!"
-npc_data = ExtResource("25_6o2fu")
-metadata/_custom_type_script = "uid://bdup518x3hf3n"
-
-[node name="DialogueBranch2" type="Node" parent="NPC/DialogueInteract/DialogueChoice" unique_id=1475567199]
-script = ExtResource("32_eb7b5")
-text = "no >:("
-metadata/_custom_type_script = "uid://dtphlr3uq8105"
-
-[node name="DialogueText" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch2" unique_id=1908357622]
-script = ExtResource("29_exl0l")
-text = "this is so sad..."
-metadata/_custom_type_script = "uid://bdup518x3hf3n"
-
-[node name="NPC2" parent="." unique_id=1609385138 instance=ExtResource("24_uln2v")]
-position = Vector2(210, 123)
-npc_resource = ExtResource("27_cmk71")
-
-[node name="DialogueInteract" parent="NPC2" unique_id=112690718 instance=ExtResource("28_exl0l")]
-
-[node name="DialogueText" type="Node" parent="NPC2/DialogueInteract" unique_id=346642639]
-script = ExtResource("29_exl0l")
-text = "hello. "
-npc_data = ExtResource("27_cmk71")
-metadata/_custom_type_script = "uid://bdup518x3hf3n"
-
-[node name="npc_behaviour_path" parent="NPC2" unique_id=1792197955 instance=ExtResource("27_wj1e8")]
-process_mode = 1
-
-[node name="PatrolPath" parent="NPC2/npc_behaviour_path" unique_id=556829882 instance=ExtResource("28_cmk71")]
-
-[node name="PatrolPath2" parent="NPC2/npc_behaviour_path" unique_id=1438923967 instance=ExtResource("28_cmk71")]
-position = Vector2(12, 53)
 
 [node name="ShopEnter" parent="." unique_id=1671839868 instance=ExtResource("34_jh4am")]
 position = Vector2(-8, 49)
