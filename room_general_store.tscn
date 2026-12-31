@@ -1894,7 +1894,7 @@ tile_set = SubResource("TileSet_afqhc")
 
 [node name="ShopExit" parent="." unique_id=1130782072 instance=ExtResource("20_5vdt1")]
 z_index = 4
-position = Vector2(240, 242)
+position = Vector2(240, 256)
 script = ExtResource("18_iwsfo")
 level = "uid://d4m5jbrr8jnn"
 target_transition_area = "ShopEnter"
