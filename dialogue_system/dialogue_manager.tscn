@@ -177,6 +177,7 @@ vertical_alignment = 1
 
 [node name="voice_sfx" type="AudioStreamPlayer" parent="DialogueUI" unique_id=1975976164]
 stream = ExtResource("5_yipp8")
+volume_db = -3.0
 max_polyphony = 6
 
 [node name="Timer" type="Timer" parent="DialogueUI" unique_id=1630605041]

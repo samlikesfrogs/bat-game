@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dmn267721rdul"]
+
+[ext_resource type="Script" uid="uid://c86su2nlr3oo6" path="res://rooms/level_trans_interact.gd" id="1_thmoo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rercc"]
+resource_local_to_scene = true
+size = Vector2(16, 16)
+
+[node name="LevelTransInteract" type="Area2D" unique_id=1671839868]
+collision_layer = 16
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_thmoo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=158298134]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_rercc")
+debug_color = Color(0.42338854, 0.1895374, 0.55168205, 0.41960785)

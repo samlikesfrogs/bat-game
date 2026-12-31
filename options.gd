@@ -133,6 +133,7 @@ func build_rebind_rows():
 		gamepad_button.focus_entered.connect(play_hover)
 		gamepad_button.pressed.connect(start_rebind.bind(action_name, DeviceType.GAMEPAD, gamepad_button))
 		gamepad_button.theme = BUTTON_THEME
+		gamepad_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		
 		row.add_child(label)
 		if PlayerManager.using_controller:
