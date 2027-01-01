@@ -20,6 +20,7 @@ var current_save: Dictionary = {
 	prev_id = -1,
 	current_id = -1,
 	id = 0,
+	quests = []
 }
 
 func save_game():

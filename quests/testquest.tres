@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="QuestResource" format=3 uid="uid://dvebiyhd55iwv"]
+
+[ext_resource type="Texture2D" uid="uid://cyie513kqo7a6" path="res://aart/decorations/wheat.png" id="1_u6oud"]
+[ext_resource type="Script" uid="uid://dsjg63pvyvpad" path="res://quests/not resources/quest_resource.gd" id="2_yucf6"]
+
+[resource]
+script = ExtResource("2_yucf6")
+title = "testquest"
+description = "quest"
+steps = Array[String](["step one"])
+reward_xp = 10
+reward_items = Array[Dictionary]([{
+"amount": 2,
+"function": "3 days",
+"name": "wheat",
+"texture": ExtResource("1_u6oud"),
+"type": "seed"
+}])
+metadata/_custom_type_script = "uid://dsjg63pvyvpad"
