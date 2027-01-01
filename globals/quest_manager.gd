@@ -12,9 +12,6 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("test"):
-		#print(find_quest(load("res://quests/testquest.tres") as QuestResource))
-		#print(find_quest_by_title("testquest"))
-		#print(find_quest_index_by_title("testquest"))
 		print(current_quests)
 		update_quest("testquest", "", true)
 		print(current_quests)
@@ -25,8 +22,6 @@ func gather_quest_data():
 	quests.clear()
 	for quest in quest_files:
 		quests.append(load(QUEST_DATA_LOCATION+"/"+quest) as QuestResource)
-	#print(quests.size())
-	#print(quests)
 		
 func find_quest(_quest:QuestResource)->Dictionary:
 	for quest in current_quests:
@@ -49,7 +44,10 @@ func find_quest_index_by_title(_title:String)-> int:
 func update_quest(_title:String, _completed_step:String = "", _is_complete:bool = false):
 	var quest_index:int = find_quest_index_by_title(_title)
 	if quest_index == -1:
-		var new_quest:Dictionary = {title = _title, is_complete = _is_complete, completed_steps = []}
+		var new_quest:Dictionary = {
+			title = _title, 
+			is_complete = _is_complete, 
+			completed_steps = []}
 		if _completed_step!="":
 			new_quest.completed_steps.append(_completed_step)
 		current_quests.append(new_quest)

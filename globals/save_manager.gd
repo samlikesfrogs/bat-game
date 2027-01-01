@@ -27,6 +27,7 @@ func save_game():
 	update_player_data()
 	update_scene()
 	update_inventory()
+	update_quest_data()
 	var file := FileAccess.open(SAVE_PATH+"save.sav", FileAccess.WRITE)
 	var save_data:=var_to_str(current_save)
 	file.store_string(save_data)
@@ -57,6 +58,7 @@ func load_game():
 	PlayerManager.player_spawn_point(Vector2(current_save.player.pos_x, current_save.player.pos_y))
 	PlayerManager.set_health(current_save.player.hp, current_save.player.max_hp)
 	RoomManager.prev_id = current_save.prev_id
+	QuestManager.current_quests=current_save.quests
 	await RoomManager.room_load_end
 	for i in range(current_save.items.size()):
 		if current_save.items[i]!=null:
@@ -87,6 +89,9 @@ func update_scene():
 
 func update_inventory():
 	current_save.items = InventoryManager.inventory.duplicate(true)
+
+func update_quest_data():
+	current_save.quests = QuestManager.current_quests
 	
 func die_to_town():
 	RoomManager.first_time = true
