@@ -66,12 +66,11 @@ func new_game():
 	RoomManager.prev_id = -1
 	RoomManager.current_id = -1
 	RoomManager.id = 0
-	RoomManager.rooms = {}
-	RoomManager.room_transitions = {}
+	RoomManager.room_data = {}
 	PlayerManager.set_health(12, 12)
-	SaveManager.current_save["room_spawns"] = {}
 	for i in InventoryManager.inventory.size():
 		InventoryManager.inventory[i] = null
+	SaveManager.save_game()
 	RoomManager.load_level(START_LEVEL, "", Vector2.ZERO, false)
 	await RoomManager.room_load_start
 	PlayerManager.player.visible=true

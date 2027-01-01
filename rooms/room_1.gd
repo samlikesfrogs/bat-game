@@ -27,14 +27,13 @@ func spawn_everything():
 	if spawned or not floor_layer:
 		return
 	spawned = true
-	if RoomManager.room_spawns.has(room_id):
-		for spawn_data in RoomManager.room_spawns[room_id]:
-			var packed := load(spawn_data["scene_path"]) as PackedScene
-			if packed:
-				var instance := packed.instantiate() as Node2D
-				instance.global_position = spawn_data["pos"]
-				add_child(instance) 
-				tracked_spawns.append(instance)
+	for spawn_data in RoomManager.ensure_room(RoomManager.current_id)["spawns"]:
+		var packed := load(spawn_data["scene_path"]) as PackedScene
+		if packed:
+			var instance := packed.instantiate() as Node2D
+			instance.global_position = spawn_data["pos"]
+			add_child(instance) 
+			tracked_spawns.append(instance)
 		return
 		
 	var open_cells := get_open_cells()
@@ -89,5 +88,5 @@ func save_room_state():
 				"scene_path": thing.scene_file_path,
 				"pos": thing.global_position
 			})
-	RoomManager.room_spawns[room_id] = spawns_to_save
+	RoomManager.ensure_room(RoomManager.current_id)["spawns"] = spawns_to_save
 	

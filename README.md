@@ -21,3 +21,11 @@ Godot and Aseprite and my very own human brain !!
 How to run:
 
 Download the zip file, extract, run index.exe (https://samiiswriting.itch.io/oasis-for-terra)
+
+Controls:
+
+WASD for movement, spacebar for shoot/tool use, 1234 for toolbar, X for interact/speak
+
+OR
+
+joystick for movement, ZR  for shoot/tool use, left/right bumper for toolbar (broken?), right face button for interact/speak

@@ -2,85 +2,40 @@
 class_name FixedTrans extends LvlTrans
 
 func _ready() -> void:	
+	update_area()
 	if Engine.is_editor_hint():
 		return
-	if RoomManager.current_id != -1:
-		# init dict if not present
-		if RoomManager.current_id not in RoomManager.room_transitions.keys():
-			RoomManager.room_transitions[RoomManager.current_id] = {}
-		if side not in RoomManager.room_transitions[RoomManager.current_id].keys():
-			RoomManager.room_transitions[RoomManager.current_id][side] = {}
-		
 	monitoring = false
+	if RoomManager.current_id != -1:
+		var transitions: Dictionary = RoomManager.ensure_room(RoomManager.current_id)["transitions"]
+		if not transitions.has(side):
+			transitions[side] = {}
+		if transitions[side].get("return", false):
+			is_return_door = true
 	player_pos()
 	await RoomManager.room_load_end
 	await get_tree().physics_frame
 	monitoring = true
+	set_door_locked(false)
 	body_entered.connect(on_player_entered)
-	update_area()
 	
 func on_player_entered(_player:Node2D):
+	PlayerManager.waiting = true
+	var offset = get_offset()
 	if RoomManager.current_id != -1:
-		if "id" in RoomManager.room_transitions[RoomManager.current_id][side]:
-			var id = RoomManager.room_transitions[RoomManager.current_id][side]["id"]
-			RoomManager.load_level(RoomManager.rooms[id], target_transition_area, get_offset(), false, id)
+		var transitions: Dictionary = RoomManager.ensure_room(RoomManager.current_id)["transitions"]
+		if transitions.has(side) and transitions[side].has("id"):
+			var target_id: int = transitions[side]["id"]
+			var target_scene: String = RoomManager.room_data[target_id]["scene_path"]
+			RoomManager.load_level(target_scene, target_transition_area, offset, false, target_id)
 			return
 			
 	if self.is_return_door:
-		RoomManager.go_back(target_transition_area,get_offset())
+		RoomManager.go_back(target_transition_area,offset)
 	else:
 		self.is_return_door = true
-		if RoomManager.current_id != -1:
-			RoomManager.queued_trans_room = get_tree().current_scene.scene_file_path
-		RoomManager.load_level(level, target_transition_area, get_offset(), false, -1)
+		#if RoomManager.current_id != -1:
+			#RoomManager.queued_trans_room = get_tree().current_scene.scene_file_path
+		RoomManager.load_level(level, target_transition_area, offset, false, -1)
 
-func player_pos():
-	if self.name != RoomManager.target_transition_area:
-		return
-	
-	if not self.is_return_door:
-		self.is_return_door = true
-		RoomManager.room_transitions[RoomManager.current_id][side]["return"] = true
-	PlayerManager.player_spawn_point(global_position + RoomManager.position_offset)
-	
-func get_offset()->Vector2:
-	var offset : Vector2 = Vector2.ZERO
-	var _player_pos:Vector2 = PlayerManager.player.global_position
-	match side:
-		SIDE.LEFT:
-			offset.y = _player_pos.y - global_position.y
-			offset.x = -2
-		SIDE.RIGHT:
-			offset.y = _player_pos.y - global_position.y
-			offset.x = 2
-		SIDE.TOP:
-			offset.x = _player_pos.x - global_position.x
-			offset.y = -2
-		SIDE.BOTTOM:
-			offset.x = _player_pos.x - global_position.x
-			offset.y = 2
-	return offset
-		
-func update_area()-> void:
-	var new_rect:Vector2=Vector2(16,16)
-	var new_position:Vector2 = Vector2.ZERO
-	
-	if side == SIDE.TOP:
-		new_rect.x *= size
-		new_position.y -= 8
-	elif side == SIDE.BOTTOM:
-		new_rect.x *= size
-		new_position.y += 8
-	if side == SIDE.LEFT:
-		new_rect.y *= size
-		new_position.x -= 8
-	elif side == SIDE.RIGHT:
-		new_rect.y *= size
-		new_position.x += 8
-		
-	if collision_shape_2d == null:
-		collision_shape_2d = get_node("CollisionShape2D")
-
-	collision_shape_2d.shape.size = new_rect
-	collision_shape_2d.position = new_position
 	
