@@ -10509,13 +10509,13 @@ size = 6
 side = 2
 
 [node name="FarmEnter" parent="." unique_id=603523252 instance=ExtResource("20_op6xp")]
-position = Vector2(-204, 120)
+position = Vector2(-193, 120)
 level = "uid://ghayoab2xo2n"
 target_transition_area = "FarmExit"
 size = 3
 
 [node name="ShopEnter" parent="." unique_id=1671839868 instance=ExtResource("34_jh4am")]
-position = Vector2(-8, 49)
+position = Vector2(-8, 44)
 level = "uid://bioe1ubux81h0"
 target_transition_area = "ShopExit"
 size = 1

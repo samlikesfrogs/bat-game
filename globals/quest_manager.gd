@@ -16,7 +16,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		#print(find_quest_by_title("testquest"))
 		#print(find_quest_index_by_title("testquest"))
 		print(current_quests)
-		update_quest("littletest", "", true)
+		update_quest("testquest", "", true)
 		print(current_quests)
 		pass
 		
@@ -68,6 +68,12 @@ func update_quest(_title:String, _completed_step:String = "", _is_complete:bool 
 		
 func give_rewards(_quest:QuestResource):
 	for i in _quest.reward_items:
-		var new_item = InventoryItem.new()
-		new_item.set_item_data(i)
-		new_item.pickup_item()
+		var new_item = {
+			"quantity":1,
+			"type":i["type"],
+			"name":i["name"],
+			"function":i["function"],
+			"texture":i["texture"],
+			"scene":preload("res://inventory/inventory_item.tscn")
+		}
+		InventoryManager.add_item(new_item)
