@@ -13,9 +13,12 @@
 [ext_resource type="Texture2D" uid="uid://cw6y76w1x6qna" path="res://aart/UI/Theme Wood/button_unchecked.png" id="11_hwfyw"]
 [ext_resource type="Texture2D" uid="uid://wuywlhvk2a5l" path="res://aart/UI/Theme Wood/button_checked_disabled.png" id="12_r1yhy"]
 [ext_resource type="Texture2D" uid="uid://dc52ke5msh5d3" path="res://aart/UI/Theme Wood/button_unchecked_disabled.png" id="13_ew8p8"]
+[ext_resource type="Script" uid="uid://xh0smj4qptux" path="res://check_button.gd" id="14_lvx77"]
 [ext_resource type="Theme" uid="uid://bvait1tcdvu8d" path="res://button_theme.tres" id="14_yow6a"]
 [ext_resource type="AudioStream" uid="uid://db3ow1e3psb8t" path="res://sound/Cozy SFX Volume 1/UI/MENU_CLICK_2.wav" id="15_hwfyw"]
+[ext_resource type="Texture2D" uid="uid://2ogemjuhi0w3" path="res://aart/UI/Theme Wood/button_checked_focused.png" id="15_pev4m"]
 [ext_resource type="AudioStream" uid="uid://dlpp787yhydl1" path="res://sound/Cozy SFX Volume 1/UI/MENU_HOVER_2.wav" id="16_r1yhy"]
+[ext_resource type="Texture2D" uid="uid://81yad56ke3t" path="res://aart/UI/Theme Wood/button_unchecked_focused.png" id="16_tpajm"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_se8ut"]
 texture = ExtResource("2_kls10")
@@ -208,6 +211,11 @@ theme_override_icons/checked = ExtResource("10_b5xj6")
 theme_override_icons/unchecked = ExtResource("11_hwfyw")
 theme_override_icons/checked_disabled = ExtResource("12_r1yhy")
 theme_override_icons/unchecked_disabled = ExtResource("13_ew8p8")
+script = ExtResource("14_lvx77")
+normal_checked = ExtResource("10_b5xj6")
+normal_unchecked = ExtResource("11_hwfyw")
+focused_checked = ExtResource("15_pev4m")
+focused_unchecked = ExtResource("16_tpajm")
 
 [node name="Button" type="Button" parent="Control/PanelContainer/MarginContainer/GridContainer" unique_id=67436971]
 layout_mode = 2
