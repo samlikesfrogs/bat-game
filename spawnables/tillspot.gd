@@ -1,7 +1,7 @@
 extends Sprite2D
 @onready var _hit_box: HitBox = $HitBox
 var hp := 1
-@export var spawnable_items:Array = [{"type":"wood", "name":"small log", "function":"", "texture":preload("res://aart/decorations/log.png")}]
+@export var spawnable_items:Array = [{"type":"???", "name":"umm", "function":"", "texture":preload("res://aart/somefuckingguy.png")}]
 var dead:bool = false
 var _direction:Vector2
 
