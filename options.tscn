@@ -35,6 +35,30 @@ texture_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4s1p4"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pev4m"]
+bg_color = Color(0.83137256, 0.3647059, 0.22352941, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wqxq1"]
+bg_color = Color(0.98039216, 0.59607846, 0.34901962, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lvx77"]
+
+[sub_resource type="Theme" id="Theme_yow6a"]
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_pev4m")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_wqxq1")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_pev4m")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_lvx77")
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=824341683]
 layer = 3
 script = ExtResource("1_5v8ap")
@@ -261,6 +285,8 @@ theme_override_constants/margin_bottom = 2
 custom_minimum_size = Vector2(148, 84)
 custom_maximum_size = Vector2(-1, 84)
 layout_mode = 2
+theme = SubResource("Theme_yow6a")
+horizontal_scroll_mode = 0
 
 [node name="RebindList" type="VBoxContainer" parent="Control/PanelContainer2/MarginContainer/ScrollContainer" unique_id=854245896]
 custom_minimum_size = Vector2(148, 84)
