@@ -7,10 +7,6 @@ signal time_to_spawn
 
 var room_data:Dictionary = {}
 
-#var rooms := {}
-#var room_spawns := {}
-#var room_transitions := {}
-
 var current_limits:Array[Vector2]
 var target_transition_area:String
 var position_offset: Vector2
@@ -22,8 +18,6 @@ var boss_room_exists:bool = false
 
 var room_grid:Dictionary = {}
 var room_coords: Dictionary = {}
-#var room_plants:Dictionary = {}
-#var room_tilled:Dictionary = {}
 var first_time:bool = true
 
 const PLANT_SCENES:Dictionary = {
@@ -38,7 +32,7 @@ func ensure_room(room_id:int)->Dictionary:
 	if not room_data.has(room_id):
 		room_data[room_id] = {
 			"scene_path":"",
-			"spawns":{},
+			"spawns":[],
 			"transitions":{},
 			"plants":{},
 			"tilled":{}

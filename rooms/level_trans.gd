@@ -61,7 +61,7 @@ const ROOM_CONFIG := {
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 @export var is_return_door:bool = false
-@export_file("*.tscn") var level
+@export_file("*.tscn") var level:String = ""
 @export var target_transition_area :String
 
 @export_range(1,12,1, "or_greater") var size:int = 2:
@@ -115,7 +115,7 @@ func setup_trans_data():
 		is_return_door=true
 	if side_data.has("level"):
 		level = side_data["level"]
-	elif level == "" and not is_return_door:
+	elif level.is_empty() and not is_return_door:
 		roll_destination_room(side_data)
 
 func roll_destination_room(side_data:Dictionary):
@@ -166,7 +166,7 @@ func room_fits_neighbors(potential_room:String, target_coord:Vector2i) -> bool:
 			var adj_scene:String = RoomManager.room_data[adj_id]["scene_path"]
 			if has_room_door(potential_room, check_side) != has_room_door(adj_scene, OPPOSITE_SIDE[check_side]):
 				return false
-	return false
+	return true
 		
 func pick_by_weight(possible_rooms:Array) -> Dictionary:
 	var total_weight := 0
@@ -227,6 +227,7 @@ func on_player_entered(_player:Node2D):
 			var target_id:int = transitions[side]["id"]
 			var target_scene:String = RoomManager.room_data[target_id]["scene_path"]
 			RoomManager.load_level(target_scene, target_transition_area, offset, false, target_id)
+			return
 			
 	if self.is_return_door:
 		RoomManager.go_back(target_transition_area, get_offset())

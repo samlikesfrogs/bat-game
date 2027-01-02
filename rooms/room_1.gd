@@ -20,6 +20,8 @@ func _ready() -> void:
 	
 func _free_level():
 	save_room_state()
+	if SaveManager.game_saved.is_connected(save_room_state):
+		SaveManager.game_saved.disconnect(save_room_state)
 	PlayerManager.unparent_player(self)
 	queue_free()
 	
@@ -27,15 +29,18 @@ func spawn_everything():
 	if spawned or not floor_layer:
 		return
 	spawned = true
-	for spawn_data in RoomManager.ensure_room(RoomManager.current_id)["spawns"]:
-		var packed := load(spawn_data["scene_path"]) as PackedScene
-		if packed:
-			var instance := packed.instantiate() as Node2D
-			instance.global_position = spawn_data["pos"]
-			add_child(instance) 
-			tracked_spawns.append(instance)
+	var saved_spawns = RoomManager.ensure_room(room_id).get("spawns", [])
+	if not saved_spawns.is_empty():
+		for spawn_data in saved_spawns:
+			var packed := load(spawn_data["scene_path"]) as PackedScene
+			if packed:
+				var instance := packed.instantiate() as Node2D
+				instance.global_position = spawn_data["pos"]
+				add_child(instance) 
+				tracked_spawns.append(instance)
+		nav_region.bake_navigation_polygon()
 		return
-		
+	
 	var open_cells := get_open_cells()
 	open_cells.shuffle()
 	for entry in spawn_entries:
@@ -88,5 +93,5 @@ func save_room_state():
 				"scene_path": thing.scene_file_path,
 				"pos": thing.global_position
 			})
-	RoomManager.ensure_room(RoomManager.current_id)["spawns"] = spawns_to_save
+	RoomManager.ensure_room(room_id)["spawns"] = spawns_to_save
 	

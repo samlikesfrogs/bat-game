@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c80c0wpk34w81" path="res://options/options.gd" id="1_an2pc"]
 [ext_resource type="Texture2D" uid="uid://vq70yvq8nmd8" path="res://aart/UI/Theme Wood/nine_path_panel_3.png" id="2_6i5dl"]
-[ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://themes and stuff/3x5-Microfont.ttf" id="3_2x355"]
+[ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://themes and stuff/3x5-Microfont.ttf" id="3_an2pc"]
 [ext_resource type="Texture2D" uid="uid://cw25yq60kb7kt" path="res://aart/UI/Theme Wood/slider_progress.png" id="4_8x6xy"]
 [ext_resource type="Texture2D" uid="uid://c46fmf10308vp" path="res://aart/UI/Theme Wood/slider_progress_hover.png" id="5_0s67r"]
 [ext_resource type="Texture2D" uid="uid://djdv6yfew4axk" path="res://aart/UI/Theme Wood/h_slidder_grabber.png" id="6_2modg"]
@@ -104,7 +104,7 @@ columns = 2
 [node name="Label" type="Label" parent="Control/PanelContainer/MarginContainer/GridContainer" unique_id=1846375227]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3372549, 0.039215688, 0.15686275, 1)
-theme_override_fonts/font = ExtResource("3_2x355")
+theme_override_fonts/font = ExtResource("3_an2pc")
 theme_override_font_sizes/font_size = 8
 text = "master"
 horizontal_alignment = 1
@@ -144,7 +144,7 @@ script = ExtResource("9_wysca")
 [node name="Label3" type="Label" parent="Control/PanelContainer/MarginContainer/GridContainer" unique_id=1007458322]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3372549, 0.039215688, 0.15686275, 1)
-theme_override_fonts/font = ExtResource("3_2x355")
+theme_override_fonts/font = ExtResource("3_an2pc")
 theme_override_font_sizes/font_size = 8
 text = "sfx"
 horizontal_alignment = 1
@@ -183,7 +183,7 @@ script = ExtResource("9_wysca")
 [node name="Label4" type="Label" parent="Control/PanelContainer/MarginContainer/GridContainer" unique_id=1087331690]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3372549, 0.039215688, 0.15686275, 1)
-theme_override_fonts/font = ExtResource("3_2x355")
+theme_override_fonts/font = ExtResource("3_an2pc")
 theme_override_font_sizes/font_size = 8
 text = "music"
 horizontal_alignment = 1
@@ -222,7 +222,7 @@ script = ExtResource("9_wysca")
 [node name="Label2" type="Label" parent="Control/PanelContainer/MarginContainer/GridContainer" unique_id=1017057238]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3372549, 0.039215688, 0.15686275, 1)
-theme_override_fonts/font = ExtResource("3_2x355")
+theme_override_fonts/font = ExtResource("3_an2pc")
 theme_override_font_sizes/font_size = 8
 text = "fullscreen"
 horizontal_alignment = 1
