@@ -22,3 +22,14 @@ func Physics(_delta:float)  -> State:
 	
 func HandleInput(_event:InputEvent)  -> State:
 	return null
+
+func is_shootable_room() -> bool:
+	var parts := get_tree().current_scene.scene_file_path.get_file().split("_")
+	if parts.size() < 2:
+		return false
+	var desc := parts[1].trim_suffix(".tscn")
+	print(desc)
+	if "town store".contains(desc):
+		return false
+	else:
+		return true

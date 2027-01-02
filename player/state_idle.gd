@@ -32,7 +32,7 @@ func HandleInput(_event:InputEvent)  -> State:
 					InventoryManager.seeds_only = true
 					player.inventory_ui.setup_inventory()
 					return null
-				elif get_tree().current_scene.scene_file_path=="res://rooms/room_scenes/room_town.tscn" or get_tree().current_scene.scene_file_path=="res://rooms/room_scenes/room_general_store.tscn" or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
+				elif not is_shootable_room() or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
 					if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/axe").button_pressed == true:
 						return axe
 					if DifferentName.get_node("toolbar/toolbar2/HFlowContainer/pickaxe").button_pressed == true:
@@ -47,6 +47,6 @@ func HandleInput(_event:InputEvent)  -> State:
 		if _event.is_action_pressed("interact"):
 			PlayerManager.interact_pressed.emit()
 	return null
-
+	
 func _on_player_player_damaged(_hurt_box:HurtBox) -> void:
 	state_machine.ChangeState(stun)

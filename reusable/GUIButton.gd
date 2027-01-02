@@ -8,11 +8,11 @@ func _ready() -> void:
 		_sync_hover_to_focus()
 
 func _sync_hover_to_focus() -> void:
-	var focus_col := get_theme_color("font_focus_color")
-	add_theme_color_override("font_hover_color", focus_col)
-	add_theme_color_override("font_hover_pressed_color", focus_col)
+	var focus_color := get_theme_color("font_focus_color")
+	add_theme_color_override("font_hover_color", focus_color)
+	add_theme_color_override("font_hover_pressed_color", focus_color)
 
 func _reset_hover_to_normal() -> void:
-	var normal_col := get_theme_color("font_color")
-	add_theme_color_override("font_hover_color", normal_col)
+	var normal_color := get_theme_color("font_color")
+	add_theme_color_override("font_hover_color", normal_color)
 	remove_theme_color_override("font_hover_pressed_color")

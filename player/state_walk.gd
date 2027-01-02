@@ -31,10 +31,9 @@ func Process(_delta:float)  -> State:
 func HandleInput(_event:InputEvent)  -> State:
 	if not PlayerManager.waiting:
 		if _event.is_action_pressed("attack"):
-			if get_tree().current_scene.scene_file_path=="res://rooms/room_scenes/room_town.tscn" or get_tree().current_scene.scene_file_path=="res://rooms/room_scenes/room_general_store.tscn" or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
+			if not is_shootable_room() or DifferentName.get_node("toolbar/toolbar2/HFlowContainer/gun").button_pressed == false:
 				return null
 			else:
-				print(get_tree().current_scene.scene_file_path)
 				if player.ammo > 0 and player.fire_timer<=0.0:
 					return attack
 		elif _event.is_action_pressed("dash"):

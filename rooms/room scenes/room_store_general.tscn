@@ -1,38 +1,38 @@
 [gd_scene format=4 uid="uid://bioe1ubux81h0"]
 
-[ext_resource type="Script" uid="uid://hmcls11nx4yr" path="res://rooms/room_general_store.gd" id="1_vud6n"]
-[ext_resource type="Texture2D" uid="uid://jo85n1ng082y" path="res://aart/tiles/tileset_Dirt to grass - dirt path.png" id="2_pwfqm"]
-[ext_resource type="Texture2D" uid="uid://ci0rm8546pcjm" path="res://aart/tiles/tileset_Dirt to water.png" id="3_wm6i5"]
-[ext_resource type="Texture2D" uid="uid://b3hvu0cr8ngk2" path="res://aart/tiles/tileset_Lake to dit.png" id="4_o5a67"]
-[ext_resource type="Texture2D" uid="uid://m0clnmyjgwdu" path="res://aart/tiles/tileset_Lake to grass.png" id="5_bt0w1"]
-[ext_resource type="Texture2D" uid="uid://0d7fchf2prrl" path="res://aart/tiles/tileset_Pit to dirt.png" id="6_txx52"]
-[ext_resource type="Script" uid="uid://boj4xjemfd6c4" path="res://rooms/base.gd" id="7_asqu5"]
-[ext_resource type="Texture2D" uid="uid://p6myp74eqqri" path="res://aart/tiles/tileset_Dirt path.png" id="8_wt4wq"]
-[ext_resource type="Texture2D" uid="uid://bf6novcojwm6h" path="res://aart/tiles/Tilled_Dirt_Wide_v2.png" id="9_firko"]
-[ext_resource type="Texture2D" uid="uid://obyba16p18ol" path="res://aart/tiles/tileset_Grass cliff to grass.png" id="12_q13lo"]
-[ext_resource type="Texture2D" uid="uid://d1ttvx0ibe1s5" path="res://aart/tiles/tileset_Dirt cliff to dirt.png" id="13_gxrpg"]
-[ext_resource type="Texture2D" uid="uid://wx4yol2f6een" path="res://aart/tiles/tileset_Dirt cliff to grass.png" id="14_v3hm7"]
-[ext_resource type="Texture2D" uid="uid://c20gtt2bpxjny" path="res://aart/decorations/plants.png" id="15_45gjd"]
-[ext_resource type="Texture2D" uid="uid://b8lh3kw0o0lj8" path="res://aart/decorations/grass.png" id="16_io753"]
-[ext_resource type="Texture2D" uid="uid://dev1f8ulbgl62" path="res://aart/decorations/rocks.png" id="17_vmqx0"]
-[ext_resource type="Texture2D" uid="uid://0l8ixxfrf27j" path="res://aart/tiles/shadowtile.png" id="18_4f3s8"]
-[ext_resource type="Script" uid="uid://blg3aw5wh5bx4" path="res://rooms/fixed_trans.gd" id="18_iwsfo"]
-[ext_resource type="PackedScene" uid="uid://6k6daqrhuk6m" path="res://NPC/npc.tscn" id="19_firko"]
-[ext_resource type="Resource" uid="uid://cpknr62xo16sc" path="res://NPC/resources/sue.tres" id="20_2ts1k"]
-[ext_resource type="PackedScene" uid="uid://b7qhtqla3hxv8" path="res://rooms/level_trans.tscn" id="20_5vdt1"]
-[ext_resource type="PackedScene" uid="uid://cwup48cavkhbv" path="res://NPC/npc_behaviour_path.tscn" id="21_q01j2"]
-[ext_resource type="PackedScene" uid="uid://b27kijak44cft" path="res://NPC/patrol_path.tscn" id="22_q13lo"]
-[ext_resource type="PackedScene" uid="uid://c2j48vvubft5a" path="res://dialogue_system/dialogue_interact.tscn" id="23_gxrpg"]
-[ext_resource type="Script" uid="uid://bdup518x3hf3n" path="res://dialogue_system/dialogue_text.gd" id="24_v3hm7"]
-[ext_resource type="Script" uid="uid://drybe70ryxot3" path="res://dialogue_system/dialogue_choice.gd" id="25_45gjd"]
-[ext_resource type="Script" uid="uid://dtphlr3uq8105" path="res://dialogue_system/dialogue_branch.gd" id="26_io753"]
-[ext_resource type="Resource" uid="uid://yom6q5puyky2" path="res://NPC/resources/player.tres" id="27_vmqx0"]
-[ext_resource type="Resource" uid="uid://bbv4usfv70qf4" path="res://NPC/resources/npc2.tres" id="28_4f3s8"]
+[ext_resource type="Script" uid="uid://hmcls11nx4yr" path="res://rooms/room_store_general.gd" id="1_fn113"]
+[ext_resource type="Texture2D" uid="uid://jo85n1ng082y" path="res://aart/tiles/tileset_Dirt to grass - dirt path.png" id="2_8qxgk"]
+[ext_resource type="Texture2D" uid="uid://ci0rm8546pcjm" path="res://aart/tiles/tileset_Dirt to water.png" id="3_idu5m"]
+[ext_resource type="Texture2D" uid="uid://b3hvu0cr8ngk2" path="res://aart/tiles/tileset_Lake to dit.png" id="4_w5c1h"]
+[ext_resource type="Texture2D" uid="uid://m0clnmyjgwdu" path="res://aart/tiles/tileset_Lake to grass.png" id="5_1ad41"]
+[ext_resource type="Texture2D" uid="uid://0d7fchf2prrl" path="res://aart/tiles/tileset_Pit to dirt.png" id="6_ypndr"]
+[ext_resource type="Script" uid="uid://boj4xjemfd6c4" path="res://rooms/base.gd" id="7_rco8k"]
+[ext_resource type="Texture2D" uid="uid://p6myp74eqqri" path="res://aart/tiles/tileset_Dirt path.png" id="8_cuvhh"]
+[ext_resource type="Texture2D" uid="uid://bf6novcojwm6h" path="res://aart/tiles/Tilled_Dirt_Wide_v2.png" id="9_0r4nd"]
+[ext_resource type="Texture2D" uid="uid://obyba16p18ol" path="res://aart/tiles/tileset_Grass cliff to grass.png" id="10_hpa3u"]
+[ext_resource type="Texture2D" uid="uid://d1ttvx0ibe1s5" path="res://aart/tiles/tileset_Dirt cliff to dirt.png" id="11_jgy02"]
+[ext_resource type="Texture2D" uid="uid://wx4yol2f6een" path="res://aart/tiles/tileset_Dirt cliff to grass.png" id="12_208tx"]
+[ext_resource type="Texture2D" uid="uid://c20gtt2bpxjny" path="res://aart/decorations/plants.png" id="13_uelhd"]
+[ext_resource type="Texture2D" uid="uid://b8lh3kw0o0lj8" path="res://aart/decorations/grass.png" id="14_upedb"]
+[ext_resource type="Texture2D" uid="uid://dev1f8ulbgl62" path="res://aart/decorations/rocks.png" id="15_pg3m0"]
+[ext_resource type="Texture2D" uid="uid://0l8ixxfrf27j" path="res://aart/tiles/shadowtile.png" id="16_t451g"]
+[ext_resource type="PackedScene" uid="uid://b7qhtqla3hxv8" path="res://rooms/level_trans.tscn" id="17_7dr2v"]
+[ext_resource type="Script" uid="uid://blg3aw5wh5bx4" path="res://rooms/fixed_trans.gd" id="18_7v3ar"]
+[ext_resource type="PackedScene" uid="uid://6k6daqrhuk6m" path="res://NPC/npc.tscn" id="19_caub4"]
+[ext_resource type="Resource" uid="uid://cpknr62xo16sc" path="res://NPC/resources/sue.tres" id="20_5itg3"]
+[ext_resource type="PackedScene" uid="uid://cwup48cavkhbv" path="res://NPC/npc_behaviour_path.tscn" id="21_acb0r"]
+[ext_resource type="PackedScene" uid="uid://b27kijak44cft" path="res://NPC/patrol_path.tscn" id="22_hd1j6"]
+[ext_resource type="PackedScene" uid="uid://c2j48vvubft5a" path="res://dialogue_system/dialogue_interact.tscn" id="23_jc6ag"]
+[ext_resource type="Script" uid="uid://bdup518x3hf3n" path="res://dialogue_system/dialogue_text.gd" id="24_3vbd7"]
+[ext_resource type="Script" uid="uid://drybe70ryxot3" path="res://dialogue_system/dialogue_choice.gd" id="25_cxvrd"]
+[ext_resource type="Script" uid="uid://dtphlr3uq8105" path="res://dialogue_system/dialogue_branch.gd" id="26_dv0d3"]
+[ext_resource type="Resource" uid="uid://yom6q5puyky2" path="res://NPC/resources/player.tres" id="27_g0s77"]
+[ext_resource type="Resource" uid="uid://bbv4usfv70qf4" path="res://NPC/resources/npc2.tres" id="28_q4hqs"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wbpbn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_240qc"]
-texture = ExtResource("2_pwfqm")
+texture = ExtResource("2_8qxgk")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -83,7 +83,7 @@ texture = ExtResource("2_pwfqm")
 8:4/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vgpsb"]
-texture = ExtResource("3_wm6i5")
+texture = ExtResource("3_idu5m")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -205,7 +205,7 @@ texture = ExtResource("3_wm6i5")
 8:4/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x1ww0"]
-texture = ExtResource("4_o5a67")
+texture = ExtResource("4_w5c1h")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 1
@@ -582,7 +582,7 @@ texture = ExtResource("4_o5a67")
 8:4/0/terrains_peering_bit/top_side = 1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r2ekp"]
-texture = ExtResource("5_bt0w1")
+texture = ExtResource("5_1ad41")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -632,7 +632,7 @@ texture = ExtResource("5_bt0w1")
 8:4/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hhf2o"]
-texture = ExtResource("6_txx52")
+texture = ExtResource("6_ypndr")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -697,7 +697,7 @@ sources/4 = SubResource("TileSetAtlasSource_r2ekp")
 sources/5 = SubResource("TileSetAtlasSource_hhf2o")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vbl5c"]
-texture = ExtResource("8_wt4wq")
+texture = ExtResource("8_cuvhh")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -1035,7 +1035,7 @@ terrain_set_0/terrain_0/color = Color(0, 0, 0, 1)
 sources/0 = SubResource("TileSetAtlasSource_vbl5c")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tj00f"]
-texture = ExtResource("9_firko")
+texture = ExtResource("9_0r4nd")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -1302,7 +1302,7 @@ size = Vector2(472, 20)
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4sf5t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h6bcd"]
-texture = ExtResource("12_q13lo")
+texture = ExtResource("10_hpa3u")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -1320,7 +1320,7 @@ texture = ExtResource("12_q13lo")
 4:2/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dy7vj"]
-texture = ExtResource("13_gxrpg")
+texture = ExtResource("11_jgy02")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -1417,7 +1417,7 @@ texture = ExtResource("13_gxrpg")
 4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0aa3m"]
-texture = ExtResource("14_v3hm7")
+texture = ExtResource("12_208tx")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -1446,7 +1446,7 @@ sources/1 = SubResource("TileSetAtlasSource_dy7vj")
 sources/3 = SubResource("TileSetAtlasSource_0aa3m")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ci3l2"]
-texture = ExtResource("15_45gjd")
+texture = ExtResource("13_uelhd")
 1:0/0 = 0
 3:0/0 = 0
 5:0/0 = 0
@@ -1549,7 +1549,7 @@ texture = ExtResource("15_45gjd")
 7:15/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_is03n"]
-texture = ExtResource("16_io753")
+texture = ExtResource("14_upedb")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -1573,7 +1573,7 @@ texture = ExtResource("16_io753")
 4:3/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3bvw6"]
-texture = ExtResource("17_vmqx0")
+texture = ExtResource("15_pg3m0")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -1590,7 +1590,7 @@ sources/1 = SubResource("TileSetAtlasSource_is03n")
 sources/2 = SubResource("TileSetAtlasSource_3bvw6")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y3mgu"]
-texture = ExtResource("18_4f3s8")
+texture = ExtResource("16_t451g")
 1:0/0 = 0
 2:0/0 = 0
 3:0/0 = 0
@@ -1608,7 +1608,7 @@ texture = ExtResource("18_4f3s8")
 sources/0 = SubResource("TileSetAtlasSource_y3mgu")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w6t0e"]
-texture = ExtResource("15_45gjd")
+texture = ExtResource("13_uelhd")
 1:0/0 = 0
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.5, -3, 0.5, -4.5, 4.5, -2, 5, 2.5, 1.5, 6.5, -2, 6.5, -5.5, 1.5)
 3:0/0 = 0
@@ -1817,7 +1817,7 @@ physics_layer_0/collision_mask = 258
 sources/0 = SubResource("TileSetAtlasSource_w6t0e")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4qwts"]
-texture = ExtResource("16_io753")
+texture = ExtResource("14_upedb")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -1858,12 +1858,12 @@ physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_4qwts")
 
 [node name="Room_d_0" type="Node2D" unique_id=256073624]
-script = ExtResource("1_vud6n")
+script = ExtResource("1_fn113")
 
 [node name="base" type="TileMapLayer" parent="." unique_id=1032946250 groups=["base"]]
 tile_map_data = PackedByteArray("AAAfAA8AAgACAAEAAAAfAA4AAgACAAEAAAAfAA0AAgACAAEAAAAfAAwAAgACAAEAAAAfAAsAAgACAAEAAAAfAAoAAgACAAEAAAAfAAkAAgACAAEAAAAfAAgAAgACAAEAAAAfAAcAAgACAAEAAAAfAAYAAgACAAEAAAAfAAUAAgACAAEAAAAfAAQAAgACAAEAAAAfAAMAAgACAAEAAAAfAAIAAgACAAEAAAAfAAEAAgACAAEAAAAfAAAAAgACAAAAAAAeAA8AAgABAAEAAAAeAA4AAgABAAEAAAAeAA0AAgABAAEAAAAeAAwAAgABAAEAAAAeAAsAAgABAAEAAAAeAAoAAgABAAEAAAAeAAkAAgABAAEAAAAeAAgAAgABAAEAAAAeAAcAAgABAAEAAAAeAAYAAgABAAEAAAAeAAUAAgABAAEAAAAeAAQAAgABAAEAAAAeAAMAAgABAAEAAAAeAAIAAgABAAEAAAAeAAEAAgABAAEAAAAeAAAAAgABAAAAAAAdAA8AAgABAAEAAAAdAA4AAgABAAEAAAAdAA0AAgABAAEAAAAdAAwAAgABAAEAAAAdAAsAAgABAAEAAAAdAAoAAgABAAEAAAAdAAkAAgABAAEAAAAdAAgAAgABAAEAAAAdAAcAAgABAAEAAAAdAAYAAgABAAEAAAAdAAUAAgABAAEAAAAdAAQAAgABAAEAAAAdAAMAAgABAAEAAAAdAAIAAgABAAEAAAAdAAEAAgABAAEAAAAdAAAAAgABAAAAAAAcAA8AAgABAAEAAAAcAA4AAgABAAEAAAAcAA0AAgABAAEAAAAcAAwAAgABAAEAAAAcAAsAAgABAAEAAAAcAAoAAgABAAEAAAAcAAkAAgABAAEAAAAcAAgAAgABAAEAAAAcAAcAAgABAAEAAAAcAAYAAgABAAEAAAAcAAUAAgABAAEAAAAcAAQAAgABAAEAAAAcAAMAAgABAAEAAAAcAAIAAgABAAEAAAAcAAEAAgABAAEAAAAcAAAAAgABAAAAAAAbAA8AAgABAAEAAAAbAA4AAgABAAEAAAAbAA0AAgABAAEAAAAbAAwAAgABAAEAAAAbAAsAAgABAAEAAAAbAAoAAgABAAEAAAAbAAkAAgABAAEAAAAbAAgAAgABAAEAAAAbAAcAAgABAAEAAAAbAAYAAgABAAEAAAAbAAUAAgABAAEAAAAbAAQAAgABAAEAAAAbAAMAAgABAAEAAAAbAAIAAgABAAEAAAAbAAEAAgABAAEAAAAbAAAAAgABAAAAAAAaAA8AAgABAAEAAAAaAA4AAgABAAEAAAAaAA0AAgABAAEAAAAaAAwAAgABAAEAAAAaAAsAAgABAAEAAAAaAAoAAgABAAEAAAAaAAkAAgABAAEAAAAaAAgAAgABAAEAAAAaAAcAAgABAAEAAAAaAAYAAgABAAEAAAAaAAUAAgABAAEAAAAaAAQAAgABAAEAAAAaAAMAAgABAAEAAAAaAAIAAgABAAEAAAAaAAEAAgABAAEAAAAaAAAAAgABAAAAAAAZAA8AAgABAAEAAAAZAA4AAgABAAEAAAAZAA0AAgABAAEAAAAZAAwAAgABAAEAAAAZAAsAAgABAAEAAAAZAAoAAgABAAEAAAAZAAkAAgABAAEAAAAZAAgAAgABAAEAAAAZAAcAAgABAAEAAAAZAAYAAgABAAEAAAAZAAUAAgABAAEAAAAZAAQAAgABAAEAAAAZAAMAAgABAAEAAAAZAAIAAgABAAEAAAAZAAEAAgABAAEAAAAZAAAAAgABAAAAAAAYAA8AAgABAAEAAAAYAA4AAgABAAEAAAAYAA0AAgABAAEAAAAYAAwAAgABAAEAAAAYAAsAAgABAAEAAAAYAAoAAgABAAEAAAAYAAkAAgABAAEAAAAYAAgAAgABAAEAAAAYAAcAAgABAAEAAAAYAAYAAgABAAEAAAAYAAUAAgABAAEAAAAYAAQAAgABAAEAAAAYAAMAAgABAAEAAAAYAAIAAgABAAEAAAAYAAEAAgABAAEAAAAYAAAAAgABAAAAAAAXAA8AAgABAAEAAAAXAA4AAgABAAEAAAAXAA0AAgABAAEAAAAXAAwAAgABAAEAAAAXAAsAAgABAAEAAAAXAAoAAgABAAEAAAAXAAkAAgABAAEAAAAXAAgAAgABAAEAAAAXAAcAAgABAAEAAAAXAAYAAgABAAEAAAAXAAUAAgABAAEAAAAXAAQAAgABAAEAAAAXAAMAAgABAAEAAAAXAAIAAgABAAEAAAAXAAEAAgABAAEAAAAXAAAAAgABAAAAAAAWAA8AAgABAAEAAAAWAA4AAgABAAEAAAAWAA0AAgABAAEAAAAWAAwAAgABAAEAAAAWAAsAAgABAAEAAAAWAAoAAgABAAEAAAAWAAkAAgABAAEAAAAWAAgAAgABAAEAAAAWAAcAAgABAAEAAAAWAAYAAgABAAEAAAAWAAUAAgABAAEAAAAWAAQAAgABAAEAAAAWAAMAAgABAAEAAAAWAAIAAgABAAEAAAAWAAEAAgABAAEAAAAWAAAAAgABAAAAAAAVAA8AAgABAAEAAAAVAA4AAgABAAEAAAAVAA0AAgABAAEAAAAVAAwAAgABAAEAAAAVAAsAAgABAAEAAAAVAAoAAgABAAEAAAAVAAkAAgABAAEAAAAVAAgAAgABAAEAAAAVAAcAAgABAAEAAAAVAAYAAgABAAEAAAAVAAUAAgABAAEAAAAVAAQAAgABAAEAAAAVAAMAAgABAAEAAAAVAAIAAgABAAEAAAAVAAEAAgABAAEAAAAVAAAAAgABAAAAAAAUAA8AAgABAAEAAAAUAA4AAgABAAEAAAAUAA0AAgABAAEAAAAUAAwAAgABAAEAAAAUAAsAAgABAAEAAAAUAAoAAgABAAEAAAAUAAkAAgABAAEAAAAUAAgAAgABAAEAAAAUAAcAAgABAAEAAAAUAAYAAgABAAEAAAAUAAUAAgABAAEAAAAUAAQAAgABAAEAAAAUAAMAAgABAAEAAAAUAAIAAgABAAEAAAAUAAEAAgABAAEAAAAUAAAAAgABAAAAAAATAA8AAgABAAEAAAATAA4AAgABAAEAAAATAA0AAgABAAEAAAATAAwAAgABAAEAAAATAAsAAgABAAEAAAATAAoAAgABAAEAAAATAAkAAgABAAEAAAATAAgAAgABAAEAAAATAAcAAgABAAEAAAATAAYAAgABAAEAAAATAAUAAgABAAEAAAATAAQAAgABAAEAAAATAAMAAgABAAEAAAATAAIAAgABAAEAAAATAAEAAgABAAEAAAATAAAAAgABAAAAAAASAA8AAgABAAEAAAASAA4AAgABAAEAAAASAA0AAgABAAEAAAASAAwAAgABAAEAAAASAAsAAgABAAEAAAASAAoAAgABAAEAAAASAAkAAgABAAEAAAASAAgAAgABAAEAAAASAAcAAgABAAEAAAASAAYAAgABAAEAAAASAAUAAgABAAEAAAASAAQAAgABAAEAAAASAAMAAgABAAEAAAASAAIAAgABAAEAAAASAAEAAgABAAEAAAASAAAAAgABAAAAAAARAA8AAgABAAEAAAARAA4AAgABAAEAAAARAA0AAgABAAEAAAARAAwAAgABAAEAAAARAAsAAgABAAEAAAARAAoAAgABAAEAAAARAAkAAgABAAEAAAARAAgAAgABAAEAAAARAAcAAgABAAEAAAARAAYAAgABAAEAAAARAAUAAgABAAEAAAARAAQAAgABAAEAAAARAAMAAgABAAEAAAARAAIAAgABAAEAAAARAAEAAgABAAEAAAARAAAAAgABAAAAAAAQAA8AAgABAAEAAAAQAA4AAgABAAEAAAAQAA0AAgABAAEAAAAQAAwAAgABAAEAAAAQAAsAAgABAAEAAAAQAAoAAgABAAEAAAAQAAkAAgABAAEAAAAQAAgAAgABAAEAAAAQAAcAAgABAAEAAAAQAAYAAgABAAEAAAAQAAUAAgABAAEAAAAQAAQAAgABAAEAAAAQAAMAAgABAAEAAAAQAAIAAgABAAEAAAAQAAEAAgABAAEAAAAQAAAAAgABAAAAAAAPAA8AAgABAAEAAAAPAA4AAgABAAEAAAAPAA0AAgABAAEAAAAPAAwAAgABAAEAAAAPAAsAAgABAAEAAAAPAAoAAgABAAEAAAAPAAkAAgABAAEAAAAPAAgAAgABAAEAAAAPAAcAAgABAAEAAAAPAAYAAgABAAEAAAAPAAUAAgABAAEAAAAPAAQAAgABAAEAAAAPAAMAAgABAAEAAAAPAAIAAgABAAEAAAAPAAEAAgABAAEAAAAPAAAAAgABAAAAAAAOAA8AAgABAAEAAAAOAA4AAgABAAEAAAAOAA0AAgABAAEAAAAOAAwAAgABAAEAAAAOAAsAAgABAAEAAAAOAAoAAgABAAEAAAAOAAkAAgABAAEAAAAOAAgAAgABAAEAAAAOAAcAAgABAAEAAAAOAAYAAgABAAEAAAAOAAUAAgABAAEAAAAOAAQAAgABAAEAAAAOAAMAAgABAAEAAAAOAAIAAgABAAEAAAAOAAEAAgABAAEAAAAOAAAAAgABAAAAAAANAA8AAgABAAEAAAANAA4AAgABAAEAAAANAA0AAgABAAEAAAANAAwAAgABAAEAAAANAAsAAgABAAEAAAANAAoAAgABAAEAAAANAAkAAgABAAEAAAANAAgAAgABAAEAAAANAAcAAgABAAEAAAANAAYAAgABAAEAAAANAAUAAgABAAEAAAANAAQAAgABAAEAAAANAAMAAgABAAEAAAANAAIAAgABAAEAAAANAAEAAgABAAEAAAANAAAAAgABAAAAAAAMAA8AAgABAAEAAAAMAA4AAgABAAEAAAAMAA0AAgABAAEAAAAMAAwAAgABAAEAAAAMAAsAAgABAAEAAAAMAAoAAgABAAEAAAAMAAkAAgABAAEAAAAMAAgAAgABAAEAAAAMAAcAAgABAAEAAAAMAAYAAgABAAEAAAAMAAUAAgABAAEAAAAMAAQAAgABAAEAAAAMAAMAAgABAAEAAAAMAAIAAgABAAEAAAAMAAEAAgABAAEAAAAMAAAAAgABAAAAAAALAA8AAgABAAEAAAALAA4AAgABAAEAAAALAA0AAgABAAEAAAALAAwAAgABAAEAAAALAAsAAgABAAEAAAALAAoAAgABAAEAAAALAAkAAgABAAEAAAALAAgAAgABAAEAAAALAAcAAgABAAEAAAALAAYAAgABAAEAAAALAAUAAgABAAEAAAALAAQAAgABAAEAAAALAAMAAgABAAEAAAALAAIAAgABAAEAAAALAAEAAgABAAEAAAALAAAAAgABAAAAAAAKAA8AAgABAAEAAAAKAA4AAgABAAEAAAAKAA0AAgABAAEAAAAKAAwAAgABAAEAAAAKAAsAAgABAAEAAAAKAAoAAgABAAEAAAAKAAkAAgABAAEAAAAKAAgAAgABAAEAAAAKAAcAAgABAAEAAAAKAAYAAgABAAEAAAAKAAUAAgABAAEAAAAKAAQAAgABAAEAAAAKAAMAAgABAAEAAAAKAAIAAgABAAEAAAAKAAEAAgABAAEAAAAKAAAAAgABAAAAAAAJAA8AAgABAAEAAAAJAA4AAgABAAEAAAAJAA0AAgABAAEAAAAJAAwAAgABAAEAAAAJAAsAAgABAAEAAAAJAAoAAgABAAEAAAAJAAkAAgABAAEAAAAJAAgAAgABAAEAAAAJAAcAAgABAAEAAAAJAAYAAgABAAEAAAAJAAUAAgABAAEAAAAJAAQAAgABAAEAAAAJAAMAAgABAAEAAAAJAAIAAgABAAEAAAAJAAEAAgABAAEAAAAJAAAAAgABAAAAAAAIAA8AAgABAAEAAAAIAA4AAgABAAEAAAAIAA0AAgABAAEAAAAIAAwAAgABAAEAAAAIAAsAAgABAAEAAAAIAAoAAgABAAEAAAAIAAkAAgABAAEAAAAIAAgAAgABAAEAAAAIAAcAAgABAAEAAAAIAAYAAgABAAEAAAAIAAUAAgABAAEAAAAIAAQAAgABAAEAAAAIAAMAAgABAAEAAAAIAAIAAgABAAEAAAAIAAEAAgABAAEAAAAIAAAAAgABAAAAAAAHAA8AAgABAAEAAAAHAA4AAgABAAEAAAAHAA0AAgABAAEAAAAHAAwAAgABAAEAAAAHAAsAAgABAAEAAAAHAAoAAgABAAEAAAAHAAkAAgABAAEAAAAHAAgAAgABAAEAAAAHAAcAAgABAAEAAAAHAAYAAgABAAEAAAAHAAUAAgABAAEAAAAHAAQAAgABAAEAAAAHAAMAAgABAAEAAAAHAAIAAgABAAEAAAAHAAEAAgABAAEAAAAHAAAAAgABAAAAAAAGAA8AAgABAAEAAAAGAA4AAgABAAEAAAAGAA0AAgABAAEAAAAGAAwAAgABAAEAAAAGAAsAAgABAAEAAAAGAAoAAgABAAEAAAAGAAkAAgABAAEAAAAGAAgAAgABAAEAAAAGAAcAAgABAAEAAAAGAAYAAgABAAEAAAAGAAUAAgABAAEAAAAGAAQAAgABAAEAAAAGAAMAAgABAAEAAAAGAAIAAgABAAEAAAAGAAEAAgABAAEAAAAGAAAAAgABAAAAAAAFAA8AAgABAAEAAAAFAA4AAgABAAEAAAAFAA0AAgABAAEAAAAFAAwAAgABAAEAAAAFAAsAAgABAAEAAAAFAAoAAgABAAEAAAAFAAkAAgABAAEAAAAFAAgAAgABAAEAAAAFAAcAAgABAAEAAAAFAAYAAgABAAEAAAAFAAUAAgABAAEAAAAFAAQAAgABAAEAAAAFAAMAAgABAAEAAAAFAAIAAgABAAEAAAAFAAEAAgABAAEAAAAFAAAAAgABAAAAAAAEAA8AAgABAAEAAAAEAA4AAgABAAEAAAAEAA0AAgABAAEAAAAEAAwAAgABAAEAAAAEAAsAAgABAAEAAAAEAAoAAgABAAEAAAAEAAkAAgABAAEAAAAEAAgAAgABAAEAAAAEAAcAAgABAAEAAAAEAAYAAgABAAEAAAAEAAUAAgABAAEAAAAEAAQAAgABAAEAAAAEAAMAAgABAAEAAAAEAAIAAgABAAEAAAAEAAEAAgABAAEAAAAEAAAAAgABAAAAAAADAA8AAgABAAEAAAADAA4AAgABAAEAAAADAA0AAgABAAEAAAADAAwAAgABAAEAAAADAAsAAgABAAEAAAADAAoAAgABAAEAAAADAAkAAgABAAEAAAADAAgAAgABAAEAAAADAAcAAgABAAEAAAADAAYAAgABAAEAAAADAAUAAgABAAEAAAADAAQAAgABAAEAAAADAAMAAgABAAEAAAADAAIAAgABAAEAAAADAAEAAgABAAEAAAADAAAAAgABAAAAAAACAA8AAgABAAEAAAACAA4AAgABAAEAAAACAA0AAgABAAEAAAACAAwAAgABAAEAAAACAAsAAgABAAEAAAACAAoAAgABAAEAAAACAAkAAgABAAEAAAACAAgAAgABAAEAAAACAAcAAgABAAEAAAACAAYAAgABAAEAAAACAAUAAgABAAEAAAACAAQAAgABAAEAAAACAAMAAgABAAEAAAACAAIAAgABAAEAAAACAAEAAgABAAEAAAACAAAAAgABAAAAAAABAA8AAgABAAEAAAABAA4AAgABAAEAAAABAA0AAgABAAEAAAABAAwAAgABAAEAAAABAAsAAgABAAEAAAABAAoAAgABAAEAAAABAAkAAgABAAEAAAABAAgAAgABAAEAAAABAAcAAgABAAEAAAABAAYAAgABAAEAAAABAAUAAgABAAEAAAABAAQAAgABAAEAAAABAAMAAgABAAEAAAABAAIAAgABAAEAAAABAAEAAgABAAEAAAABAAAAAgABAAAAAAAAAA8AAgAAAAEAAAAAAA4AAgAAAAEAAAAAAA0AAgAAAAEAAAAAAAwAAgAAAAEAAAAAAAsAAgAAAAEAAAAAAAoAAgAAAAEAAAAAAAkAAgAAAAEAAAAAAAgAAgAAAAEAAAAAAAcAAgAAAAEAAAAAAAYAAgAAAAEAAAAAAAUAAgAAAAEAAAAAAAQAAgAAAAEAAAAAAAMAAgAAAAEAAAAAAAIAAgAAAAEAAAAAAAEAAgAAAAEAAAAAAAAAAgAAAAAAAAABABAAAgABAAIAAAAAABAAAgAAAAIAAAACABAAAgABAAIAAAADABAAAgABAAIAAAAEABAAAgABAAIAAAAFABAAAgABAAIAAAAGABAAAgABAAIAAAAHABAAAgABAAIAAAAIABAAAgABAAIAAAAJABAAAgABAAIAAAAKABAAAgABAAIAAAALABAAAAABAAEAAAAMABAAAAABAAEAAAANABAAAgABAAEAAAAOABAAAgABAAEAAAAPABAAAAABAAEAAAAQABAAAAABAAEAAAARABAAAAABAAEAAAASABAAAAABAAEAAAATABAAAAABAAEAAAAUABAAAAABAAEAAAAVABAAAgABAAIAAAAWABAAAgABAAIAAAAXABAAAgABAAIAAAAYABAAAgABAAIAAAAZABAAAgABAAIAAAAaABAAAgABAAIAAAAbABAAAgABAAIAAAAcABAAAgABAAIAAAAdABAAAgABAAIAAAAeABAAAgABAAIAAAAfABAAAgACAAIAAAD//xAAAwADAAEAAAD//w8AAwADAAEAAAD//w4AAwADAAEAAAD//w0AAwADAAEAAAD//wwAAwADAAEAAAD//wsAAwADAAEAAAD//woAAwADAAEAAAD//wkAAwADAAEAAAD//wgAAwADAAEAAAD//wcAAwADAAEAAAD//wYAAwADAAEAAAD//wUAAwADAAEAAAD//wQAAwADAAEAAAD//wMAAwADAAEAAAD//wIAAwADAAEAAAD//wEAAwADAAEAAAD//wAAAwADAAEAAAAgABAAAwADAAEAAAAgAA8AAwADAAEAAAAgAA4AAwADAAEAAAAgAA0AAwADAAEAAAAgAAwAAwADAAEAAAAgAAsAAwADAAEAAAAgAAoAAwADAAEAAAAgAAkAAwADAAEAAAAgAAgAAwADAAEAAAAgAAcAAwADAAEAAAAgAAYAAwADAAEAAAAgAAUAAwADAAEAAAAgAAQAAwADAAEAAAAgAAMAAwADAAEAAAAgAAIAAwADAAEAAAAgAAEAAwADAAEAAAAgAAAAAwADAAEAAAAgABEAAwAHAAMAAAAfABEAAwABAAMAAAAeABEAAwABAAMAAAAdABEAAwABAAMAAAAcABEAAwABAAMAAAAbABEAAwABAAMAAAAaABEAAwABAAMAAAAZABEAAwABAAMAAAAYABEAAwABAAMAAAAXABEAAwABAAMAAAAWABEAAwABAAMAAAAVABEAAwABAAMAAAAUABEAAwAAAAMAAAALABEAAAABAAEAAAAKABEAAwABAAMAAAAJABEAAwABAAMAAAAIABEAAwABAAMAAAAHABEAAwABAAMAAAAGABEAAwABAAMAAAAFABEAAwABAAMAAAAEABEAAwABAAMAAAADABEAAwABAAMAAAACABEAAwABAAMAAAABABEAAwABAAMAAAAAABEAAwABAAMAAAD//xEAAwAEAAMAAAAgAP//AwAHAAAAAAAfAP//AwABAAMAAAAeAP//AwABAAMAAAAdAP//AwABAAMAAAAcAP//AwABAAMAAAAbAP//AwABAAMAAAAaAP//AwABAAMAAAAZAP//AwABAAMAAAAYAP//AwABAAMAAAAXAP//AwABAAMAAAAWAP//AwABAAMAAAAVAP//AwABAAMAAAAUAP//AwABAAMAAAATAP//AwABAAMAAAASAP//AwABAAMAAAARAP//AwABAAMAAAAQAP//AwABAAMAAAAPAP//AwABAAMAAAAOAP//AwABAAMAAAANAP//AwABAAMAAAAMAP//AwABAAMAAAALAP//AwABAAMAAAAKAP//AwABAAMAAAAJAP//AwABAAMAAAAIAP//AwABAAMAAAAHAP//AwABAAMAAAAGAP//AwABAAMAAAAFAP//AwABAAMAAAAEAP//AwABAAMAAAADAP//AwABAAMAAAACAP//AwABAAMAAAABAP//AwABAAMAAAAAAP//AwABAAMAAAD/////AwAEAAAAAAAOABEAAAABAAEAAAAPABEAAAABAAEAAAARABEAAAABAAEAAAAQABEAAAABAAEAAAATABEAAAABAAEAAAASABEAAAABAAEAAAANABEAAAABAAEAAAAMABEAAAABAAEAAAA=")
 tile_set = SubResource("TileSet_2vt33")
-script = ExtResource("7_asqu5")
+script = ExtResource("7_rco8k")
 
 [node name="path" type="TileMapLayer" parent="." unique_id=32549994]
 tile_set = SubResource("TileSet_kb334")
@@ -1902,89 +1902,89 @@ tile_set = SubResource("TileSet_ujn84")
 position = Vector2(-260, -515)
 tile_set = SubResource("TileSet_afqhc")
 
-[node name="ShopExit" parent="." unique_id=1130782072 instance=ExtResource("20_5vdt1")]
+[node name="ShopExit" parent="." unique_id=1130782072 instance=ExtResource("17_7dr2v")]
 z_index = 4
 position = Vector2(232, 271)
-script = ExtResource("18_iwsfo")
+script = ExtResource("18_7v3ar")
 level = "uid://d4m5jbrr8jnn"
 target_transition_area = "ShopEnter"
 size = 1
 side = 3
 
-[node name="NPC" parent="." unique_id=1283121895 instance=ExtResource("19_firko")]
+[node name="NPC" parent="." unique_id=1283121895 instance=ExtResource("19_caub4")]
 position = Vector2(71, 133)
-npc_resource = ExtResource("20_2ts1k")
+npc_resource = ExtResource("20_5itg3")
 
-[node name="npc_behaviour_path" parent="NPC" unique_id=2181873 instance=ExtResource("21_q01j2")]
+[node name="npc_behaviour_path" parent="NPC" unique_id=2181873 instance=ExtResource("21_acb0r")]
 process_mode = 1
 
-[node name="PatrolPath" parent="NPC/npc_behaviour_path" unique_id=1389690436 instance=ExtResource("22_q13lo")]
+[node name="PatrolPath" parent="NPC/npc_behaviour_path" unique_id=1389690436 instance=ExtResource("22_hd1j6")]
 
-[node name="PatrolPath2" parent="NPC/npc_behaviour_path" unique_id=1871047677 instance=ExtResource("22_q13lo")]
+[node name="PatrolPath2" parent="NPC/npc_behaviour_path" unique_id=1871047677 instance=ExtResource("22_hd1j6")]
 position = Vector2(82, -16)
 
-[node name="DialogueInteract" parent="NPC" unique_id=1263098870 instance=ExtResource("23_gxrpg")]
+[node name="DialogueInteract" parent="NPC" unique_id=1263098870 instance=ExtResource("23_jc6ag")]
 
 [node name="DialogueText" type="Node" parent="NPC/DialogueInteract" unique_id=2141084630]
-script = ExtResource("24_v3hm7")
+script = ExtResource("24_3vbd7")
 text = "hello! can you help me test my dialogue system?"
-npc_data = ExtResource("20_2ts1k")
+npc_data = ExtResource("20_5itg3")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="DialogueChoice" type="Node" parent="NPC/DialogueInteract" unique_id=2132535565]
-script = ExtResource("25_45gjd")
-npc_data = ExtResource("20_2ts1k")
+script = ExtResource("25_cxvrd")
+npc_data = ExtResource("20_5itg3")
 metadata/_custom_type_script = "uid://drybe70ryxot3"
 
 [node name="DialogueBranch1" type="Node" parent="NPC/DialogueInteract/DialogueChoice" unique_id=689189707]
-script = ExtResource("26_io753")
+script = ExtResource("26_dv0d3")
 text = "of course!"
 metadata/_custom_type_script = "uid://dtphlr3uq8105"
 
 [node name="DialogueText" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch1" unique_id=100928287]
-script = ExtResource("24_v3hm7")
+script = ExtResource("24_3vbd7")
 text = "yeah no prob."
-npc_data = ExtResource("27_vmqx0")
+npc_data = ExtResource("27_g0s77")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="DialogueText3" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch1" unique_id=431287730]
-script = ExtResource("24_v3hm7")
+script = ExtResource("24_3vbd7")
 text = "thank you!!"
-npc_data = ExtResource("20_2ts1k")
+npc_data = ExtResource("20_5itg3")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="DialogueText2" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch1" unique_id=1847912815]
-script = ExtResource("24_v3hm7")
+script = ExtResource("24_3vbd7")
 text = "i am also saying a second thing!"
-npc_data = ExtResource("20_2ts1k")
+npc_data = ExtResource("20_5itg3")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
 [node name="DialogueBranch2" type="Node" parent="NPC/DialogueInteract/DialogueChoice" unique_id=2123520220]
-script = ExtResource("26_io753")
+script = ExtResource("26_dv0d3")
 text = "no >:("
 metadata/_custom_type_script = "uid://dtphlr3uq8105"
 
 [node name="DialogueText" type="Node" parent="NPC/DialogueInteract/DialogueChoice/DialogueBranch2" unique_id=584075527]
-script = ExtResource("24_v3hm7")
+script = ExtResource("24_3vbd7")
 text = "this is so sad..."
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
-[node name="NPC2" parent="." unique_id=1103876732 instance=ExtResource("19_firko")]
+[node name="NPC2" parent="." unique_id=1103876732 instance=ExtResource("19_caub4")]
 position = Vector2(210, 123)
-npc_resource = ExtResource("28_4f3s8")
+npc_resource = ExtResource("28_q4hqs")
 
-[node name="DialogueInteract" parent="NPC2" unique_id=261822014 instance=ExtResource("23_gxrpg")]
+[node name="DialogueInteract" parent="NPC2" unique_id=261822014 instance=ExtResource("23_jc6ag")]
 
 [node name="DialogueText" type="Node" parent="NPC2/DialogueInteract" unique_id=740696837]
-script = ExtResource("24_v3hm7")
+script = ExtResource("24_3vbd7")
 text = "hello. "
-npc_data = ExtResource("28_4f3s8")
+npc_data = ExtResource("28_q4hqs")
 metadata/_custom_type_script = "uid://bdup518x3hf3n"
 
-[node name="npc_behaviour_path" parent="NPC2" unique_id=984078198 instance=ExtResource("21_q01j2")]
+[node name="npc_behaviour_path" parent="NPC2" unique_id=984078198 instance=ExtResource("21_acb0r")]
 process_mode = 1
 
-[node name="PatrolPath" parent="NPC2/npc_behaviour_path" unique_id=1606584788 instance=ExtResource("22_q13lo")]
+[node name="PatrolPath" parent="NPC2/npc_behaviour_path" unique_id=1606584788 instance=ExtResource("22_hd1j6")]
 
-[node name="PatrolPath2" parent="NPC2/npc_behaviour_path" unique_id=1968395820 instance=ExtResource("22_q13lo")]
+[node name="PatrolPath2" parent="NPC2/npc_behaviour_path" unique_id=1968395820 instance=ExtResource("22_hd1j6")]
 position = Vector2(12, 53)
