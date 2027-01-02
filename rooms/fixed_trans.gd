@@ -34,8 +34,6 @@ func on_player_entered(_player:Node2D):
 		RoomManager.go_back(target_transition_area,offset)
 	else:
 		self.is_return_door = true
-		#if RoomManager.current_id != -1:
-			#RoomManager.queued_trans_room = get_tree().current_scene.scene_file_path
 		RoomManager.load_level(level, target_transition_area, offset, false, -1)
 
 	

@@ -131,7 +131,6 @@ func set_dialogue_choice(data:DialogueChoice):
 	choices.get_child(0).grab_focus()
 
 func dialogue_choice_made(data:DialogueBranch):
-	#play sfx
 	choices.visible = false
 	show_dialogue(data.dialogue_items)
 	pass

@@ -63,7 +63,6 @@ func _on_options_pressed() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var options = load("res://options.tscn").instantiate()
-	#options.closed.connect(hide_options)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	add_child(options)

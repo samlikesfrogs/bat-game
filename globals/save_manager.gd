@@ -48,7 +48,6 @@ func load_game():
 		return
 		
 	RoomManager.current_id = current_save.current_id
-	#RoomManager.queued_trans_room = current_save.queued_trans_room
 	RoomManager.id = current_save.id 
 	RoomManager.room_data = current_save.get("room_data", {}).duplicate(true)
 
@@ -74,7 +73,6 @@ func update_player_data():
 func update_scene():
 	current_save.prev_id = RoomManager.prev_id
 	current_save.current_id = RoomManager.current_id
-	#current_save.queued_trans_room = RoomManager.queued_trans_room
 	current_save.id = RoomManager.id
 	current_save.room_data = RoomManager.room_data.duplicate(true)
 	current_save.scene_path = get_tree().current_scene.scene_file_path

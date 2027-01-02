@@ -77,7 +77,7 @@ func _process(delta):
 		recharge_timer-= delta
 		var total_time = cooldown_per[ammo]
 		var progress = 1.0 - (recharge_timer/total_time)
-		shots_fired.emit(ammo, max_ammo, progress) #for ui later....
+		shots_fired.emit(ammo, max_ammo, progress) 
 		if recharge_timer<=0.0:
 			ammo+=1
 			if ammo < max_ammo:
