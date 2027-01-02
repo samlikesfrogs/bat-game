@@ -1,10 +1,10 @@
 [gd_resource type="Theme" format=3 uid="uid://bvait1tcdvu8d"]
 
-[ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://3x5-Microfont.ttf" id="1_jjpe7"]
+[ext_resource type="FontFile" uid="uid://c1tpdh11d0q75" path="res://themes and stuff/3x5-Microfont.ttf" id="1_jjpe7"]
 [ext_resource type="Texture2D" uid="uid://bhs2bffoomyul" path="res://aart/UI/Theme Wood/nine_path_panel.png" id="2_5nl6s"]
-[ext_resource type="StyleBox" uid="uid://qmw00pcfa5jt" path="res://pressed.tres" id="2_22sbv"]
-[ext_resource type="StyleBox" uid="uid://dxrxealopbm5w" path="res://hovered.tres" id="3_2kni4"]
-[ext_resource type="Texture2D" uid="uid://bnvh8p2lcegp0" path="res://normal.tres" id="3_k2yff"]
+[ext_resource type="StyleBox" uid="uid://qmw00pcfa5jt" path="res://themes and stuff/pressed.tres" id="2_22sbv"]
+[ext_resource type="StyleBox" uid="uid://dxrxealopbm5w" path="res://themes and stuff/hovered.tres" id="3_2kni4"]
+[ext_resource type="Texture2D" uid="uid://bnvh8p2lcegp0" path="res://themes and stuff/normal.tres" id="3_k2yff"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5nl6s"]
 content_margin_left = 4.0
@@ -35,11 +35,11 @@ texture_margin_bottom = 8.0
 [resource]
 Button/colors/font_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 Button/colors/font_disabled_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
-Button/colors/font_focus_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
-Button/colors/font_hover_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+Button/colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+Button/colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
 Button/colors/font_hover_pressed_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 Button/colors/font_outline_color = Color(0, 0, 0, 1)
-Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
 Button/colors/icon_focus_color = Color(1, 1, 1, 1)
 Button/colors/icon_hover_color = Color(1, 1, 1, 1)

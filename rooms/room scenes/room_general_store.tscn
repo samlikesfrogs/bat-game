@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bioe1ubux81h0"]
 
-[ext_resource type="Script" uid="uid://hmcls11nx4yr" path="res://room_general_store.gd" id="1_vud6n"]
+[ext_resource type="Script" uid="uid://hmcls11nx4yr" path="res://rooms/room_general_store.gd" id="1_vud6n"]
 [ext_resource type="Texture2D" uid="uid://jo85n1ng082y" path="res://aart/tiles/tileset_Dirt to grass - dirt path.png" id="2_pwfqm"]
 [ext_resource type="Texture2D" uid="uid://ci0rm8546pcjm" path="res://aart/tiles/tileset_Dirt to water.png" id="3_wm6i5"]
 [ext_resource type="Texture2D" uid="uid://b3hvu0cr8ngk2" path="res://aart/tiles/tileset_Lake to dit.png" id="4_o5a67"]

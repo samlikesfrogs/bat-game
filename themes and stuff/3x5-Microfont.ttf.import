@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://c1tpdh11d0q75"
-path="res://.godot/imported/3x5-Microfont.ttf-a8590eea058b6eb34fc16fe3cf0502c7.fontdata"
+path="res://.godot/imported/3x5-Microfont.ttf-ca701bdfe1f79c19d53ab68fbbdc9c2c.fontdata"
 
 [deps]
 
-source_file="res://3x5-Microfont.ttf"
-dest_files=["res://.godot/imported/3x5-Microfont.ttf-a8590eea058b6eb34fc16fe3cf0502c7.fontdata"]
+source_file="res://themes and stuff/3x5-Microfont.ttf"
+dest_files=["res://.godot/imported/3x5-Microfont.ttf-ca701bdfe1f79c19d53ab68fbbdc9c2c.fontdata"]
 
 [params]
 

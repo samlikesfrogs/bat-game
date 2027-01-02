@@ -99,6 +99,9 @@ func show_options():
 
 func hide_options():
 	options_button.mouse_filter=Control.MOUSE_FILTER_PASS
+	await get_tree().process_frame
+	await get_tree().process_frame
+	options_button.grab_focus()
 	
 func quit_game():
 	$Control.mouse_filter=Control.MOUSE_FILTER_IGNORE

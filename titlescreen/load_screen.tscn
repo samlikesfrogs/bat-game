@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://3vevrp11ajcm" path="res://titlescreen/menu_button_select.png" id="8_7wvmd"]
 [ext_resource type="Texture2D" uid="uid://u3cl0b36knif" path="res://titlescreen/menu_button_hover.png" id="9_wtnwv"]
 [ext_resource type="Texture2D" uid="uid://b4f5g8alvwl4q" path="res://titlescreen/Sprite-0002.png" id="10_fnnyl"]
+[ext_resource type="Script" uid="uid://cugywnkxrr7ik" path="res://reusable/GUIButton.gd" id="10_k6itg"]
 [ext_resource type="AudioStream" uid="uid://db3ow1e3psb8t" path="res://sound/Cozy SFX Volume 1/UI/MENU_CLICK_2.wav" id="11_hg1ua"]
 [ext_resource type="AudioStream" uid="uid://dlpp787yhydl1" path="res://sound/Cozy SFX Volume 1/UI/MENU_HOVER_2.wav" id="12_gp6q8"]
 
@@ -54,9 +55,6 @@ texture = ExtResource("7_kmnpc")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i7t6u"]
 texture = ExtResource("8_7wvmd")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dasdi"]
-texture = ExtResource("9_wtnwv")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_77pvn"]
 texture = ExtResource("7_kmnpc")
@@ -127,7 +125,7 @@ offset_top = 75.0
 offset_right = 174.0
 offset_bottom = 115.0
 
-[node name="new_game" type="Button" parent="Control" unique_id=233097003]
+[node name="new_game" type="Button" parent="Control" unique_id=1408162195]
 z_index = 4
 custom_minimum_size = Vector2(112, 32)
 custom_maximum_size = Vector2(112, 32)
@@ -145,10 +143,10 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.5, 0.5)
 focus_neighbor_bottom = NodePath("../continue")
-theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_colors/font_pressed_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_pressed_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+theme_override_colors/font_hover_color = Color(0.9843137, 0.99607843, 0.8745098, 0)
 theme_override_fonts/font = ExtResource("6_4jkmf")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_php4a")
@@ -157,8 +155,10 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_hvw4f")
 theme_override_styles/hover = SubResource("StyleBoxTexture_c6exi")
 theme_override_styles/focus = SubResource("StyleBoxTexture_lsimw")
 text = "new game"
+script = ExtResource("10_k6itg")
+metadata/_custom_type_script = "uid://cugywnkxrr7ik"
 
-[node name="continue" type="Button" parent="Control" unique_id=1677469855]
+[node name="continue" type="Button" parent="Control" unique_id=500429955]
 z_index = 4
 custom_minimum_size = Vector2(112, 32)
 custom_maximum_size = Vector2(112, 32)
@@ -174,19 +174,22 @@ grow_horizontal = 2
 scale = Vector2(0.5, 0.5)
 focus_neighbor_top = NodePath("../new_game")
 focus_neighbor_bottom = NodePath("../options")
-theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_pressed_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+theme_override_colors/font_hover_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 theme_override_fonts/font = ExtResource("6_4jkmf")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_n4qgs")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_i7t6u")
-theme_override_styles/hover = SubResource("StyleBoxTexture_dasdi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_n4qgs")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_77pvn")
 theme_override_styles/focus = SubResource("StyleBoxTexture_nkkl2")
 text = "continue"
+script = ExtResource("10_k6itg")
+metadata/_custom_type_script = "uid://cugywnkxrr7ik"
 
-[node name="options" type="Button" parent="Control" unique_id=2141643427]
+[node name="options" type="Button" parent="Control" unique_id=135395450]
 z_index = 4
 custom_minimum_size = Vector2(112, 32)
 custom_maximum_size = Vector2(112, 32)
@@ -202,18 +205,21 @@ grow_horizontal = 2
 scale = Vector2(0.5, 0.5)
 focus_neighbor_top = NodePath("../continue")
 focus_neighbor_bottom = NodePath("../quit")
-theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_pressed_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+theme_override_colors/font_hover_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 theme_override_fonts/font = ExtResource("6_4jkmf")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_n4qgs")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_i7t6u")
-theme_override_styles/hover = SubResource("StyleBoxTexture_dasdi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_n4qgs")
 theme_override_styles/focus = SubResource("StyleBoxTexture_nkkl2")
 text = "options"
+script = ExtResource("10_k6itg")
+metadata/_custom_type_script = "uid://cugywnkxrr7ik"
 
-[node name="quit" type="Button" parent="Control" unique_id=819418864]
+[node name="quit" type="Button" parent="Control" unique_id=1859925882]
 z_index = 4
 custom_minimum_size = Vector2(112, 32)
 custom_maximum_size = Vector2(112, 32)
@@ -228,16 +234,19 @@ offset_bottom = 89.0
 grow_horizontal = 2
 scale = Vector2(0.5, 0.5)
 focus_neighbor_top = NodePath("../options")
-theme_override_colors/font_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 theme_override_colors/font_focus_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
-theme_override_colors/font_hover_color = Color(0.99215686, 0.8627451, 0.5921569, 1)
+theme_override_colors/font_pressed_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
+theme_override_colors/font_hover_color = Color(0.9843137, 0.99607843, 0.8745098, 1)
 theme_override_fonts/font = ExtResource("6_4jkmf")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_n4qgs")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_i7t6u")
-theme_override_styles/hover = SubResource("StyleBoxTexture_dasdi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_n4qgs")
 theme_override_styles/focus = SubResource("StyleBoxTexture_nkkl2")
 text = "quit"
+script = ExtResource("10_k6itg")
+metadata/_custom_type_script = "uid://cugywnkxrr7ik"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1573737557]
 position = Vector2(162, 40)

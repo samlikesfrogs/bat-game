@@ -73,6 +73,9 @@ func _ready() -> void:
 	
 func on_visibility_changed():
 	on_off(panel1, true)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	back.grab_focus()
 	
 func cache_default_bindings():
 	default_bindings.clear()
@@ -209,6 +212,9 @@ func on_back_pressed():
 	play_click()
 	if panel2.visible == true:
 		on_off(panel1, true)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		controls.grab_focus()
 	else:
 		hide()
 		closed.emit()
@@ -255,6 +261,9 @@ func apply_wo_saving(music_vol:float, sfx_vol:float, vol:float, is_fullscreen:bo
 		
 func on_controls_pressed():
 	on_off(panel2, true)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	back2.grab_focus()
 	
 func on_reset_pressed():
 	play_click()
@@ -266,6 +275,7 @@ func on_reset_pressed():
 			InputMap.action_add_event(action_name, event.duplicate())
 	build_rebind_rows()
 	save_settings()
+	reset.grab_focus()
 	
 func on_off(panel, on:bool):
 	var opposite_panel := panel2 if panel == panel1 else panel1
